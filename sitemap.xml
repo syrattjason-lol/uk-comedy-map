@@ -169,6 +169,12 @@
   </url>
 
   <url>
+    <loc>https://ukcomedymap.co.uk/blog/best-comedy-clubs-in-manchester.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://ukcomedymap.co.uk/blog/comedians-on-tour-uk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
