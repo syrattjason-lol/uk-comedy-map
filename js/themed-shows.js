@@ -103,7 +103,7 @@
 
       case "open-mic":
       case "openmic":
-        return /\bopen mic\b|\bnew act\b|\bnew acts\b|\bnew material\b|\bnew comedian\b|\bnew comedians\b|\bwork in progress\b|\bwip\b/.test(text);
+        return show.open_mic === true || show.open_mic === "true" || /^(open[ _-]?mic|new acts?)$/i.test(String(show.type || "").trim());
 
       case "weekend":
         return isWeekend(show);
