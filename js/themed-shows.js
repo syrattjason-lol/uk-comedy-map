@@ -173,7 +173,7 @@
   }
 
   function imageFor(show) {
-    return show.image || show.image_url || show.poster || show.thumbnail || "/images/comedy-placeholder.jpg";
+    return show.image || show.image_url || show.poster || show.thumbnail || "/images/default-comedy.jpg";
   }
 
   function ticketFor(show) {
@@ -249,7 +249,7 @@ function ukcmBindTicketClick(link, show) {
     return `
       <article class="show-card themed-show-card">
         <img class="show-image" src="${image}" alt="${title}" loading="lazy"
-             onerror="this.onerror=null;this.src='/images/comedy-placeholder.jpg';">
+             onerror="this.onerror=null;this.src='/images/default-comedy.jpg';">
         <div class="show-card-content">
           <h3>${title}</h3>
           ${venue ? `<p class="show-venue"><strong>${venue}</strong></p>` : ""}
