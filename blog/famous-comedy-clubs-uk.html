@@ -27,6 +27,33 @@ fetch("/includes/analytics.html")
 .themed-show-card p{margin:5px 0;color:#555}
 .themed-show-card .ticket-btn{display:inline-flex;margin-top:12px;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,#FF3C5A,#c91635);color:#fff!important;font-weight:800;text-decoration:none}
 .themed-load-more{display:block;margin:26px auto 0;border:0;cursor:pointer;padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#FF3C5A,#c91635);color:#fff;font:inherit;font-weight:800}
+
+/* Famous clubs: editorial venue imagery and responsive related-page carousel. */
+.ukcm-venue-photo{margin:16px 0 24px;max-width:100%}
+.ukcm-venue-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:14px;background:#f1f1f1}
+.ukcm-venue-photo figcaption{font-size:.8rem;line-height:1.5;color:#666;margin-top:7px}
+.ukcm-venue-photo figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ukcm-related{margin:46px 0 24px;min-width:0;max-width:100%;border-top:1px solid #e6e6e6;padding-top:24px}
+.ukcm-related-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ukcm-related-header h2{margin:0!important}
+.ukcm-related-intro{margin:6px 0 14px!important;color:#555}
+.ukcm-related-controls{display:flex;gap:8px;flex:none}
+.ukcm-related-controls[hidden]{display:none}
+.ukcm-related-controls button{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #dedede;border-radius:50%;background:#fff;color:#222;font-size:1.8rem;line-height:1;cursor:pointer}
+.ukcm-related-controls button:disabled{opacity:.4;cursor:default}
+.ukcm-related-controls button:not(:disabled):hover{border-color:#ff3c5a;color:#c91635}
+.ukcm-related-track{display:grid!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#c8c8c8 transparent;list-style:none!important;margin:0!important;padding:3px 0 14px!important;max-width:100%;min-width:0}
+.ukcm-related-track>li{scroll-snap-align:start;min-width:0;margin:0!important;padding:0!important;display:flex}
+.ukcm-related-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid #e5e5e5;border-radius:14px;background:#fff;color:#222!important;text-decoration:none!important;box-shadow:0 3px 10px rgba(0,0,0,.05);width:100%}
+.ukcm-related-card:hover{border-color:#ff3c5a}
+.ukcm-related-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#eee}
+.ukcm-related-body{display:flex;flex-direction:column;flex:1;gap:8px;padding:14px}
+.ukcm-related-body strong{font-size:1rem;line-height:1.35}
+.ukcm-related-body>span{font-size:.87rem;line-height:1.5;color:#555}
+.ukcm-related-body .ukcm-related-cta{font-weight:700;color:#c91635;margin-top:auto}
+.ukcm-related button:focus-visible,.ukcm-related a:focus-visible,.ukcm-related-track:focus-visible{outline:2px solid #c91635;outline-offset:2px}
+@media(max-width:800px){.ukcm-related-track{grid-auto-columns:calc((100% - 16px)/2)}}
+@media(max-width:520px){.ukcm-related-track{grid-auto-columns:85%;gap:12px}.ukcm-related-controls button{width:38px;height:38px}.ukcm-venue-photo img{border-radius:10px}}
 </style>
 
 <script defer src="/js/themed-shows.js"></script>
@@ -62,38 +89,70 @@ fetch("/includes/analytics.html")
 <p>What makes a comedy club famous? It is not necessarily the biggest room or the one with the most television names on the bill. Some of the most important clubs in the UK have built their reputations by giving comedians somewhere to fail, find their voice and come back the following week with a better set. Others have become famous because the people hosting the shows are every bit as entertaining as the headliners.</p>
 <p>From Liverpool's crowd-work factory to the experimental rooms of north London, these are eight clubs that help explain what makes the British stand-up circuit so interesting. This is an editorial selection, not a ranking.</p>
 <h2>The Comedy Store – London</h2>
+<figure class="ukcm-venue-photo">
+  <img src="https://d32gdelsrn6r8o.cloudfront.net/images/130-4083406-ian-stone-web1-cs-rsc4702.jpg" alt="A stand-up comedian performing in front of a packed audience at The Comedy Store in London" width="1100" height="620" loading="lazy" decoding="async">
+  <figcaption>The Comedy Store, London · Photo source: <a href="https://www.lifeskitchen.com/latest-news/the-comedy-store/" target="_blank" rel="noopener noreferrer">Life's Kitchen</a></figcaption>
+</figure>
 <p>If there is one club that belongs in a history of British stand-up, it is The Comedy Store. It opened in Soho in 1979 and helped give alternative comedy a home, at a time when a new generation of performers wanted to move beyond the conventions of traditional club comedy. The early scene around it included Alexei Sayle, and the club became a meeting point for new approaches to stand-up.</p>
 <p>Its significance is not confined to nostalgia. The modern club's mixed bills and improvised comedy demonstrate how different approaches to performance can sit under one roof. If you are interested in how a club audience responds to tightly written material versus something made up on the spot, this is a particularly useful place to explore both.</p>
 <p><strong>What to look out for:</strong> established circuit line-ups and improv shows. <a href="https://london.thecomedystore.co.uk/history/">The Comedy Store history</a> · <a href="https://london.thecomedystore.co.uk/">London club programme</a>.</p>
 <h2>The Frog &amp; Bucket – Manchester</h2>
+<figure class="ukcm-venue-photo">
+  <img src="https://frogandbucket.com/wp-content/uploads/2025/03/balcony5-1024x498.jpg" alt="The Frog and Bucket comedy club's stage and balcony seating in Manchester" width="1100" height="620" loading="lazy" decoding="async">
+  <figcaption>The Frog &amp; Bucket, Manchester · Photo source: <a href="https://frogandbucket.com/venue-hire/" target="_blank" rel="noopener noreferrer">Frog &amp; Bucket</a></figcaption>
+</figure>
 <p>The Frog &amp; Bucket is one of the defining institutions of the North West comedy scene. Sitting on Oldham Street near Manchester's Northern Quarter, it brings together touring headliners, experienced local circuit acts and the next generation of comedians. There is a sense of continuity here: the person trying their first five minutes on a Monday could be the person carrying a weekend bill in years to come.</p>
 <p>Its best illustration is <em>Beat the Frog</em>, the new-act competition where selected audience members can vote to end a comedian's set before their five minutes are up. It is a particularly unforgiving way to learn how to read a room, but an entertaining way for audiences to see the development of new comics in real time. John Bishop has spoken about taking his first steps into stand-up at the club.</p>
 <p>While Manchester has a thriving collection of smaller independent nights, the Frog remains a useful introduction to the breadth of the city's comedy scene. Go to Beat the Frog for the unpredictability of new acts, then return for a weekend mixed bill to see what years of circuit experience can do.</p>
 <p><strong>What to look out for:</strong> Beat the Frog and weekend Barrel of Laughs shows. <a href="https://frogandbucket.com/beat-the-frog/">Beat the Frog</a> · <a href="/venues/frog-and-bucket.html">Frog &amp; Bucket listings</a> · <a href="/blog/best-comedy-clubs-in-manchester.html">Best comedy clubs in Manchester</a>.</p>
 <h2>The Glee Club – Glasgow</h2>
+<figure class="ukcm-venue-photo">
+  <img src="https://global-uploads.webflow.com/644bc52f5fac671b4e0de612/644bc52f5fac674a860ded4c_bar-restaurant-av-rental.jpg" alt="The illuminated red stage and Glee Club logo inside its Glasgow venue" width="1100" height="620" loading="lazy" decoding="async">
+  <figcaption>The Glee Club, Glasgow · Photo source: <a href="https://www.adlib.co.uk/case-studies/the-glee-club-glasgow" target="_blank" rel="noopener noreferrer">Adlib</a></figcaption>
+</figure>
 <p>Glasgow has produced some of the biggest personalities in British stand-up, from Billy Connolly to Kevin Bridges and Frankie Boyle, the comedy behemoth whose acerbic Twitter presence became almost as recognisable as his stage persona. The Glee Club opened its Glasgow venue in 2019, and a mural of those three comedians pays tribute to the city's comic heritage.</p>
 <p>One of the most interesting links between generations of Scottish comedy is Christopher MacArthur-Boyd. Having supported Boyle on tour and appeared on <em>Frankie Boyle's New World Order</em>, he now co-hosts <em>Here Comes the Guillotine</em> with Boyle and Susie McCabe. MacArthur-Boyd has also brought his own touring work to the Glee programme. The relationship illustrates how established comedians can introduce audiences to younger talent without that talent simply becoming a copy of them.</p>
 <p>The Glee is a good place to discover contemporary Scottish stand-up alongside national touring acts. Its mixed bills provide a different experience from a solo theatre show: contrasting styles, different voices and the possibility of discovering a comedian you would not have booked on their name alone.</p>
 <p><strong>What to look out for:</strong> Friday and Saturday comedy line-ups and solo tours. <a href="https://www.glee.co.uk/glasgow/comedy/">Glee Glasgow programme</a> · <a href="https://www.glee.co.uk/glasgow/venue-history/">Club history</a>.</p>
 <h2>Hot Water Comedy Club – Liverpool</h2>
+<figure class="ukcm-venue-photo">
+  <img src="https://www.beyondthejoke.co.uk/sites/default/files/wallys_room_03_-_credit_blackstock_market.jpg" alt="Rows of seats facing the brick-walled Hot Water Comedy Club stage at Blackstock Market in Liverpool" width="1100" height="620" loading="lazy" decoding="async">
+  <figcaption>Wally's Room at Blackstock Market, Liverpool · Photo source: <a href="https://www.beyondthejoke.co.uk/content/15516/blackstock-market-comedy" target="_blank" rel="noopener noreferrer">Blackstock Market via Beyond The Joke</a></figcaption>
+</figure>
 <p>Few British comedy clubs have made the leap from local institution to online phenomenon quite like Hot Water. Its resident compere Paul Smith helped put the club on the national map, turning the familiar club ritual of asking someone in the front row what they do for a living into a distinctive, quick-fire form of crowd work. The joke often comes from the details of the conversation rather than a rehearsed punchline. Those interactions made for eminently shareable clips and helped propel Smith from the Liverpool circuit to arena shows.</p>
 <p>But Hot Water is much more than Paul Smith. Now based at Blackstock Market, it continues to showcase the North West circuit and gives audiences a chance to see the different styles that thrive within it. Adam Rowe, co-host of the <em>Have A Word</em> podcast with Dan Nightingale, is another prominent comedian to have come through the club. Kyle Legacy is a cheeky riff merchant who can turn a passing remark into an entire routine. Acts such as <a href="https://www.hotwatercomedy.co.uk/comedian/125/danny-mcloughlin/">Danny McLoughlin</a>, <a href="https://www.hotwatercomedy.co.uk/comedian/2769/simon-wozniak/">Simon Wozniak</a> and <a href="https://www.hotwatercomedy.co.uk/comedian/304/freddy-quinne/">Freddy Quinne</a> add further depth to the club's roster, bringing their own observational humour, delivery and personalities to the room.</p>
 <p>What makes Hot Water interesting is how the audience has become part of the club's identity. The viral clips might get people through the door, but the strength of the local circuit gives them a reason to return. For a fuller picture of Liverpool comedy, choose a mixed bill rather than only booking a familiar name.</p>
 <p><strong>What to look out for:</strong> Triple Headline shows, local showcases and live podcast events. <a href="https://www.hotwatercomedy.co.uk/events/?city=liverpool">Hot Water's Liverpool listings</a> · <a href="https://www.hotwatercomedy.co.uk/comedian/3/paul-smith/">Paul Smith's club profile</a>.</p>
 <h2>Angel Comedy at The Bill Murray – London</h2>
+<figure class="ukcm-venue-photo">
+  <img src="https://dice-media.imgix.net/attachments/2025-04-21/b4ddb4ff-4bb2-4ea3-ac22-a1dec1acdd36.jpg?rect=0%2C0%2C768%2C768&amp;w=768" alt="Performers and audience in the intimate Angel Comedy room at The Bill Murray in Islington" width="1100" height="620" loading="lazy" decoding="async">
+  <figcaption>The Bill Murray, Islington · Photo source: <a href="https://www.angelcomedy.co.uk/event-detail/structuring-and-writing-a-full-length-comedy-show-with-dec-munro-mon-13th-oct-the-bill-murray-london-tickets-202510131030/" target="_blank" rel="noopener noreferrer">Angel Comedy / DICE</a></figcaption>
+</figure>
 <p>There is a reason comedians as well as audiences gravitate towards Angel Comedy. What began as a regular gig at the Camden Head grew into a full-time operation with its own home, The Bill Murray, at 39 Queen's Head Street in Islington. Angel still runs shows at the Camden Head, so check which venue your ticket is for.</p>
 <p>The Bill Murray is particularly interesting because it gives comedians space to experiment. A polished stand-up set can be brilliant, but seeing an act work out the shape of a new hour, abandon a joke halfway through or discover a much funnier idea in front of an audience is a different kind of entertainment. The community-minded approach makes it a great place to explore alternative comedy, work-in-progress shows and intimate performances from established acts without needing a theatre-sized budget.</p>
 <p><strong>What to look out for:</strong> work-in-progress shows and alternative line-ups, as well as Angel's free comedy nights. <a href="https://www.angelcomedy.co.uk/bill-murray/">The Bill Murray programme</a> · <a href="/blog/free-comedy-london.html">Free comedy in London</a>.</p>
 <h2>Top Secret Comedy Club – Drury Lane, London</h2>
+<figure class="ukcm-venue-photo">
+  <img src="https://premium.vgc.no/v2/images/457306f2-e0c1-459b-8c65-225b8e398e3e?fit=crop&amp;format=auto&amp;h=1363&amp;s=1231fc5b66753f025fc2c6485de66b16e80c6388&amp;w=2048" alt="A live stand-up show on the Top Secret Comedy Club stage with the audience seated in front" width="1100" height="620" loading="lazy" decoding="async">
+  <figcaption>Top Secret Comedy Club, Drury Lane · Photo source: <a href="https://www.aftenposten.no/reise/i/Xg9KOB/londons-aller-beste-komiklubber" target="_blank" rel="noopener noreferrer">Aftenposten</a></figcaption>
+</figure>
 <p>Top Secret now operates two venues in Covent Garden: its flagship at 170A Drury Lane and a second room at 23 Kingsway. Drury Lane is the one to keep an eye on for a premium weekend bill or an established comedian doing a relatively intimate set. Both venues can attract big names, so the line-up matters more than the address alone. Unannounced guests and new-material nights are part of the appeal.</p>
 <p>The real attraction, though, is not always the headline act. Gbemi Oladipo is a scene favourite whose ability to find a funny angle in an audience interaction lends itself brilliantly to social media clips. When he performs alongside his friend Andrew Mensah, the chemistry creates a different kind of MC'ing experience: the pair egg each other on, pick up on each other's bits and build on jokes that might otherwise have ended a conversation. Their collaborative show, <em>We Saw That</em>, is a good example of that shared comic instinct.</p>
 <p>A great compere does more than introduce acts. They establish a room's personality, make the audience comfortable and keep the energy going between sets. Top Secret is a reminder that sometimes the host is worth the price of admission alone.</p>
 <p><strong>What to look out for:</strong> Drury Lane weekend shows, mystery guests and Gbemi and Andrew's collaborative appearances. <a href="https://thetopsecretcomedyclub.co.uk/find-us/">Top Secret's two venues</a> · <a href="https://thetopsecretcomedyclub.co.uk/">Club programme</a> · <a href="/comedy-shows/london.html">London comedy shows</a>.</p>
 <h2>The Stand Comedy Club – Newcastle</h2>
+<figure class="ukcm-venue-photo">
+  <img src="https://cdn.comedy.co.uk/images/library/people/900x450/s/si_beckwith_the_stand.jpg" alt="A comedian performing on the red-lit stage at The Stand Comedy Club in Newcastle" width="1100" height="620" loading="lazy" decoding="async">
+  <figcaption>The Stand, Newcastle · Photo source: <a href="https://www.comedy.co.uk/live/fgwg/si-beckwith/" target="_blank" rel="noopener noreferrer">British Comedy Guide</a></figcaption>
+</figure>
 <p>The Stand on High Bridge is a natural starting point for anyone who wants to understand the North East comedy circuit. Rather than treating Newcastle simply as a stop on a national tour, it gives the city a regular club room where experienced comedians and emerging acts can share a stage.</p>
 <p>Its Red Raw new-act night, part of The Stand's wider programme in Newcastle, Edinburgh and Glasgow, is particularly worth a visit. The appeal of nights like this is not that every act will be flawless; it is that the audience gets to see people develop material and learn what works. A regional club with a regular space for beginners helps create the next wave of acts, not just attract the current one.</p>
 <p><strong>What to look out for:</strong> Red Raw, weekend mixed bills and touring shows. <a href="https://www.thestand.co.uk/whats-on/newcastle">The Stand Newcastle programme</a>.</p>
 <h2>Komedia – Brighton</h2>
+<figure class="ukcm-venue-photo">
+  <img src="https://eu-assets.simpleview-europe.com/brighton2021/imageresizer/?action=ProductDetailImageFullWidthSite&amp;image=%2Fdmsimgs%2FVISIT_BRIGHTON_BASEMENT_WITH_CHAIRS_1643109566.jpg" alt="Colourful stage lights over the cabaret seating in Komedia's Brighton basement" width="1100" height="620" loading="lazy" decoding="async">
+  <figcaption>Komedia's Basement, Brighton · Photo source: <a href="https://www.visitbrighton.com/things-to-do/komedia-p347641" target="_blank" rel="noopener noreferrer">VisitBrighton</a></figcaption>
+</figure>
 <p>Brighton's Komedia has been an independent arts venue since 1994. Its early programme featured performers including Sean Lock, Al Murray and The League of Gentlemen, and its move to Gardner Street allowed the venue to develop a larger comedy programme. The mix of stand-up, cabaret and live entertainment reflects Brighton's broader creative scene.</p>
 <p>Its variety is what makes Komedia especially interesting. Alongside regular professional stand-up bills, Comic Boom gives audiences a chance to see emerging performers, while Down the Hatch explores queer and alternative comedy. The venue is a reminder that the British comedy circuit is much broader than a traditional weekend club night.</p>
 <p><strong>What to look out for:</strong> Komedia Comedy Club, Comic Boom and Down the Hatch. <a href="https://www.komedia.co.uk/about-us/">Komedia's programme and history</a>.</p>
@@ -109,15 +168,42 @@ fetch("/includes/analytics.html")
   <button class="themed-load-more" type="button" hidden>Load more shows</button>
 </section>
 
-    <div class="related-links">
-      <strong>Related pages:</strong><br>
-      <a href="/blog/">Comedy Blog</a>
-      <a href="/">Homepage</a>
-      <a href="/comedy-shows/manchester.html">Manchester Comedy Shows</a>
-      <a href="/comedy-shows/london.html">London Comedy Shows</a>
-      <a href="/blog/best-comedy-clubs-in-manchester.html">Best Comedy Clubs in Manchester</a>
-      <a href="/blog/open-mic-comedy-uk.html">Open Mic Comedy UK</a>
+    <section class="ukcm-related" aria-labelledby="ukcm-related-title">
+  <div class="ukcm-related-header">
+    <h2 id="ukcm-related-title">Related pages</h2>
+    <div class="ukcm-related-controls" hidden>
+      <button type="button" data-related-prev aria-label="Previous related pages" aria-controls="ukcm-related-track"><span aria-hidden="true">‹</span></button>
+      <button type="button" data-related-next aria-label="Next related pages" aria-controls="ukcm-related-track"><span aria-hidden="true">›</span></button>
     </div>
+  </div>
+  <p class="ukcm-related-intro">Explore more of the UK comedy scene.</p>
+  <ul class="ukcm-related-track" id="ukcm-related-track" tabindex="0" aria-label="Related page cards">
+    <li><a class="ukcm-related-card" href="/blog/">
+      <img src="https://images.pexels.com/photos/10078868/pexels-photo-10078868.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" width="640" height="360" loading="lazy" decoding="async">
+      <span class="ukcm-related-body"><strong>Comedy Blog</strong><span>Explore comedy guides, venue recommendations and insights from the UK circuit.</span><span class="ukcm-related-cta" aria-hidden="true">Explore page &rarr;</span></span>
+    </a></li>
+    <li><a class="ukcm-related-card" href="/">
+      <img src="https://images.pexels.com/photos/9547593/pexels-photo-9547593.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" width="640" height="360" loading="lazy" decoding="async">
+      <span class="ukcm-related-body"><strong>Homepage</strong><span>Find upcoming stand-up shows and open mics across the UK.</span><span class="ukcm-related-cta" aria-hidden="true">Explore page &rarr;</span></span>
+    </a></li>
+    <li><a class="ukcm-related-card" href="/comedy-shows/manchester.html">
+      <img src="/images/cities/manchester.png" alt="" width="640" height="360" loading="lazy" decoding="async">
+      <span class="ukcm-related-body"><strong>Manchester Comedy Shows</strong><span>Discover upcoming gigs across Manchester's comedy scene.</span><span class="ukcm-related-cta" aria-hidden="true">Explore page &rarr;</span></span>
+    </a></li>
+    <li><a class="ukcm-related-card" href="/comedy-shows/london.html">
+      <img src="/images/cities/london.png" alt="" width="640" height="360" loading="lazy" decoding="async">
+      <span class="ukcm-related-body"><strong>London Comedy Shows</strong><span>Find stand-up, new material and comedy nights in the capital.</span><span class="ukcm-related-cta" aria-hidden="true">Explore page &rarr;</span></span>
+    </a></li>
+    <li><a class="ukcm-related-card" href="/blog/best-comedy-clubs-in-manchester.html">
+      <img src="https://frogandbucket.com/wp-content/uploads/2025/03/balcony5-1024x498.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
+      <span class="ukcm-related-body"><strong>Best Comedy Clubs in Manchester</strong><span>A local guide to the Frog &amp; Bucket and Manchester's independent rooms.</span><span class="ukcm-related-cta" aria-hidden="true">Explore page &rarr;</span></span>
+    </a></li>
+    <li><a class="ukcm-related-card" href="/blog/open-mic-comedy-uk.html">
+      <img src="https://images.pexels.com/photos/2101487/pexels-photo-2101487.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" width="640" height="360" loading="lazy" decoding="async">
+      <span class="ukcm-related-body"><strong>Open Mic Comedy UK</strong><span>Find grassroots comedy nights and places to try your first set.</span><span class="ukcm-related-cta" aria-hidden="true">Explore page &rarr;</span></span>
+    </a></li>
+  </ul>
+</section>
   </div>
 </main>
 
@@ -168,5 +254,34 @@ fetch("/includes/analytics.html")
 </footer>
 
 
+<script>
+(() => {
+  const section = document.querySelector('.ukcm-related');
+  if (!section) return;
+  const track = section.querySelector('.ukcm-related-track');
+  const controls = section.querySelector('.ukcm-related-controls');
+  const prev = section.querySelector('[data-related-prev]');
+  const next = section.querySelector('[data-related-next]');
+  const update = () => {
+    const max = Math.max(0, track.scrollWidth - track.clientWidth);
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max - 2;
+    controls.hidden = max <= 2;
+  };
+  const move = direction => {
+    const items = track.querySelectorAll('li');
+    if (items.length < 2) return;
+    const step = items[1].offsetLeft - items[0].offsetLeft;
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    track.scrollBy({left: direction * step, behavior});
+  };
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update, {passive:true});
+  if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
+  update();
+})();
+</script>
 </body>
 </html>
