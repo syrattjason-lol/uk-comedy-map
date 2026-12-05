@@ -7,7 +7,8 @@
   const mode = (root.dataset.filterMode || "all").toLowerCase();
   const city = normalise(root.dataset.filterCity || "");
   const venueTerms = splitTerms(root.dataset.filterVenue || "");
-  const limit = Number(root.dataset.showLimit || 24);
+  const configuredLimit = Number(root.dataset.showLimit || 24);
+  const limit = configuredLimit === 0 ? Infinity : configuredLimit;
   const isOpenMicMode = mode === "open-mic" || mode === "openmic";
   const feedUrl = root.dataset.feedUrl || "/data/shows.json";
   const emptyText = root.dataset.emptyText || "No matching upcoming shows are available at the moment.";
@@ -16,7 +17,14 @@
   const status = root.querySelector(".themed-show-status");
   const moreButton = root.querySelector(".themed-load-more");
   let matches = [];
+  let filtered = [];
   let visible = Math.min(12, limit);
+  const controls = root.querySelector(".om-controls");
+  const search = root.querySelector("#om-search");
+  const dayFilter = root.querySelector("#om-day");
+  const frequencyFilter = root.querySelector("#om-frequency");
+  const reset = root.querySelector("#om-reset");
+  const includeNearby = root.dataset.includeNearbyRecurring === "true";
 
   function normalise(value) {
     return String(value || "")
@@ -83,7 +91,7 @@
 
   function cityMatches(show) {
     if (!city) return true;
-    return show.recurring === true ? normalise(show.city) === city :
+    return show.recurring === true ? (normalise(show.city) === city || (includeNearby && city === "london" && normalise(show.city) === "hitchin")) :
            normalise(show.city || show.location || "").includes(city) || textFor(show).includes(city);
   }
 
@@ -230,7 +238,7 @@ function ukcmBindTicketClick(link, show) {
   function renderCard(show) {
     const title = escapeHtml(titleFor(show));
     const venue = escapeHtml(show.venue || "");
-    const location = escapeHtml([show.city, show.state].filter(Boolean).join(", "));
+    const location = escapeHtml([...new Set([show.city, show.state].filter(Boolean))].join(", "));
     const date = show.recurring === true ? escapeHtml(show.schedule || 'Schedule varies') : formatDate(show);
     const time = escapeHtml(show.time || show.start_time || "");
     const price = escapeHtml(displayTicketPrice(show.price ?? show.cost ?? show.ticket_price));
@@ -255,23 +263,60 @@ function ukcmBindTicketClick(link, show) {
   }
 
   function render() {
-    const shown = matches.slice(0, Math.min(visible, limit));
+    const shown = filtered.slice(0, Math.min(visible, limit));
     grid.innerHTML = shown.map(renderCard).join("");
-    grid.querySelectorAll("a.ticket-btn").forEach((link, index) => {
-      if (shown[index] && shown[index].recurring !== true) ukcmBindTicketClick(link, shown[index]);
+    grid.querySelectorAll("article.themed-show-card").forEach((card, index) => {
+      if (shown[index] && shown[index].recurring !== true) ukcmBindTicketClick(card.querySelector("a.ticket-btn"), shown[index]);
     });
 
-    if (!matches.length) {
+    if (controls) {
+      const nearby = filtered.filter(show => show.recurring === true && city && normalise(show.city) !== city).length;
+      status.textContent = filtered.length + " of " + matches.length + " listings" + (nearby ? " (including " + nearby + " outside London)" : "") + (filtered.length ? " · Showing " + shown.length : " · No matching gigs");
+      status.hidden = false;
+      if (!filtered.length) grid.innerHTML = '<p class="themed-empty">No gigs match these filters. Try another day or search term.</p>';
+    } else if (!filtered.length) {
       status.textContent = emptyText;
       status.hidden = false;
     } else {
-      const dated = matches.filter(show => show.recurring !== true).length;
-      const recurring = matches.length - dated;
+      const dated = filtered.filter(show => show.recurring !== true).length;
+      const recurring = filtered.length - dated;
       status.textContent = recurring ? `${dated} dated shows · ${recurring} recurring open mic opportunities` : `${dated} matching upcoming ${dated === 1 ? "show" : "shows"}`;
       status.hidden = false;
     }
 
-    moreButton.hidden = shown.length >= Math.min(matches.length, limit);
+    moreButton.hidden = shown.length >= Math.min(filtered.length, limit);
+  }
+
+  function applyCardFilters() {
+    const searchable = value => normalise(value).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const words = searchable(search?.value || "").split(/\s+/).filter(Boolean);
+    const day = dayFilter?.value || "";
+    const frequency = frequencyFilter?.value || "";
+    const weekdayNames = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+    filtered = matches.filter(show => {
+      const haystack = searchable([textFor(show), show.schedule, show.booking_method, show.frequency, show.location_note].filter(Boolean).join(" "));
+      if (!words.every(word => haystack.includes(word))) return false;
+      const dated = parseDate(show);
+      const days = show.recurring === true ? (Array.isArray(show.days) ? show.days.map(normalise) : ["varies"]) : dated ? [weekdayNames[dated.getUTCDay()]] : [];
+      if (day && !days.includes(day)) return false;
+      if (frequency && normalise(show.frequency) !== frequency) return false;
+      return true;
+    });
+    visible = Math.min(12, limit);
+    render();
+  }
+
+  if (controls) {
+    search?.addEventListener("input", applyCardFilters);
+    dayFilter?.addEventListener("change", applyCardFilters);
+    frequencyFilter?.addEventListener("change", applyCardFilters);
+    reset?.addEventListener("click", () => {
+      if (search) search.value = "";
+      if (dayFilter) dayFilter.value = "";
+      if (frequencyFilter) frequencyFilter.value = "";
+      applyCardFilters();
+      search?.focus();
+    });
   }
 
   moreButton?.addEventListener("click", () => {
@@ -287,7 +332,7 @@ function ukcmBindTicketClick(link, show) {
       if (!response.ok) throw new Error(`Feed returned ${response.status}`);
       return response.json();
     }).catch(error => { if (!isOpenMicMode) throw error; return []; }),
-    isOpenMicMode ? fetch('/data/recurring-open-mics.json').then(r => r.ok ? r.json() : []).catch(() => []) : Promise.resolve([])
+    isOpenMicMode ? fetch('/data/recurring-open-mics.json').then(r => { if (!r.ok) throw new Error("Recurring feed unavailable"); return r.json(); }).catch(error => { if (controls) throw error; return []; }) : Promise.resolve([])
   ])
     .then(([data, recurring]) => {
       const shows = Array.isArray(data) ? data :
@@ -308,11 +353,12 @@ function ukcmBindTicketClick(link, show) {
           return da - db;
         });
 
-      render();
+      if (controls) controls.hidden = false;
+      applyCardFilters();
     })
     .catch(error => {
       console.error("Themed shows error:", error);
-      status.textContent = "Comedy listings could not be loaded right now.";
+      status.textContent = controls && grid.querySelector("article") ? "Live updates unavailable; showing the saved recurring listings below." : "Comedy listings could not be loaded right now.";
       status.hidden = false;
       moreButton.hidden = true;
     });
