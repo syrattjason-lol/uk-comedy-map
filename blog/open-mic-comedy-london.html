@@ -41,7 +41,29 @@ fetch("/includes/analytics.html")
 .om-results{font-size:.9rem;color:#555;margin:8px 0 14px}
 .themed-listings-section a:focus-visible,.om-controls :focus-visible{outline:2px solid #c91635;outline-offset:2px}
 @media(max-width:720px){.om-controls{grid-template-columns:1fr 1fr}.om-controls label:first-child{grid-column:1/-1}.om-controls button{grid-column:1/-1}}
-@media(max-width:520px){</style>
+@media(max-width:520px){.themed-show-grid{grid-template-columns:minmax(0,1fr)}}
+
+.om-advice{line-height:1.7}
+.om-advice h2{margin:36px 0 12px;scroll-margin-top:95px}
+.om-advice h3{margin:24px 0 8px;scroll-margin-top:95px}
+.om-advice p{margin:0 0 15px}
+.om-guide-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.om-guide-nav a{display:inline-block;padding:7px 12px;border:1px solid #ddd;border-radius:999px;text-decoration:none;font-size:.88rem;font-weight:600}
+.om-editorial-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.om-editorial-picks section{min-width:0;border:1px solid #e5e5e5;border-radius:12px;padding:16px;background:#fff}
+.om-editorial-picks h3{margin:0 0 8px;font-size:1.08rem}
+.om-editorial-picks p{margin:0}
+.om-week-wrap{overflow-x:auto;margin:20px 0}
+.om-week{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}
+.om-week th,.om-week td{padding:11px 10px;border-bottom:1px solid #e4e4e4;vertical-align:top}
+.om-week thead{background:#f5f5f5}
+.om-week caption{caption-side:bottom;text-align:left;color:#666;font-size:.8rem;padding:10px 0}
+.om-faq details{border-bottom:1px solid #ddd;padding:13px 0}
+.om-faq summary{font-weight:700;cursor:pointer}
+.om-faq details p{margin:9px 0 0}
+.om-guide-end{margin-top:24px!important}
+@media(max-width:650px){.om-editorial-picks{grid-template-columns:1fr}.om-week th,.om-week td{padding:8px 6px}}
+</style>
 
 <script defer src="/js/themed-shows.js"></script>
 </head>
@@ -73,7 +95,7 @@ fetch("/includes/analytics.html")
   <div class="article-wrap">
     
 <p>Whether you're looking to watch grassroots stand-up or want to get on stage yourself, use this guide to discover London comedy open mics and find out how to book a performance spot.</p>
- <nav class="om-jump" aria-label="Open mic guide sections"><a href="#open-mic-shows">Find open mic gigs</a><a href="#open-mic-advice">How to book a spot</a></nav>
+ <nav class="om-jump" aria-label="Open mic guide sections"><a href="#open-mic-shows">Find open mic gigs</a><a href="#open-mic-advice">London open mic guide</a><a href="#book-open-mic">How to book a spot</a></nav>
  <section id="open-mic-shows" class="themed-listings-section" data-themed-shows data-filter-mode="open-mic" data-show-limit="0" data-filter-city="London" data-include-nearby-recurring="true">
   <h2>Open mic comedy nights in London</h2>
   <p>Find recurring open mics and dated open-mic shows, search by area, and filter by day or frequency. Work-in-progress shows are excluded unless explicitly classified as open mic.</p>
@@ -145,13 +167,72 @@ fetch("/includes/analytics.html")
 <article class="show-card themed-show-card"><img class="show-image" src="/images/default-comedy.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/images/default-comedy.jpg'"><div class="show-card-content"><h3>FONO (Hitchin) – Open Mic</h3><p class="show-venue"><strong>Market Theatre, Hitchin</strong></p><p>Hitchin</p><p>Friday · Monthly</p><p><strong>Recurring open mic</strong> · Confirm date with organiser</p><p>Form posted on Instagram</p><a class="ticket-btn" href="https://www.instagram.com/foronenightonlyhitchin/?hl=en" target="_blank" rel="noopener noreferrer">Booking / organiser info</a></div></article></div>
   <button class="themed-load-more" type="button" hidden>Load more shows</button>
 </section>
-<section id="open-mic-advice" class="om-advice">
- <h2>How to book an open mic comedy spot in London</h2>
- <p>Most nights in the directory require you to apply in advance. Check the organiser's booking link, follow the instructions and wait for confirmation. If the organiser uses a monthly or quarterly application window, note the deadline. Ask about set length, arrival time, cancellation rules and whether you need to bring an audience member.</p>
- <h3>Open mic vs new material</h3>
- <p>An open mic is about who can apply to perform; a new-material night or work-in-progress show describes what the comedian is performing. Not all new-material shows accept open applications. The recurring directory is intended for finding performance opportunities, rather than promising a slot at every live show.</p>
- <h3>What is a bringer gig?</h3>
- <p>A bringer gig requires a performer to bring an audience member or members. Policies vary by organiser, so check before applying. A gig without a bringer requirement may still have other booking conditions.</p>
+<section id="open-mic-advice" class="om-advice" aria-labelledby="om-guide-title">
+ <h2 id="om-guide-title">A guide to London's open mic comedy scene</h2>
+ <p>London's stand-up circuit isn't confined to the big comedy clubs in Soho. On any given week, comedians can be found trying out jokes in pub function rooms, independent theatres, bars and dedicated comedy venues across the capital. These smaller gigs are where new comedians get stage time and more experienced acts work on their craft alongside them.</p>
+ <p>For audiences, an open mic offers a different experience from a professional weekend line-up: you may see somebody performing their first set, or a regular circuit act working out a new joke. For performers, the value is in finding regular opportunities to practise. This guide focuses on stand-up comedy nights with routes to apply for a spot, rather than music open mics or solo comedy previews.</p>
+ <nav class="om-guide-nav" aria-label="Guide contents">
+  <a href="#best-open-mics">Where to start</a><a href="#open-mics-by-day">By day</a><a href="#open-mics-by-area">By area</a><a href="#book-open-mic">How to sign up</a><a href="#open-mic-faq">FAQs</a>
+ </nav>
+ <h2 id="best-open-mics">Which are the best open mic comedy nights in London?</h2>
+ <p>The best gig depends on what you're looking for. If you're new to performing, a night with an understandable application process and a regular schedule can be more useful than a famous venue. If you're watching, pick a night in an area you can easily reach and check whether the organiser sells audience tickets.</p>
+ <div class="om-editorial-picks">
+  <section><h3>Comedy Bandits – The Railway, Clapham</h3><p>Listed on Mondays and Wednesdays each week, Comedy Bandits is a practical South London option if you want more than one possible evening to perform. Its booking form is listed as bi-monthly, so watch the <a href="https://www.facebook.com/groups/901830840501034/?ref=share" target="_blank" rel="noopener noreferrer">performer Facebook group</a> for the next application window rather than assuming you can turn up and get a slot.</p></section>
+  <section><h3>Comedy Virgins – The Cavendish Arms, Stockwell</h3><p>With weekly Tuesday and Wednesday listings and a dedicated <a href="https://comedyvirgins.makeplans.com/services" target="_blank" rel="noopener noreferrer">online performer booking system</a>, Comedy Virgins is a useful place to investigate if you're taking your first steps into the circuit. Check its current experience requirements and audience-member policy before committing.</p></section>
+  <section><h3>Angel RAW – Camden Head, Islington</h3><p>Angel RAW illustrates why getting stage time in London can require planning. The directory lists variable dates and an application window on the first day of each quarter via <a href="mailto:raw@angelcomedy.co.uk">email</a>. It is worth keeping an eye on this one well in advance rather than relying on it for a last-minute gig.</p></section>
+  <section><h3>Comedy Cabin – Hoxton</h3><p>The Monday listing at Comedy Cabin provides an East London option with a <a href="https://www.comedycabin.club/apply" target="_blank" rel="noopener noreferrer">dedicated website application form</a>. If you're building a regular practice routine, it is worth looking at the Monday slots alongside other nights later in the week.</p></section>
+  <section><h3>Comedy in Your Eye – Camden Eye</h3><p>The directory lists opportunities on Tuesdays, Wednesdays and Thursdays, with a monthly application form. That makes <a href="https://www.comedyinyoureye.com/" target="_blank" rel="noopener noreferrer">Comedy in Your Eye</a> worth investigating if your availability changes from week to week. Check which performances are open to applications rather than assuming every show at the venue is an open mic.</p></section>
+  <section><h3>Downstairs at the King's Head – Crouch End</h3><p>Not every London gig is booked through a social media form. The Thursday listing at Downstairs at the King's Head directs performers to call the number on its <a href="https://www.downstairsatthekingshead.com/ContactUs.aspx" target="_blank" rel="noopener noreferrer">contact page</a>. It's a useful example of how booking methods differ even within the same comedy scene.</p></section>
+ </div>
+ <h2 id="open-mics-by-day">London comedy open mics by day of the week</h2>
+ <p>Wednesday has the most fixed-day opportunities in our supplied London directory, followed by Thursday. Monday and Tuesday also offer several options. Use the day filter above to find the full set of matches, including fortnightly and monthly gigs.</p>
+ <div class="om-week-wrap"><table class="om-week"><caption>Typical recurring schedules, not a confirmed event calendar. Counts exclude Hitchin; variable-day gigs are not included.</caption><thead><tr><th scope="col">Day</th><th scope="col">Listed nights</th><th scope="col">Examples</th></tr></thead><tbody>
+ <tr><th scope="row">Monday</th><td>10</td><td>Comedy Bandits (Clapham), Comedy Cabin (Hoxton), Camden Comedy Uncut</td></tr>
+ <tr><th scope="row">Tuesday</th><td>10</td><td>2nd Row Comedy (Shoreditch), Comedy Virgins (Stockwell), TNT (Kentish Town)</td></tr>
+ <tr><th scope="row">Wednesday</th><td>18</td><td>Comedy Bandits, Cracked Comedy (King's Cross), Laugh Bath (Deptford), Hopscotch (Crystal Palace)</td></tr>
+ <tr><th scope="row">Thursday</th><td>13</td><td>Freedom Fridge (Kentish Town), Downstairs at the King's Head (Crouch End), Cats Comedy (Dalston)</td></tr>
+ <tr><th scope="row">Friday</th><td>4</td><td>Comedy Oxygen (Borough), Fridaze (Clapham), Untitled (Acton), Very Nice (Islington)</td></tr>
+ <tr><th scope="row">Saturday</th><td>0</td><td>No fixed Saturday nights in the supplied directory; check variable-day organisers.</td></tr>
+ <tr><th scope="row">Sunday</th><td>5</td><td>Soho Comedy Factory, Shtick (Kentish Town), Crack Comedy (Kingston), The OM (Holloway), Cucumber Comedy Club (Hackney)</td></tr>
+ </tbody></table></div>
+ <h3>Open mic comedy in London tonight or this weekend</h3>
+ <p>Choose today's weekday using the filters above, then check the organiser's latest announcement. A weekly night can still take a break, and a fortnightly or monthly listing does not tell you which particular week it runs. For a confirmed dated audience show, also browse our <a href="/comedy-shows/london.html">London comedy shows</a> and <a href="/blog/comedy-shows-this-weekend.html">comedy this weekend</a> pages. Saturday is a gap in the current recurring directory, not evidence that London has no Saturday open mics.</p>
+ <h2 id="open-mics-by-area">Where to find open mic comedy near you in London</h2>
+ <p>Travelling across London for a short stand-up set can take longer than the gig itself. Finding a few rooms near home, work or a convenient transport route is a sensible starting point for regular performing.</p>
+ <h3>North London: Camden, Islington, Kentish Town and Crouch End</h3>
+ <p>Camden Comedy Uncut and Funny Fix are Monday options, while Hot Comedy is listed for Tuesdays and Comedy in Your Eye for Tuesday to Thursday. Around Kentish Town, look at TNT on Tuesdays, Freedom Fridge on Thursdays and Shtick on Wednesdays and Sundays. Angel RAW, Underground in Islington and Ramshackle Collective in Tottenham give you other areas and booking routes to explore.</p>
+ <h3>South London: Clapham, Stockwell, Crystal Palace and beyond</h3>
+ <p>Comedy Bandits and Comedy Virgins offer several early-week options around Clapham and Stockwell. Further south, Hopscotch is listed on Wednesdays in Crystal Palace, Bite Me on monthly Thursdays, and Low Stakes on Wednesdays in Streatham Hill. Camberwell Comedy Club, Comedy Oxygen in Borough, Laugh Bath in Deptford and Queer Comedy Club at Betty &amp; Joans in Elephant and Castle broaden the search.</p>
+ <h3>East London: Shoreditch, Hoxton, Dalston and Hackney</h3>
+ <p>Look for Comedy Cabin and Too Far on Mondays, 2nd Row Comedy in Shoreditch on Tuesdays and Meet Cute in Hoxton or The Wednesday Bubble in Dalston on Wednesdays. Cats Comedy and The Comedy Industrial Complex are listed as fortnightly Thursday gigs, while That Wapping Comedy Night is a monthly Tuesday option.</p>
+ <h3>Central and West London: Soho, Covent Garden, Hammersmith and Acton</h3>
+ <p>Soho Comedy Factory is listed on Sundays and Mondays, with Cuts on fortnightly Thursdays and Big Nose operating across Soho and Highgate on Wednesdays and Thursdays. In Covent Garden, Hello How Are You Comedy is listed on Thursdays. Further west, try Backstreet in Hammersmith on Wednesdays, The Comedy Centre in Isleworth on Thursdays, or Untitled in Acton on monthly Fridays. Kilburn also has Monday listings for Compulsive and Jester Jesters.</p>
+ <h2 id="book-open-mic">How to sign up for an open mic comedy spot in London</h2>
+ <p>Unlike a conventional walk-in microphone night, many stand-up open mics allocate slots in advance. The application process depends on the organiser, so use the booking link on each card and follow their instructions.</p>
+ <ul>
+  <li><strong>Instagram forms and messages:</strong> <a href="https://www.instagram.com/2nd_row_comedy/" target="_blank" rel="noopener noreferrer">2nd Row Comedy</a>, <a href="https://www.instagram.com/camdencomedybooking/?hl=en" target="_blank" rel="noopener noreferrer">Camden Comedy Uncut</a> and <a href="https://www.instagram.com/funnyfix1/" target="_blank" rel="noopener noreferrer">Funny Fix</a> illustrate different social media booking routes.</li>
+  <li><strong>Booking apps:</strong> Backstreet, Bear Hug Comedy, Cuts and Quintessential list Gig Gag as their booking method. <a href="https://confirmed.show/surveys/974215-btge" target="_blank" rel="noopener noreferrer">Underground</a> and <a href="https://queercomedyclub.co.uk/" target="_blank" rel="noopener noreferrer">Queer Comedy Club</a> list Confirmed.</li>
+  <li><strong>Website applications:</strong> <a href="https://www.comedycabin.club/apply" target="_blank" rel="noopener noreferrer">Comedy Cabin</a>, <a href="https://comedyvirgins.makeplans.com/services" target="_blank" rel="noopener noreferrer">Comedy Virgins</a> and <a href="https://ramshacklecollective.com/" target="_blank" rel="noopener noreferrer">Ramshackle Collective</a> provide website-based routes.</li>
+  <li><strong>Email and application windows:</strong> <a href="https://thefreedomfridge.weebly.com/booking-a-spot.html" target="_blank" rel="noopener noreferrer">Freedom Fridge</a> lists email booking; Angel RAW lists a quarterly email window, and several other organisers use monthly forms.</li>
+ </ul>
+ <p>Before applying, check whether first-time acts are accepted, how long the set is, when to arrive and whether you need to bring an audience member. Wait for confirmation before travelling. A recurring day is a useful planning guide, not a guaranteed performance slot.</p>
+ <h3>Open mic comedy for beginners: preparing your first stand-up set</h3>
+ <p>Watch a night before you perform if you can. You'll learn how the host introduces acts, how the room responds and how the set timings work. Write and practise a short routine to fit the time you are offered, rather than assuming every gig gives you five minutes. Start with material you're comfortable delivering, learn your opening and closing lines, and be ready to finish when the host signals. The aim of an early gig is to learn what works in front of a real audience, not to perfect your entire act in one evening.</p>
+ <h3>What is a bringer gig? Where can I find non-bringer comedy gigs?</h3>
+ <p>A bringer gig asks the performer to bring one or more audience members; a non-bringer night does not impose that requirement. If you're new to London or want to perform regularly without asking friends to attend every night, the distinction matters. The supplied listings do not establish which gigs currently have a bringer policy, so check the organiser's requirements before booking. Non-bringer does not automatically mean free or walk-in.</p>
+ <h2>Free open mic comedy in London: watching versus performing</h2>
+ <p>Some comedy nights may offer free entry, donations or paid audience tickets, while performer booking arrangements can be different. The recurring directory provides application information, not verified audience prices. Check the organiser's ticket page before attending, or visit our <a href="/blog/free-comedy-london.html">free comedy in London guide</a> for more options. Never assume a performance application link doubles as an audience ticket.</p>
+ <h2 id="open-mic-faq">Frequently asked questions about London comedy open mics</h2>
+ <div class="om-faq">
+  <details open><summary>Can I perform stand-up in London with no experience?</summary><p>Yes, open mic comedy is a route into stand-up, but individual organisers may have experience or eligibility requirements. Choose a gig with a clear application process and confirm that first-time performers are accepted.</p></details>
+  <details><summary>Do I need to book a comedy open mic in advance?</summary><p>Many nights in this guide use advance applications through forms, apps, emails or social media. Check the booking method shown on the card; don't assume a walk-in slot is available.</p></details>
+  <details><summary>How long is a stand-up open mic set?</summary><p>Short sets are common, often around five minutes, but set lengths differ. Confirm the time allocated by your organiser and prepare material to fit it.</p></details>
+  <details><summary>Can I just watch an open mic comedy night?</summary><p>Many nights welcome an audience, but entry conditions and prices vary. Ask the organiser for audience booking information, especially when the card links to a performer application.</p></details>
+  <details><summary>What is the difference between an open mic and a work-in-progress show?</summary><p>An open mic is defined by who can apply to perform. A work-in-progress show describes unfinished or developing material, often performed by one booked comedian. A WIP or new-material night is not automatically an open mic. Our open mic cards use the open-mic classification rather than WIP keywords alone.</p></details>
+  <details><summary>What is a comedy gong show?</summary><p>A gong show is a competitive format in which performers may be stopped before completing their allotted time. It is only an open-mic opportunity when the organiser accepts performer applications. Check its entry rules and format before applying.</p></details>
+  <details><summary>Which day has the most comedy open mics in London?</summary><p>Wednesday has the most fixed-day listings in our supplied directory (18), with Thursday next (13). These counts reflect recurring entries rather than verified events on a particular date.</p></details>
+ </div>
+ <p class="om-guide-end">Ready to find a gig? <a href="#open-mic-shows">Return to the London open mic listings and filters</a>, explore the <a href="/blog/open-mic-comedy-uk.html">UK open mic comedy guide</a>, or read about the <a href="/blog/famous-comedy-clubs-uk.html">famous comedy clubs shaping the British circuit</a>.</p>
 </section>
 
 
@@ -159,8 +240,11 @@ fetch("/includes/analytics.html")
       <strong>Related pages:</strong><br>
       <a href="/blog/">Comedy Blog</a>
       <a href="/">Homepage</a>
-      <a href="/comedy-shows/manchester">Manchester Comedy Shows</a>
-      <a href="/comedy-shows/london">London Comedy Shows</a>
+      <a href="/comedy-shows/manchester.html">Manchester Comedy Shows</a>
+      <a href="/comedy-shows/london.html">London Comedy Shows</a>
+      <a href="/blog/free-comedy-london.html">Free Comedy London</a>
+      <a href="/blog/open-mic-comedy-uk.html">Open Mic Comedy UK</a>
+      <a href="/blog/famous-comedy-clubs-uk.html">Famous Comedy Clubs</a>
     </div>
   </div>
 </main>
