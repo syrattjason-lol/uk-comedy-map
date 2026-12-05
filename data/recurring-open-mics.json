@@ -15,7 +15,10 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/2nd_row_comedy/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "https://dscyxpgpqbjfz.cloudfront.net/2026/09/24/1056164/DT_1056164_1920x1440.jpg",
+    "image_source": "https://www.enjoy.ly/uk/activity/27805408/free-shoreditch-comedy-the-cornershop-london",
+    "image_kind": "gig_or_venue"
   },
   {
     "comedian": "Angel Raw – Open Mic",
@@ -33,7 +36,10 @@
     "booking_method": "Email on 1st day of quarter",
     "booking_url": "mailto:raw@angelcomedy.co.uk",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "https://dice-media.imgix.net/attachments/2025-10-17/a9507cdf-9c52-490e-998c-2a68139c97be.jpg?w=768",
+    "image_source": "https://www.angelcomedy.co.uk/event-detail/angel-comedy-raw-wednesdays-free-wed-22nd-oct-the-camden-head-london-tickets-202510221930/",
+    "image_kind": "gig_or_venue"
   },
   {
     "comedian": "Backstreet – Open Mic",
@@ -51,7 +57,9 @@
     "booking_method": "Gig Gag App",
     "booking_url": "https://www.instagram.com/backstreetcomedyclub/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Bear Hug Comedy – Open Mic",
@@ -69,7 +77,9 @@
     "booking_method": "Gig Gag App",
     "booking_url": "https://www.instagram.com/bearhugcomedy/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Big Nose – Open Mic",
@@ -88,7 +98,9 @@
     "booking_method": "Email linked on FB group",
     "booking_url": "https://www.facebook.com/bignosecomedy?locale=en_GB",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Bite Me – Open Mic",
@@ -106,7 +118,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/biteme_comedy/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Camberwell Comedy Club – Open Mic",
@@ -124,7 +138,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/camberwellcomedyclub/?hl=en",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Camden Comedy Uncut – Open Mic",
@@ -142,7 +158,10 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/camdencomedybooking/?hl=en",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "https://static.designmynight.com/uploads/2025/04/Camden-Comedy-Club-3-optimised.jpg",
+    "image_source": "https://www.designmynight.com/london/event-space/camden/camden-comedy-club",
+    "image_kind": "gig_or_venue"
   },
   {
     "comedian": "Cats Comedy – Open Mic",
@@ -160,7 +179,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/wearecatscomedy?igsh=MXIxZXF6bWduejcyMA==",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Comedy Bandits – Open Mic",
@@ -179,7 +200,10 @@
     "booking_method": "Bi monthly form",
     "booking_url": "https://www.facebook.com/groups/901830840501034/?ref=share",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "https://uploads.tickettailorassets.com/c_scale,w_768/v1/production/userfiles/ks0khvzebleofr6qkjmr.jpg?_a=BAAAEvGY",
+    "image_source": "https://www.facebook.com/groups/901830840501034/",
+    "image_kind": "gig_or_venue"
   },
   {
     "comedian": "Comedy Cabin – Open Mic",
@@ -197,7 +221,10 @@
     "booking_method": "Form linked on website",
     "booking_url": "https://www.comedycabin.club/apply",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "https://www.comedycabin.club/cc-media/site-og.jpg",
+    "image_source": "https://www.comedycabin.club/",
+    "image_kind": "gig_or_venue"
   },
   {
     "comedian": "Comedy In Your Eye – Open Mic",
@@ -217,7 +244,10 @@
     "booking_method": "Monthly form",
     "booking_url": "https://www.comedyinyoureye.com/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "https://dice-media.imgix.net/attachments/2026-01-24/56e653cd-8e14-4e07-987a-d036fc294f7f.jpg?w=768&auto=format%2Ccompress",
+    "image_source": "https://www.comedyinyoureye.com/",
+    "image_kind": "gig_or_venue"
   },
   {
     "comedian": "Comedy Incorporated – Open Mic",
@@ -237,7 +267,9 @@
     "booking_method": "Bi monthly form",
     "booking_url": "https://www.instagram.com/comedyincorporated/?hl=en",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Comedy Oxygen – Open Mic",
@@ -255,7 +287,9 @@
     "booking_method": "Email linked on FB group",
     "booking_url": "https://www.facebook.com/comedyox",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Comedy Virgins – Open Mic",
@@ -274,7 +308,10 @@
     "booking_method": "Book on website",
     "booking_url": "https://comedyvirgins.makeplans.com/services",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "https://www.beyondthejoke.co.uk/sites/default/files/styles/large/public/comedy_virgins.jpg?itok=og310VwS",
+    "image_source": "https://www.beyondthejoke.co.uk/content/9963/cavendish-s-comedy-virgins",
+    "image_kind": "gig_or_venue"
   },
   {
     "comedian": "Compulsive – Open Mic",
@@ -292,7 +329,9 @@
     "booking_method": "Monthly form",
     "booking_url": "https://www.facebook.com/groups/1453439718324511/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Crack Comedy – Open Mic",
@@ -310,7 +349,9 @@
     "booking_method": "Form posted on facebook",
     "booking_url": "https://www.facebook.com/crackcomedy/?locale=en_GB",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Cracked Comedy – Open Mic",
@@ -328,7 +369,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/crackedcomedyldn/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Cucumber Comedy Club – Open Mic",
@@ -346,7 +389,9 @@
     "booking_method": "To be confirmed",
     "booking_url": "https://www.instagram.com/cucumbercomedyclub/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Cuts – Open Mic",
@@ -364,7 +409,9 @@
     "booking_method": "Gig Gag App",
     "booking_url": "https://www.instagram.com/wearecutscomedy/?hl=en",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Downstairs at the Kings Head – Open Mic",
@@ -382,7 +429,10 @@
     "booking_method": "Call - number on website",
     "booking_url": "https://www.downstairsatthekingshead.com/ContactUs.aspx",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "https://media.timeout.com/images/133707/image.jpg",
+    "image_source": "https://www.timeout.com/london/comedy/downstairs-at-the-kings-head-comedy-variety-cabaret",
+    "image_kind": "gig_or_venue"
   },
   {
     "comedian": "Elgin Marvels – Open Mic",
@@ -400,7 +450,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/p/DQWFiptDVQs/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Fool & Co – Open Mic",
@@ -418,7 +470,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/foolandcomedy/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Freedom Fridge – Open Mic",
@@ -436,7 +490,9 @@
     "booking_method": "Email on website",
     "booking_url": "https://thefreedomfridge.weebly.com/booking-a-spot.html",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Fridaze – Open Mic",
@@ -454,7 +510,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/fridazelondon/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Funny Fix – Open Mic",
@@ -472,7 +530,9 @@
     "booking_method": "DM Instagram page",
     "booking_url": "https://www.instagram.com/funnyfix1/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "G&B – Open Mic",
@@ -490,7 +550,10 @@
     "booking_method": "Email linked on FB group",
     "booking_url": "https://m.facebook.com/groups/gbcomedy/?ref=share",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "https://gab-comedy.co.uk/wp-content/uploads/2026/11/Dec-7th-scaled-e1795297292757.jpg",
+    "image_source": "https://gab-comedy.co.uk/",
+    "image_kind": "gig_or_venue"
   },
   {
     "comedian": "Hello How Are You Comedy – Open Mic",
@@ -508,7 +571,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/hello__comedy/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Hilarity Unlimited (formerly Sunset) – Open Mic",
@@ -527,7 +592,9 @@
     "booking_url": "https://comedy-booking-app.vercel.app/",
     "source_type": "manual_recurring",
     "source": "Supplied London open mic spreadsheet",
-    "location_note": "Includes Watford outside Greater London."
+    "location_note": "Includes Watford outside Greater London.",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Hopscotch – Open Mic",
@@ -545,7 +612,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/hopscotchcomedy/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Hot Comedy – Open Mic",
@@ -563,7 +632,9 @@
     "booking_method": "Message on Instagram",
     "booking_url": "https://www.instagram.com/hotcomedycamden/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Jester Jesters – Open Mic",
@@ -581,7 +652,9 @@
     "booking_method": "Email linked on website",
     "booking_url": "http://jesterjesters.com/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Laugh Bath – Open Mic",
@@ -599,7 +672,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/the.laugh.bath/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Laughs at the Slamb – Open Mic",
@@ -617,7 +692,9 @@
     "booking_method": "Monthly form",
     "booking_url": "https://www.facebook.com/groups/1453439718324511/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Lolipops – Open Mic",
@@ -635,7 +712,9 @@
     "booking_method": "Monthly form",
     "booking_url": "https://www.facebook.com/groups/519963320120537/?ref=share",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Low Stakes – Open Mic",
@@ -653,7 +732,9 @@
     "booking_method": "Email on FB page",
     "booking_url": "https://www.facebook.com/lowstakescomedy",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Manners & Mash – Open Mic",
@@ -671,7 +752,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/manners_and_mash/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Meet Cute – Open Mic",
@@ -689,7 +772,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/meet_cutecomedy/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Phantom Comedy – Open Mic",
@@ -707,7 +792,9 @@
     "booking_method": "Monthly form",
     "booking_url": "https://www.instagram.com/phantom_comedy",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Queer Comedy Club – Open Mic",
@@ -725,7 +812,9 @@
     "booking_method": "Confirmed app",
     "booking_url": "https://queercomedyclub.co.uk/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Quintessential – Open Mic",
@@ -743,7 +832,9 @@
     "booking_method": "Gig Gag App",
     "booking_url": "https://www.instagram.com/quinntessentialcomedy/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Ramshackle Collective – Open Mic",
@@ -761,7 +852,9 @@
     "booking_method": "Link on website",
     "booking_url": "https://ramshacklecollective.com/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Shtick – Open Mic",
@@ -780,7 +873,9 @@
     "booking_method": "Monthly form",
     "booking_url": "https://www.facebook.com/SundayShtick/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Slap & Giggle – Open Mic",
@@ -798,7 +893,10 @@
     "booking_method": "Weekly booking cycle (method not specified)",
     "booking_url": "https://1ad7c92c.sibforms.com/serve/MUIFAEdNGRY4FFeq_vhIfeB27XBZw3OkqnkXFbkw78lfy-D5_0rF-rePsk-pmvHVwgTL2Jm-GyGyga1Srv3HDZ9iX976JnA-JbEWPiiebMMMJUFodlIncHLgCSe0b8YN5TpCSJngV5kcPVGk3759OX4tmzcea7IVf23s05Ylnxzh2C-ncm_eCHuGXe-8YmXuJj5IzBT3DCNh3lu4",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "https://static.wixstatic.com/media/e274bd_eff94c4248c24cffab63ee463f45dd75~mv2.jpg/v1/fill/w_816,h_459,al_c,q_85/e274bd_eff94c4248c24cffab63ee463f45dd75~mv2.jpg",
+    "image_source": "https://www.slapandgigglecomedy.com/",
+    "image_kind": "gig_or_venue"
   },
   {
     "comedian": "Soho Comedy Factory – Open Mic",
@@ -817,7 +915,10 @@
     "booking_method": "Weekly booking cycle (method not specified)",
     "booking_url": "https://www.instagram.com/sohocomedyfactory/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "https://res.cloudinary.com/dhcphbjm7/image/upload/v1727125235/Sunday_night_comedy_ehrbng.jpg",
+    "image_source": "https://www.sohocomedyfactory.com/",
+    "image_kind": "gig_or_venue"
   },
   {
     "comedian": "That Wapping Comedy Night – Open Mic",
@@ -835,7 +936,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/wapping.comedy/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "The Comedy Centre – Open Mic",
@@ -853,7 +956,9 @@
     "booking_method": "Gig Gag App",
     "booking_url": "https://www.instagram.com/thecomedycentrelondon/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "The Comedy Industrial Complex – Open Mic",
@@ -871,7 +976,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/thecomedyindustrialcomplex/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "The OM – Open Mic",
@@ -889,7 +996,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/theomcomedyclub/?hl=en",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "The Wednesday Bubble – Open Mic",
@@ -907,7 +1016,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/the_wednesday_bubble/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "TNT – Open Mic",
@@ -925,7 +1036,9 @@
     "booking_method": "Facebook",
     "booking_url": "https://www.facebook.com/groups/341746814250/?locale=en_GB",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Too Far – Open Mic",
@@ -943,7 +1056,9 @@
     "booking_method": "Monthly form",
     "booking_url": "https://www.instagram.com/toofarcomedy/?hl=en",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Underground – Open Mic",
@@ -961,7 +1076,9 @@
     "booking_method": "Confirmed app",
     "booking_url": "https://confirmed.show/surveys/974215-btge",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Untitled – Open Mic",
@@ -979,7 +1096,9 @@
     "booking_method": "Monthly form",
     "booking_url": "https://www.instagram.com/untitled_comedy__/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Very Nice – Open Mic",
@@ -997,7 +1116,9 @@
     "booking_method": "Form linked on Instagram",
     "booking_url": "https://www.instagram.com/verynice_comedy/",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Virtue – Open Mic",
@@ -1015,7 +1136,9 @@
     "booking_method": "Gig Gag App",
     "booking_url": "https://www.facebook.com/virtuecomedy1/?locale=en_GB",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "Your Friend and Mine – Open Mic",
@@ -1033,7 +1156,9 @@
     "booking_method": "DM Instagram page",
     "booking_url": "https://www.instagram.com/yourfriendandminecomedy/?hl=en",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   },
   {
     "comedian": "FONO (Hitchin) – Open Mic",
@@ -1051,6 +1176,8 @@
     "booking_method": "Form posted on Instagram",
     "booking_url": "https://www.instagram.com/foronenightonlyhitchin/?hl=en",
     "source_type": "manual_recurring",
-    "source": "Supplied London open mic spreadsheet"
+    "source": "Supplied London open mic spreadsheet",
+    "image": "/images/default-comedy.jpg",
+    "image_kind": "generic"
   }
 ]
