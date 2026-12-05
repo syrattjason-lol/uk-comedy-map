@@ -1,0 +1,1056 @@
+[
+  {
+    "comedian": "2nd Row Comedy – Open Mic",
+    "venue": "Piehole, Shoreditch",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Tuesday · Weekly",
+    "days": [
+      "tuesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/2nd_row_comedy/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Angel Raw – Open Mic",
+    "venue": "Camden Head, Angel",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Various · Various",
+    "days": [
+      "varies"
+    ],
+    "frequency": "Various",
+    "booking_method": "Email on 1st day of quarter",
+    "booking_url": "mailto:raw@angelcomedy.co.uk",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Backstreet – Open Mic",
+    "venue": "Hammersmith",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Wednesday · Weekly",
+    "days": [
+      "wednesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Gig Gag App",
+    "booking_url": "https://www.instagram.com/backstreetcomedyclub/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Bear Hug Comedy – Open Mic",
+    "venue": "Oxford Street",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Wednesday · Weekly",
+    "days": [
+      "wednesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Gig Gag App",
+    "booking_url": "https://www.instagram.com/bearhugcomedy/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Big Nose – Open Mic",
+    "venue": "Zebranos Soho, Boogaloo Highgate",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Weds & Thurs · Weekly",
+    "days": [
+      "wednesday",
+      "thursday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Email linked on FB group",
+    "booking_url": "https://www.facebook.com/bignosecomedy?locale=en_GB",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Bite Me – Open Mic",
+    "venue": "Sparrowhawk, Crystal Palace",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Thursday · Monthly",
+    "days": [
+      "thursday"
+    ],
+    "frequency": "Monthly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/biteme_comedy/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Camberwell Comedy Club – Open Mic",
+    "venue": "The Sun, Camberwell",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Wednesday · Fortnightly",
+    "days": [
+      "wednesday"
+    ],
+    "frequency": "Fortnightly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/camberwellcomedyclub/?hl=en",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Camden Comedy Uncut – Open Mic",
+    "venue": "Camden Comedy Club",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Monday · Weekly",
+    "days": [
+      "monday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/camdencomedybooking/?hl=en",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Cats Comedy – Open Mic",
+    "venue": "Copper Cats, Dalston",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Thursday · Fortnightly",
+    "days": [
+      "thursday"
+    ],
+    "frequency": "Fortnightly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/wearecatscomedy?igsh=MXIxZXF6bWduejcyMA==",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Comedy Bandits – Open Mic",
+    "venue": "The Railway Clapham",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Mon & Weds · Weekly",
+    "days": [
+      "monday",
+      "wednesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Bi monthly form",
+    "booking_url": "https://www.facebook.com/groups/901830840501034/?ref=share",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Comedy Cabin – Open Mic",
+    "venue": "Hoxton",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Mon · Weekly",
+    "days": [
+      "monday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Form linked on website",
+    "booking_url": "https://www.comedycabin.club/apply",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Comedy In Your Eye – Open Mic",
+    "venue": "Camden Eye",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Tues, Weds, Thurs · Weekly",
+    "days": [
+      "tuesday",
+      "wednesday",
+      "thursday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Monthly form",
+    "booking_url": "https://www.comedyinyoureye.com/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Comedy Incorporated – Open Mic",
+    "venue": "Haggerston, Putney, Tooting, Kentish Town",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Tues, Weds, Thurs · Weekly",
+    "days": [
+      "tuesday",
+      "wednesday",
+      "thursday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Bi monthly form",
+    "booking_url": "https://www.instagram.com/comedyincorporated/?hl=en",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Comedy Oxygen – Open Mic",
+    "venue": "The Trinity, Borough",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Friday · Weekly",
+    "days": [
+      "friday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Email linked on FB group",
+    "booking_url": "https://www.facebook.com/comedyox",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Comedy Virgins – Open Mic",
+    "venue": "Cavendish Arms, Stockwell",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Tues & Weds · Weekly",
+    "days": [
+      "tuesday",
+      "wednesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Book on website",
+    "booking_url": "https://comedyvirgins.makeplans.com/services",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Compulsive – Open Mic",
+    "venue": "Kilburn",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Monday · Weekly",
+    "days": [
+      "monday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Monthly form",
+    "booking_url": "https://www.facebook.com/groups/1453439718324511/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Crack Comedy – Open Mic",
+    "venue": "Kingston",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Sunday · Weekly",
+    "days": [
+      "sunday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Form posted on facebook",
+    "booking_url": "https://www.facebook.com/crackcomedy/?locale=en_GB",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Cracked Comedy – Open Mic",
+    "venue": "Kings Cross",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Wednesday · Weekly",
+    "days": [
+      "wednesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/crackedcomedyldn/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Cucumber Comedy Club – Open Mic",
+    "venue": "Hackney",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Sunday · Weekly",
+    "days": [
+      "sunday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "To be confirmed",
+    "booking_url": "https://www.instagram.com/cucumbercomedyclub/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Cuts – Open Mic",
+    "venue": "Cuts, Soho",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Thursday · Fortnightly",
+    "days": [
+      "thursday"
+    ],
+    "frequency": "Fortnightly",
+    "booking_method": "Gig Gag App",
+    "booking_url": "https://www.instagram.com/wearecutscomedy/?hl=en",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Downstairs at the Kings Head – Open Mic",
+    "venue": "Crouch End",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Thursday · Weekly",
+    "days": [
+      "thursday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Call - number on website",
+    "booking_url": "https://www.downstairsatthekingshead.com/ContactUs.aspx",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Elgin Marvels – Open Mic",
+    "venue": "Maida Vale",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Varies · Monthly",
+    "days": [
+      "varies"
+    ],
+    "frequency": "Monthly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/p/DQWFiptDVQs/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Fool & Co – Open Mic",
+    "venue": "The Albany, Great Portland Street",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Monday · Weekly",
+    "days": [
+      "monday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/foolandcomedy/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Freedom Fridge – Open Mic",
+    "venue": "Kentish Town",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Thursday · Weekly",
+    "days": [
+      "thursday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Email on website",
+    "booking_url": "https://thefreedomfridge.weebly.com/booking-a-spot.html",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Fridaze – Open Mic",
+    "venue": "Omnibus Clapham",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Friday · Monthly",
+    "days": [
+      "friday"
+    ],
+    "frequency": "Monthly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/fridazelondon/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Funny Fix – Open Mic",
+    "venue": "Prince Albert, Camden",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Monday · Fortnightly",
+    "days": [
+      "monday"
+    ],
+    "frequency": "Fortnightly",
+    "booking_method": "DM Instagram page",
+    "booking_url": "https://www.instagram.com/funnyfix1/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "G&B – Open Mic",
+    "venue": "Various",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Various · Various",
+    "days": [
+      "varies"
+    ],
+    "frequency": "Various",
+    "booking_method": "Email linked on FB group",
+    "booking_url": "https://m.facebook.com/groups/gbcomedy/?ref=share",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Hello How Are You Comedy – Open Mic",
+    "venue": "Amalfi Lounge, Covent Garden",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Thursday · Weekly",
+    "days": [
+      "thursday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/hello__comedy/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Hilarity Unlimited (formerly Sunset) – Open Mic",
+    "venue": "Harrow, Watford",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Various · Weekly",
+    "days": [
+      "varies"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Fill in form",
+    "booking_url": "https://comedy-booking-app.vercel.app/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet",
+    "location_note": "Includes Watford outside Greater London."
+  },
+  {
+    "comedian": "Hopscotch – Open Mic",
+    "venue": "Hopscotch Taproom, Crystal Palace",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Wednesday · Weekly",
+    "days": [
+      "wednesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/hopscotchcomedy/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Hot Comedy – Open Mic",
+    "venue": "Hot Toddy, Camden",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Tuesday · Weekly",
+    "days": [
+      "tuesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Message on Instagram",
+    "booking_url": "https://www.instagram.com/hotcomedycamden/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Jester Jesters – Open Mic",
+    "venue": "Kilburn",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Monday · Weekly",
+    "days": [
+      "monday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Email linked on website",
+    "booking_url": "http://jesterjesters.com/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Laugh Bath – Open Mic",
+    "venue": "Endeavour, Deptford",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Wednesday · Weekly",
+    "days": [
+      "wednesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/the.laugh.bath/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Laughs at the Slamb – Open Mic",
+    "venue": "The Slaughtered Lamb, Clerkenwell",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Wednesday · Weekly",
+    "days": [
+      "wednesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Monthly form",
+    "booking_url": "https://www.facebook.com/groups/1453439718324511/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Lolipops – Open Mic",
+    "venue": "Southwark, Hammersmith",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Tuesday · Weekly",
+    "days": [
+      "tuesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Monthly form",
+    "booking_url": "https://www.facebook.com/groups/519963320120537/?ref=share",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Low Stakes – Open Mic",
+    "venue": "Streatham Hill",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Wednesday · Weekly",
+    "days": [
+      "wednesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Email on FB page",
+    "booking_url": "https://www.facebook.com/lowstakescomedy",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Manners & Mash – Open Mic",
+    "venue": "The White Hart, Stoke Newington",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Tuesday · Monthly",
+    "days": [
+      "tuesday"
+    ],
+    "frequency": "Monthly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/manners_and_mash/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Meet Cute – Open Mic",
+    "venue": "Hoxton",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Wednesday · Fortnightly",
+    "days": [
+      "wednesday"
+    ],
+    "frequency": "Fortnightly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/meet_cutecomedy/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Phantom Comedy – Open Mic",
+    "venue": "Islington",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Wednesday · Monthly",
+    "days": [
+      "wednesday"
+    ],
+    "frequency": "Monthly",
+    "booking_method": "Monthly form",
+    "booking_url": "https://www.instagram.com/phantom_comedy",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Queer Comedy Club – Open Mic",
+    "venue": "Betty & Joans, Elephant and Castle",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Various · Weekly",
+    "days": [
+      "varies"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Confirmed app",
+    "booking_url": "https://queercomedyclub.co.uk/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Quintessential – Open Mic",
+    "venue": "Quinns Kentish Town",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Thursday · Fortnightly",
+    "days": [
+      "thursday"
+    ],
+    "frequency": "Fortnightly",
+    "booking_method": "Gig Gag App",
+    "booking_url": "https://www.instagram.com/quinntessentialcomedy/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Ramshackle Collective – Open Mic",
+    "venue": "Tottenham",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Tuesday · Weekly",
+    "days": [
+      "tuesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Link on website",
+    "booking_url": "https://ramshacklecollective.com/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Shtick – Open Mic",
+    "venue": "Rose and Crown, Kentish Town",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Weds & Sun · Weekly",
+    "days": [
+      "wednesday",
+      "sunday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Monthly form",
+    "booking_url": "https://www.facebook.com/SundayShtick/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Slap & Giggle – Open Mic",
+    "venue": "Various",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Various · Weekly",
+    "days": [
+      "varies"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Weekly booking cycle (method not specified)",
+    "booking_url": "https://1ad7c92c.sibforms.com/serve/MUIFAEdNGRY4FFeq_vhIfeB27XBZw3OkqnkXFbkw78lfy-D5_0rF-rePsk-pmvHVwgTL2Jm-GyGyga1Srv3HDZ9iX976JnA-JbEWPiiebMMMJUFodlIncHLgCSe0b8YN5TpCSJngV5kcPVGk3759OX4tmzcea7IVf23s05Ylnxzh2C-ncm_eCHuGXe-8YmXuJj5IzBT3DCNh3lu4",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Soho Comedy Factory – Open Mic",
+    "venue": "Soho",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Sun & Mon · Weekly",
+    "days": [
+      "monday",
+      "sunday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Weekly booking cycle (method not specified)",
+    "booking_url": "https://www.instagram.com/sohocomedyfactory/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "That Wapping Comedy Night – Open Mic",
+    "venue": "Prospect of Whitby, Wapping",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Tuesday · Monthly",
+    "days": [
+      "tuesday"
+    ],
+    "frequency": "Monthly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/wapping.comedy/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "The Comedy Centre – Open Mic",
+    "venue": "Milford Arms, Isleworth",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Thursday · Weekly",
+    "days": [
+      "thursday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Gig Gag App",
+    "booking_url": "https://www.instagram.com/thecomedycentrelondon/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "The Comedy Industrial Complex – Open Mic",
+    "venue": "London Fields",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Thursday · Fortnightly",
+    "days": [
+      "thursday"
+    ],
+    "frequency": "Fortnightly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/thecomedyindustrialcomplex/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "The OM – Open Mic",
+    "venue": "North Nineteen, Holloway",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Sunday · Fortnightly",
+    "days": [
+      "sunday"
+    ],
+    "frequency": "Fortnightly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/theomcomedyclub/?hl=en",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "The Wednesday Bubble – Open Mic",
+    "venue": "The Black Eel, Dalston",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Wednesday · Fortnightly",
+    "days": [
+      "wednesday"
+    ],
+    "frequency": "Fortnightly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/the_wednesday_bubble/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "TNT – Open Mic",
+    "venue": "The Vine, Kentish Town",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Tuesday · Weekly",
+    "days": [
+      "tuesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Facebook",
+    "booking_url": "https://www.facebook.com/groups/341746814250/?locale=en_GB",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Too Far – Open Mic",
+    "venue": "Artillery Arms, Old Street",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Monday · Weekly",
+    "days": [
+      "monday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Monthly form",
+    "booking_url": "https://www.instagram.com/toofarcomedy/?hl=en",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Underground – Open Mic",
+    "venue": "Regent Pub, Islington",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Monday · Weekly",
+    "days": [
+      "monday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "Confirmed app",
+    "booking_url": "https://confirmed.show/surveys/974215-btge",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Untitled – Open Mic",
+    "venue": "Act One Cinema, Acton",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Friday · Monthly",
+    "days": [
+      "friday"
+    ],
+    "frequency": "Monthly",
+    "booking_method": "Monthly form",
+    "booking_url": "https://www.instagram.com/untitled_comedy__/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Very Nice – Open Mic",
+    "venue": "Twilight Lates, Islington",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Friday · Monthly",
+    "days": [
+      "friday"
+    ],
+    "frequency": "Monthly",
+    "booking_method": "Form linked on Instagram",
+    "booking_url": "https://www.instagram.com/verynice_comedy/",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Virtue – Open Mic",
+    "venue": "Coach House, Picadilly",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Thursday · Monthly",
+    "days": [
+      "thursday"
+    ],
+    "frequency": "Monthly",
+    "booking_method": "Gig Gag App",
+    "booking_url": "https://www.facebook.com/virtuecomedy1/?locale=en_GB",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "Your Friend and Mine – Open Mic",
+    "venue": "Various South London",
+    "city": "London",
+    "state": "London",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Wednesday · Weekly",
+    "days": [
+      "wednesday"
+    ],
+    "frequency": "Weekly",
+    "booking_method": "DM Instagram page",
+    "booking_url": "https://www.instagram.com/yourfriendandminecomedy/?hl=en",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  },
+  {
+    "comedian": "FONO (Hitchin) – Open Mic",
+    "venue": "Market Theatre, Hitchin",
+    "city": "Hitchin",
+    "state": "East of England",
+    "type": "show",
+    "open_mic": true,
+    "recurring": true,
+    "schedule": "Friday · Monthly",
+    "days": [
+      "friday"
+    ],
+    "frequency": "Monthly",
+    "booking_method": "Form posted on Instagram",
+    "booking_url": "https://www.instagram.com/foronenightonlyhitchin/?hl=en",
+    "source_type": "manual_recurring",
+    "source": "Supplied London open mic spreadsheet"
+  }
+]
