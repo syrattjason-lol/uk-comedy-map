@@ -483,9 +483,14 @@ function isWeekend(dateString){
   return [0,5,6].includes(date.getDay());
 }
 
+function isOpenMic(show){
+  return show.open_mic === true || show.open_mic === 'true' ||
+    /^(open[ _-]?mic|new acts?)$/i.test(String(show.type || '').trim());
+}
 function isCheapShow(show){
+  if(show.recurring) return false; // No audience price supplied for recurring opportunities.
   const text = `${show.comedian || ''} ${show.venue || ''} ${show.tickets || ''} ${show.type || ''}`.toLowerCase();
-  return text.includes('free') || text.includes('cheap') || text.includes('open mic') || text.includes('pay what') || text.includes('£0') || text.includes('student');
+  return text.includes('free') || text.includes('cheap') || text.includes('pay what') || text.includes('£0') || text.includes('student');
 }
 
 function isPopularShow(show){
@@ -495,8 +500,9 @@ function isPopularShow(show){
 function filterShows(){
   let output = shows.slice();
   if (activeSearch) {
-    output = output.filter(show => `${show.comedian || ''} ${show.venue || ''} ${show.city || ''} ${show.state || ''} ${show.date || ''}`.toLowerCase().includes(activeSearch));
+    output = output.filter(show => `${show.comedian || ''} ${show.venue || ''} ${show.city || ''} ${show.state || ''} ${show.date || ''} ${show.schedule || ''} ${show.booking_method || ''}`.toLowerCase().includes(activeSearch));
   }
+  if (activeFilter === 'open-mic') output = output.filter(isOpenMic);
   if (activeFilter === 'featured') output = output.filter(show => show.premium || show.featured || show.type === 'tour');
   if (activeFilter === 'popular') output = output.filter(isPopularShow);
   if (activeFilter === 'weekend') output = output.filter(show => isWeekend(show.date));
@@ -513,9 +519,10 @@ function updateResults(){
 
 Promise.all([
   fetch('/data/clubs.json').then(r => r.ok ? r.json() : [] ).catch(() => []),
-  fetch('/data/shows.json').then(r => r.json())
+  fetch('/data/shows.json').then(r => r.json()),
+  fetch('/data/recurring-open-mics.json').then(r => r.ok ? r.json() : []).catch(() => [])
 ])
-.then(([clubs, showsData]) => {
+.then(([clubs, showsData, recurringData]) => {
   const container = document.getElementById('shows');
   if(!container) return;
 
@@ -539,13 +546,17 @@ Promise.all([
     .filter(show => show.comedian && show.venue && isFutureOrToday(show.date))
     .sort((a,b) => new Date(a.date) - new Date(b.date));
 
-  shows = [...premium, ...filteredShows];
+  const recurringShows = (Array.isArray(recurringData) ? recurringData : [])
+    .filter(show => show.recurring === true && isOpenMic(show) && show.booking_url)
+    .filter(matchesLocation);
+  // Recurring opportunities are undated: never fabricate a dated performance.
+  shows = [...premium, ...filteredShows, ...recurringShows];
   venueCounts = shows.reduce((acc, show) => {
     if(show.venue) acc[show.venue] = (acc[show.venue] || 0) + 1;
     return acc;
   }, {});
 
-  renderVenueCards(shows);
+  renderVenueCards(shows.filter(show => !show.recurring));
 
   if(!shows.length){
     container.innerHTML = '<div class="empty-state">Could not load show listings.</div>';
@@ -614,9 +625,11 @@ function renderShows(items){
     card.className = 'show-card';
     const title = String(show.comedian || 'Comedy show');
     const safeTitle = title.length > 80 ? title.substring(0,80) + '…' : title;
-    const dateLabel = show.premium ? show.date : new Date(show.date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    const dateLabel = show.recurring ? show.schedule : show.premium ? show.date : new Date(show.date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 
     const priceLabel = displayTicketPrice(show.price ?? show.ticket_price ?? show.cost);
+    const recurringLink = show.recurring && /^(https?:\/\/|mailto:)/i.test(show.booking_url || '') ? show.booking_url : '';
+    const cardLink = show.recurring ? recurringLink : show.tickets || '#';
 
     card.innerHTML = `
       <div class="show-image">
@@ -628,9 +641,10 @@ function renderShows(items){
         <p class="meta">📍 ${escapeHtml(show.city)}</p>
         <p class="meta">📅 ${escapeHtml(dateLabel)}</p>
         ${priceLabel ? `<p class="meta show-price">Price: ${escapeHtml(priceLabel)}</p>` : ''}
-        <a class="ticket-btn" href="${escapeHtml(show.tickets || '#')}" target="_blank" rel="noopener noreferrer">Tickets</a>
+        ${show.recurring ? `<p class="meta"><strong>Recurring open mic</strong> · Confirm date with organiser</p><p class="meta">${escapeHtml(show.booking_method || "")}</p>${show.location_note ? `<p class="meta">${escapeHtml(show.location_note)}</p>` : ""}` : ""}
+        ${cardLink ? `<a class="ticket-btn" href="${escapeHtml(cardLink)}" ${cardLink.startsWith("mailto:") ? "" : 'target="_blank" rel="noopener noreferrer"'}>${show.recurring ? "Booking / organiser info" : "Tickets"}</a>` : ""}
       </div>`;
-    ukcmBindTicketClick(card.querySelector('.ticket-btn'), show);
+    if (!show.recurring) ukcmBindTicketClick(card.querySelector('.ticket-btn'), show);
     container.appendChild(card);
   });
 }
@@ -692,6 +706,17 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  const cheapButton = document.querySelector('[data-show-filter="cheap"]');
+  if (cheapButton) {
+    cheapButton.textContent = 'Cheap / Free';
+    if (!document.querySelector('[data-show-filter="open-mic"]')) {
+      const openMicButton = cheapButton.cloneNode(false);
+      openMicButton.dataset.showFilter = 'open-mic';
+      openMicButton.classList.remove('active');
+      openMicButton.textContent = 'Open Mic';
+      cheapButton.after(openMicButton);
+    }
+  }
   document.querySelectorAll('[data-show-filter]').forEach(button => {
     button.addEventListener('click', () => {
       activeFilter = button.dataset.showFilter || 'all';
