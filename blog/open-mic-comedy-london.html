@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Open Mic Comedy in London</title>
+  <title>Open Mic Comedy London | Gigs &amp; Performer Sign-Ups</title>
+  <meta name="description" content="Find open mic comedy in London, browse upcoming shows and discover 58 recurring gigs in and around London with venue details and performer application links.">
+  <link rel="canonical" href="https://ukcomedymap.co.uk/blog/open-mic-comedy-london.html">
 <link rel="icon" href="/favicon.png">
   <link rel="stylesheet" href="/css/styles.css">
 <script>
@@ -25,6 +27,29 @@ fetch("/includes/analytics.html")
 .themed-show-card p{margin:5px 0;color:#555}
 .themed-show-card .ticket-btn{display:inline-flex;margin-top:12px;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,#FF3C5A,#c91635);color:#fff!important;font-weight:800;text-decoration:none}
 .themed-load-more{display:block;margin:26px auto 0;border:0;cursor:pointer;padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#FF3C5A,#c91635);color:#fff;font:inherit;font-weight:800}
+
+.om-jump{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.om-jump a{display:inline-block;background:#fff;border:1px solid #ddd;border-radius:999px;padding:9px 14px;font-weight:700;text-decoration:none;color:#222}
+.om-jump a:hover{border-color:#ff3c5a}
+.om-directory,.om-advice{margin:42px 0 26px;scroll-margin-top:100px;min-width:0}
+.om-directory .om-note{font-size:.91rem;line-height:1.6;color:#555;background:#f6f6f6;border-left:3px solid #ff3c5a;padding:12px 14px}
+.om-controls{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end;margin:20px 0}
+.om-controls[hidden],.om-directory [hidden]{display:none!important}
+.om-controls label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;font-weight:700;min-width:0}
+.om-controls input,.om-controls select,.om-controls button{box-sizing:border-box;width:100%;min-width:0;padding:10px;border:1px solid #ccc;background:#fff;border-radius:8px;color:#222;font:inherit}
+.om-controls button{cursor:pointer;font-weight:700;white-space:nowrap}
+.om-results{font-size:.9rem;color:#555;margin:8px 0 14px}
+.om-directory-grid{list-style:none!important;padding:0!important;margin:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.om-directory-card{list-style:none!important;margin:0!important;padding:16px!important;display:flex;flex-direction:column;gap:8px;min-width:0;border:1px solid #e2e2e2;border-radius:13px;background:#fff}
+.om-directory-card h3{font-size:1.12rem;line-height:1.3;margin:0!important;color:#222}
+.om-directory-card p{margin:0!important;font-size:.9rem;line-height:1.5;color:#555;overflow-wrap:anywhere}
+.om-tags{display:flex;flex-wrap:wrap;gap:6px}
+.om-tags span,.om-scope{font-size:.78rem;background:#f3f3f3;padding:4px 8px;border-radius:999px;color:#444}
+.om-directory-card .om-booking{display:block;margin-top:auto;padding-top:8px;font-weight:700;font-size:.88rem;color:#bf2040;text-decoration:underline;text-underline-offset:3px}
+#om-nearby{margin:26px 0}
+.om-directory a:focus-visible,.om-controls :focus-visible{outline:2px solid #c91635;outline-offset:2px}
+@media(max-width:720px){.om-controls{grid-template-columns:1fr 1fr}.om-controls label:first-child{grid-column:1/-1}.om-controls button{grid-column:1/-1}}
+@media(max-width:520px){.om-directory-grid{grid-template-columns:1fr}.om-directory-card{padding:14px!important}}
 </style>
 
 <script defer src="/js/themed-shows.js"></script>
@@ -49,28 +74,452 @@ fetch("/includes/analytics.html")
 <section class="hero compact">
   <div class="container">
     <h1>Open Mic Comedy in London</h1>
-    <p>Take a look at show, tour and open mic reviews as well as my perspective of the comedy world!</p>
+    <p>Find London comedy open mics to watch or perform at, with recurring gig schedules and links to apply for stand-up spots.</p>
   </div>
 </section>
 
 <main class="container article">
   <div class="article-wrap">
     
-<h1>Open Mic Comedy in London</h1>
-<p>London has one of the largest open mic comedy scenes in the UK.</p>
-<h2>Angel Comedy Open Mic</h2>
-<p>Regular open mic nights where new comedians can perform.</p>
-<h2>Backyard Comedy Club</h2>
-<p>Hosts open mic nights and new material shows.</p>
-
-    
-<section class="themed-listings-section" data-themed-shows data-filter-mode="open-mic" data-show-limit="24" data-filter-city="London">
+<p>Whether you're looking to watch grassroots stand-up or want to get on stage yourself, use this guide to discover London comedy open mics and find out how to book a performance spot.</p>
+ <nav class="om-jump" aria-label="Open mic guide sections"><a href="#open-mic-shows">Upcoming comedy shows</a><a href="#open-mic-directory">Performer directory · 58 listings</a></nav>
+ <section id="open-mic-shows" class="themed-listings-section" data-themed-shows data-filter-mode="open-mic" data-show-limit="24" data-filter-city="London">
   <h2>Upcoming Open Mic Comedy in London</h2>
-  <p>These live listings are automatically filtered for open mic, new act, new material and work-in-progress comedy in London.</p>
+  <p>Browse upcoming comedy listings, including open mic, new-act and new-material shows. For performer applications, use the separate recurring gig directory below; some live shows do not offer open slots.</p>
   <p class="themed-show-status" aria-live="polite">Loading matching comedy shows…</p>
   <div class="show-grid themed-show-grid"></div>
   <button class="themed-load-more" type="button" hidden>Load more shows</button>
 </section>
+<section id="open-mic-directory" class="om-directory" aria-labelledby="om-directory-heading">
+ <h2 id="om-directory-heading">Where to perform: London comedy open mic directory</h2>
+ <p>Find recurring comedy nights and learn how to apply for a stand-up slot. Browse by day, frequency or venue name. Some organisers book through Instagram forms, Facebook groups, Gig Gag or Confirmed; others take applications by email or through their own websites.</p>
+ <p class="om-note">This directory is based on a supplied list of recurring gigs, not individually verified dates. Confirm the current schedule, performer eligibility, availability and any bringer requirements with the organiser before travelling. A listing does not guarantee an available spot.</p>
+ <div class="om-controls" hidden>
+  <label>Search gigs or areas<input id="om-search" type="search" placeholder="e.g. Camden, Clapham, Gig Gag"></label>
+  <label>Day<select id="om-day"><option value="">Any day</option><option value="monday">Monday</option><option value="tuesday">Tuesday</option><option value="wednesday">Wednesday</option><option value="thursday">Thursday</option><option value="friday">Friday</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option><option value="varies">Variable days</option></select></label>
+  <label>Frequency<select id="om-frequency"><option value="">Any frequency</option><option value="weekly">Weekly</option><option value="fortnightly">Fortnightly</option><option value="monthly">Monthly</option><option value="various">Various</option></select></label>
+  <button type="button" id="om-reset">Clear filters</button>
+ </div>
+ <p id="om-results" class="om-results" aria-live="polite">58 listings including one nearby gig outside London</p>
+ <ul class="om-directory-grid">
+ <li class="om-directory-card" data-days="tuesday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>2nd Row Comedy</h3>
+  <p class="om-venue">Piehole, Shoreditch</p>
+  <div class="om-tags"><span>Tuesday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/2nd_row_comedy/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="varies" data-frequency="various" data-scope="london" data-source-flag="no">
+  <h3>Angel Raw</h3>
+  <p class="om-venue">Camden Head, Angel</p>
+  <div class="om-tags"><span>Various</span><span>Various</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Email on 1st day of quarter</p>
+  <a class="om-booking" href="mailto:raw@angelcomedy.co.uk">Email Angel RAW <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="wednesday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Backstreet</h3>
+  <p class="om-venue">Hammersmith</p>
+  <div class="om-tags"><span>Wednesday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Gig Gag App</p>
+  <a class="om-booking" href="https://www.instagram.com/backstreetcomedyclub/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="wednesday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Bear Hug Comedy</h3>
+  <p class="om-venue">Oxford Street</p>
+  <div class="om-tags"><span>Wednesday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Gig Gag App</p>
+  <a class="om-booking" href="https://www.instagram.com/bearhugcomedy/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="wednesday thursday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Big Nose</h3>
+  <p class="om-venue">Zebranos Soho, Boogaloo Highgate</p>
+  <div class="om-tags"><span>Weds &amp; Thurs</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Email linked on FB group</p>
+  <a class="om-booking" href="https://www.facebook.com/bignosecomedy?locale=en_GB" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="thursday" data-frequency="monthly" data-scope="london" data-source-flag="yes">
+  <h3>Bite Me</h3>
+  <p class="om-venue">Sparrowhawk, Crystal Palace</p>
+  <div class="om-tags"><span>Thursday</span><span>Monthly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/biteme_comedy/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="wednesday" data-frequency="fortnightly" data-scope="london" data-source-flag="yes">
+  <h3>Camberwell Comedy Club</h3>
+  <p class="om-venue">The Sun, Camberwell</p>
+  <div class="om-tags"><span>Wednesday</span><span>Fortnightly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/camberwellcomedyclub/?hl=en" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="monday" data-frequency="weekly" data-scope="london" data-source-flag="no">
+  <h3>Camden Comedy Uncut</h3>
+  <p class="om-venue">Camden Comedy Club</p>
+  <div class="om-tags"><span>Monday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/camdencomedybooking/?hl=en" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="thursday" data-frequency="fortnightly" data-scope="london" data-source-flag="no">
+  <h3>Cats Comedy</h3>
+  <p class="om-venue">Copper Cats, Dalston</p>
+  <div class="om-tags"><span>Thursday</span><span>Fortnightly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/wearecatscomedy?igsh=MXIxZXF6bWduejcyMA==" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="monday wednesday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Comedy Bandits</h3>
+  <p class="om-venue">The Railway Clapham</p>
+  <div class="om-tags"><span>Mon &amp; Weds</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Bi monthly form</p>
+  <a class="om-booking" href="https://www.facebook.com/groups/901830840501034/?ref=share" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="monday" data-frequency="weekly" data-scope="london" data-source-flag="no">
+  <h3>Comedy Cabin</h3>
+  <p class="om-venue">Hoxton</p>
+  <div class="om-tags"><span>Mon</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on website</p>
+  <a class="om-booking" href="https://www.comedycabin.club/apply" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="tuesday wednesday thursday" data-frequency="weekly" data-scope="london" data-source-flag="no">
+  <h3>Comedy In Your Eye</h3>
+  <p class="om-venue">Camden Eye</p>
+  <div class="om-tags"><span>Tues, Weds, Thurs</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Monthly form</p>
+  <a class="om-booking" href="https://www.comedyinyoureye.com/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="tuesday wednesday thursday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Comedy Incorporated</h3>
+  <p class="om-venue">Haggerston, Putney, Tooting, Kentish Town</p>
+  <div class="om-tags"><span>Tues, Weds, Thurs</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Bi monthly form</p>
+  <a class="om-booking" href="https://www.instagram.com/comedyincorporated/?hl=en" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="friday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Comedy Oxygen</h3>
+  <p class="om-venue">The Trinity, Borough</p>
+  <div class="om-tags"><span>Friday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Email linked on FB group</p>
+  <a class="om-booking" href="https://www.facebook.com/comedyox" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="tuesday wednesday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Comedy Virgins</h3>
+  <p class="om-venue">Cavendish Arms, Stockwell</p>
+  <div class="om-tags"><span>Tues &amp; Weds</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Book on website</p>
+  <a class="om-booking" href="https://comedyvirgins.makeplans.com/services" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="monday" data-frequency="weekly" data-scope="london" data-source-flag="no">
+  <h3>Compulsive</h3>
+  <p class="om-venue">Kilburn</p>
+  <div class="om-tags"><span>Monday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Monthly form</p>
+  <a class="om-booking" href="https://www.facebook.com/groups/1453439718324511/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="sunday" data-frequency="weekly" data-scope="london" data-source-flag="no">
+  <h3>Crack Comedy</h3>
+  <p class="om-venue">Kingston</p>
+  <div class="om-tags"><span>Sunday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form posted on facebook</p>
+  <a class="om-booking" href="https://www.facebook.com/crackcomedy/?locale=en_GB" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="wednesday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Cracked Comedy</h3>
+  <p class="om-venue">Kings Cross</p>
+  <div class="om-tags"><span>Wednesday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/crackedcomedyldn/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="sunday" data-frequency="weekly" data-scope="london" data-source-flag="unknown">
+  <h3>Cucumber Comedy Club</h3>
+  <p class="om-venue">Hackney</p>
+  <div class="om-tags"><span>Sunday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> To be confirmed</p>
+  <a class="om-booking" href="https://www.instagram.com/cucumbercomedyclub/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="thursday" data-frequency="fortnightly" data-scope="london" data-source-flag="yes">
+  <h3>Cuts</h3>
+  <p class="om-venue">Cuts, Soho</p>
+  <div class="om-tags"><span>Thursday</span><span>Fortnightly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Gig Gag App</p>
+  <a class="om-booking" href="https://www.instagram.com/wearecutscomedy/?hl=en" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="thursday" data-frequency="weekly" data-scope="london" data-source-flag="no">
+  <h3>Downstairs at the Kings Head</h3>
+  <p class="om-venue">Crouch End</p>
+  <div class="om-tags"><span>Thursday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Call - number on website</p>
+  <a class="om-booking" href="https://www.downstairsatthekingshead.com/ContactUs.aspx" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="varies" data-frequency="monthly" data-scope="london" data-source-flag="yes">
+  <h3>Elgin Marvels</h3>
+  <p class="om-venue">Maida Vale</p>
+  <div class="om-tags"><span>Varies</span><span>Monthly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/p/DQWFiptDVQs/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="monday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Fool &amp; Co</h3>
+  <p class="om-venue">The Albany, Great Portland Street</p>
+  <div class="om-tags"><span>Monday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/foolandcomedy/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="thursday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Freedom Fridge</h3>
+  <p class="om-venue">Kentish Town</p>
+  <div class="om-tags"><span>Thursday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Email on website</p>
+  <a class="om-booking" href="https://thefreedomfridge.weebly.com/booking-a-spot.html" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="friday" data-frequency="monthly" data-scope="london" data-source-flag="no">
+  <h3>Fridaze</h3>
+  <p class="om-venue">Omnibus Clapham</p>
+  <div class="om-tags"><span>Friday</span><span>Monthly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/fridazelondon/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="monday" data-frequency="fortnightly" data-scope="london" data-source-flag="yes">
+  <h3>Funny Fix</h3>
+  <p class="om-venue">Prince Albert, Camden</p>
+  <div class="om-tags"><span>Monday</span><span>Fortnightly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> DM Instagram page</p>
+  <a class="om-booking" href="https://www.instagram.com/funnyfix1/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="varies" data-frequency="various" data-scope="london" data-source-flag="yes">
+  <h3>G&amp;B</h3>
+  <p class="om-venue">Various</p>
+  <div class="om-tags"><span>Various</span><span>Various</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Email linked on FB group</p>
+  <a class="om-booking" href="https://m.facebook.com/groups/gbcomedy/?ref=share" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="thursday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Hello How Are You Comedy</h3>
+  <p class="om-venue">Amalfi Lounge, Covent Garden</p>
+  <div class="om-tags"><span>Thursday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/hello__comedy/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="varies" data-frequency="weekly" data-scope="mixed" data-source-flag="no">
+  <h3>Hilarity Unlimited (formerly Sunset)</h3>
+  <p class="om-venue">Harrow, Watford <span class="om-scope">London &amp; nearby</span></p>
+  <div class="om-tags"><span>Various</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Fill in form</p>
+  <a class="om-booking" href="https://comedy-booking-app.vercel.app/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="wednesday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Hopscotch</h3>
+  <p class="om-venue">Hopscotch Taproom, Crystal Palace</p>
+  <div class="om-tags"><span>Wednesday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/hopscotchcomedy/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="tuesday" data-frequency="weekly" data-scope="london" data-source-flag="no">
+  <h3>Hot Comedy</h3>
+  <p class="om-venue">Hot Toddy, Camden</p>
+  <div class="om-tags"><span>Tuesday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Message on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/hotcomedycamden/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="monday" data-frequency="weekly" data-scope="london" data-source-flag="no">
+  <h3>Jester Jesters</h3>
+  <p class="om-venue">Kilburn</p>
+  <div class="om-tags"><span>Monday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Email linked on website</p>
+  <a class="om-booking" href="http://jesterjesters.com/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="wednesday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Laugh Bath</h3>
+  <p class="om-venue">Endeavour, Deptford</p>
+  <div class="om-tags"><span>Wednesday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/the.laugh.bath/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="wednesday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Laughs at the Slamb</h3>
+  <p class="om-venue">The Slaughtered Lamb, Clerkenwell</p>
+  <div class="om-tags"><span>Wednesday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Monthly form</p>
+  <a class="om-booking" href="https://www.facebook.com/groups/1453439718324511/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="tuesday" data-frequency="weekly" data-scope="london" data-source-flag="no">
+  <h3>Lolipops</h3>
+  <p class="om-venue">Southwark, Hammersmith</p>
+  <div class="om-tags"><span>Tuesday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Monthly form</p>
+  <a class="om-booking" href="https://www.facebook.com/groups/519963320120537/?ref=share" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="wednesday" data-frequency="weekly" data-scope="london" data-source-flag="no">
+  <h3>Low Stakes</h3>
+  <p class="om-venue">Streatham Hill</p>
+  <div class="om-tags"><span>Wednesday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Email on FB page</p>
+  <a class="om-booking" href="https://www.facebook.com/lowstakescomedy" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="tuesday" data-frequency="monthly" data-scope="london" data-source-flag="yes">
+  <h3>Manners &amp; Mash</h3>
+  <p class="om-venue">The White Hart, Stoke Newington</p>
+  <div class="om-tags"><span>Tuesday</span><span>Monthly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/manners_and_mash/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="wednesday" data-frequency="fortnightly" data-scope="london" data-source-flag="unknown">
+  <h3>Meet Cute</h3>
+  <p class="om-venue">Hoxton</p>
+  <div class="om-tags"><span>Wednesday</span><span>Fortnightly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/meet_cutecomedy/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="wednesday" data-frequency="monthly" data-scope="london" data-source-flag="yes">
+  <h3>Phantom Comedy</h3>
+  <p class="om-venue">Islington</p>
+  <div class="om-tags"><span>Wednesday</span><span>Monthly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Monthly form</p>
+  <a class="om-booking" href="https://www.instagram.com/phantom_comedy" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="varies" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Queer Comedy Club</h3>
+  <p class="om-venue">Betty &amp; Joans, Elephant and Castle</p>
+  <div class="om-tags"><span>Various</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Confirmed app</p>
+  <a class="om-booking" href="https://queercomedyclub.co.uk/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="thursday" data-frequency="fortnightly" data-scope="london" data-source-flag="yes">
+  <h3>Quintessential</h3>
+  <p class="om-venue">Quinns Kentish Town</p>
+  <div class="om-tags"><span>Thursday</span><span>Fortnightly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Gig Gag App</p>
+  <a class="om-booking" href="https://www.instagram.com/quinntessentialcomedy/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="tuesday" data-frequency="weekly" data-scope="london" data-source-flag="unknown">
+  <h3>Ramshackle Collective</h3>
+  <p class="om-venue">Tottenham</p>
+  <div class="om-tags"><span>Tuesday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Link on website</p>
+  <a class="om-booking" href="https://ramshacklecollective.com/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="wednesday sunday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Shtick</h3>
+  <p class="om-venue">Rose and Crown, Kentish Town</p>
+  <div class="om-tags"><span>Weds &amp; Sun</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Monthly form</p>
+  <a class="om-booking" href="https://www.facebook.com/SundayShtick/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="varies" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Slap &amp; Giggle</h3>
+  <p class="om-venue">Various</p>
+  <div class="om-tags"><span>Various</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Weekly booking cycle (method not specified)</p>
+  <a class="om-booking" href="https://1ad7c92c.sibforms.com/serve/MUIFAEdNGRY4FFeq_vhIfeB27XBZw3OkqnkXFbkw78lfy-D5_0rF-rePsk-pmvHVwgTL2Jm-GyGyga1Srv3HDZ9iX976JnA-JbEWPiiebMMMJUFodlIncHLgCSe0b8YN5TpCSJngV5kcPVGk3759OX4tmzcea7IVf23s05Ylnxzh2C-ncm_eCHuGXe-8YmXuJj5IzBT3DCNh3lu4" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="monday sunday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Soho Comedy Factory</h3>
+  <p class="om-venue">Soho</p>
+  <div class="om-tags"><span>Sun &amp; Mon</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Weekly booking cycle (method not specified)</p>
+  <a class="om-booking" href="https://www.instagram.com/sohocomedyfactory/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="tuesday" data-frequency="monthly" data-scope="london" data-source-flag="no">
+  <h3>That Wapping Comedy Night</h3>
+  <p class="om-venue">Prospect of Whitby, Wapping</p>
+  <div class="om-tags"><span>Tuesday</span><span>Monthly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/wapping.comedy/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="thursday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>The Comedy Centre</h3>
+  <p class="om-venue">Milford Arms, Isleworth</p>
+  <div class="om-tags"><span>Thursday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Gig Gag App</p>
+  <a class="om-booking" href="https://www.instagram.com/thecomedycentrelondon/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="thursday" data-frequency="fortnightly" data-scope="london" data-source-flag="yes">
+  <h3>The Comedy Industrial Complex</h3>
+  <p class="om-venue">London Fields</p>
+  <div class="om-tags"><span>Thursday</span><span>Fortnightly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/thecomedyindustrialcomplex/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="sunday" data-frequency="fortnightly" data-scope="london" data-source-flag="yes">
+  <h3>The OM</h3>
+  <p class="om-venue">North Nineteen, Holloway</p>
+  <div class="om-tags"><span>Sunday</span><span>Fortnightly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/theomcomedyclub/?hl=en" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="wednesday" data-frequency="fortnightly" data-scope="london" data-source-flag="yes">
+  <h3>The Wednesday Bubble</h3>
+  <p class="om-venue">The Black Eel, Dalston</p>
+  <div class="om-tags"><span>Wednesday</span><span>Fortnightly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/the_wednesday_bubble/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="tuesday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>TNT</h3>
+  <p class="om-venue">The Vine, Kentish Town</p>
+  <div class="om-tags"><span>Tuesday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Facebook</p>
+  <a class="om-booking" href="https://www.facebook.com/groups/341746814250/?locale=en_GB" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="monday" data-frequency="weekly" data-scope="london" data-source-flag="yes">
+  <h3>Too Far</h3>
+  <p class="om-venue">Artillery Arms, Old Street</p>
+  <div class="om-tags"><span>Monday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Monthly form</p>
+  <a class="om-booking" href="https://www.instagram.com/toofarcomedy/?hl=en" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="monday" data-frequency="weekly" data-scope="london" data-source-flag="no">
+  <h3>Underground</h3>
+  <p class="om-venue">Regent Pub, Islington</p>
+  <div class="om-tags"><span>Monday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Confirmed app</p>
+  <a class="om-booking" href="https://confirmed.show/surveys/974215-btge" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="friday" data-frequency="monthly" data-scope="london" data-source-flag="no">
+  <h3>Untitled</h3>
+  <p class="om-venue">Act One Cinema, Acton</p>
+  <div class="om-tags"><span>Friday</span><span>Monthly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Monthly form</p>
+  <a class="om-booking" href="https://www.instagram.com/untitled_comedy__/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="friday" data-frequency="monthly" data-scope="london" data-source-flag="no">
+  <h3>Very Nice</h3>
+  <p class="om-venue">Twilight Lates, Islington</p>
+  <div class="om-tags"><span>Friday</span><span>Monthly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form linked on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/verynice_comedy/" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="thursday" data-frequency="monthly" data-scope="london" data-source-flag="yes">
+  <h3>Virtue</h3>
+  <p class="om-venue">Coach House, Picadilly</p>
+  <div class="om-tags"><span>Thursday</span><span>Monthly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Gig Gag App</p>
+  <a class="om-booking" href="https://www.facebook.com/virtuecomedy1/?locale=en_GB" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+<li class="om-directory-card" data-days="wednesday" data-frequency="weekly" data-scope="london" data-source-flag="no">
+  <h3>Your Friend and Mine</h3>
+  <p class="om-venue">Various South London</p>
+  <div class="om-tags"><span>Wednesday</span><span>Weekly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> DM Instagram page</p>
+  <a class="om-booking" href="https://www.instagram.com/yourfriendandminecomedy/?hl=en" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li>
+ </ul>
+ <div id="om-nearby"><h3>Nearby: outside London</h3><ul class="om-directory-grid"><li class="om-directory-card" data-days="friday" data-frequency="monthly" data-scope="nearby" data-source-flag="no">
+  <h3>FONO (Hitchin)</h3>
+  <p class="om-venue">Market Theatre, Hitchin <span class="om-scope">Outside London</span></p>
+  <div class="om-tags"><span>Friday</span><span>Monthly</span></div>
+  <p class="om-method"><strong>How to apply:</strong> Form posted on Instagram</p>
+  <a class="om-booking" href="https://www.instagram.com/foronenightonlyhitchin/?hl=en" target="_blank" rel="noopener noreferrer">Booking / organiser information <span aria-hidden="true">&rarr;</span></a>
+ </li></ul></div>
+ <p id="om-empty" hidden>No gigs match these filters. Try another day or search term.</p>
+</section>
+<section class="om-advice">
+ <h2>How to book an open mic comedy spot in London</h2>
+ <p>Most nights in the directory require you to apply in advance. Check the organiser's booking link, follow the instructions and wait for confirmation. If the organiser uses a monthly or quarterly application window, note the deadline. Ask about set length, arrival time, cancellation rules and whether you need to bring an audience member.</p>
+ <h3>Open mic vs new material</h3>
+ <p>An open mic is about who can apply to perform; a new-material night or work-in-progress show describes what the comedian is performing. Not all new-material shows accept open applications. The recurring directory is intended for finding performance opportunities, rather than promising a slot at every live show.</p>
+ <h3>What is a bringer gig?</h3>
+ <p>A bringer gig requires a performer to bring an audience member or members. Policies vary by organiser, so check before applying. A gig without a bringer requirement may still have other booking conditions.</p>
+</section>
+
 
     <div class="related-links">
       <strong>Related pages:</strong><br>
@@ -129,5 +578,31 @@ fetch("/includes/analytics.html")
 </footer>
 
 
+<script>
+(() => {
+ const root=document.getElementById('open-mic-directory');
+ if(!root)return;
+ const q=root.querySelector('#om-search'),day=root.querySelector('#om-day'),freq=root.querySelector('#om-frequency');
+ const cards=[...root.querySelectorAll('.om-directory-card')];
+ const count=root.querySelector('#om-results'),empty=root.querySelector('#om-empty'),nearby=root.querySelector('#om-nearby');
+ const normalise=value=>value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const render=()=>{
+  const tokens=normalise(q.value).split(/\s+/).filter(Boolean);
+  let shown=0,extra=0;
+  cards.forEach(card=>{
+   const match=tokens.every(t=>normalise(card.textContent).includes(t))&&(!day.value||card.dataset.days.split(' ').includes(day.value))&&(!freq.value||card.dataset.frequency===freq.value);
+   card.hidden=!match;
+   if(match){shown++;if(card.dataset.scope==='nearby')extra++;}
+  });
+  nearby.hidden=extra===0;
+  count.textContent=shown+' of '+cards.length+' listings'+(extra?' (including '+extra+' outside London)':'');
+  empty.hidden=shown!==0;
+ };
+ q.addEventListener('input',render);day.addEventListener('change',render);freq.addEventListener('change',render);
+ root.querySelector('#om-reset').addEventListener('click',()=>{q.value='';day.value='';freq.value='';render();q.focus();});
+ root.querySelector('.om-controls').hidden=false;
+ render();
+})();
+</script>
 </body>
 </html>
