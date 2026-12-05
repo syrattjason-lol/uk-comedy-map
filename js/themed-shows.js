@@ -8,6 +8,7 @@
   const city = normalise(root.dataset.filterCity || "");
   const venueTerms = splitTerms(root.dataset.filterVenue || "");
   const limit = Number(root.dataset.showLimit || 24);
+  const isOpenMicMode = mode === "open-mic" || mode === "openmic";
   const feedUrl = root.dataset.feedUrl || "/data/shows.json";
   const emptyText = root.dataset.emptyText || "No matching upcoming shows are available at the moment.";
 
@@ -57,6 +58,7 @@
   }
 
   function isUpcoming(show) {
+    if (show.recurring === true) return isOpenMicMode;
     const date = parseDate(show);
     if (!date) return true;
     const today = new Date();
@@ -81,8 +83,8 @@
 
   function cityMatches(show) {
     if (!city) return true;
-    return normalise(show.city || show.location || "").includes(city) ||
-           textFor(show).includes(city);
+    return show.recurring === true ? normalise(show.city) === city :
+           normalise(show.city || show.location || "").includes(city) || textFor(show).includes(city);
   }
 
   function venueMatches(show) {
@@ -167,6 +169,7 @@
   }
 
   function ticketFor(show) {
+    if (show.recurring === true) return /^(https?:\/\/|mailto:)/i.test(show.booking_url || "") ? show.booking_url : "";
     return show.tickets || show.ticket_url || show.url || show.link || "#";
   }
 
@@ -228,10 +231,11 @@ function ukcmBindTicketClick(link, show) {
     const title = escapeHtml(titleFor(show));
     const venue = escapeHtml(show.venue || "");
     const location = escapeHtml([show.city, show.state].filter(Boolean).join(", "));
-    const date = formatDate(show);
+    const date = show.recurring === true ? escapeHtml(show.schedule || 'Schedule varies') : formatDate(show);
     const time = escapeHtml(show.time || show.start_time || "");
     const price = escapeHtml(displayTicketPrice(show.price ?? show.cost ?? show.ticket_price));
-    const ticket = escapeHtml(ticketFor(show));
+    const rawTicket = ticketFor(show);
+    const ticket = escapeHtml(rawTicket);
     const image = escapeHtml(imageFor(show));
 
     return `
@@ -244,7 +248,8 @@ function ukcmBindTicketClick(link, show) {
           ${location ? `<p>${location}</p>` : ""}
           ${date ? `<p>${date}${time ? ` · ${time}` : ""}</p>` : ""}
           ${price ? `<p class="show-price">${price}</p>` : ""}
-          <a class="ticket-btn" href="${ticket}" target="_blank" rel="noopener">View tickets</a>
+          ${show.recurring === true ? `<p><strong>Recurring open mic</strong> · Confirm date with organiser</p><p>${escapeHtml(show.booking_method || "")}</p>${show.location_note ? `<p>${escapeHtml(show.location_note)}</p>` : ""}` : ""}
+          ${ticket ? `<a class="ticket-btn" href="${ticket}" ${rawTicket.startsWith("mailto:") ? "" : 'target="_blank" rel="noopener noreferrer"'}>${show.recurring === true ? "Booking / organiser info" : "View tickets"}</a>` : ""}
         </div>
       </article>`;
   }
@@ -253,14 +258,16 @@ function ukcmBindTicketClick(link, show) {
     const shown = matches.slice(0, Math.min(visible, limit));
     grid.innerHTML = shown.map(renderCard).join("");
     grid.querySelectorAll("a.ticket-btn").forEach((link, index) => {
-      ukcmBindTicketClick(link, shown[index]);
+      if (shown[index] && shown[index].recurring !== true) ukcmBindTicketClick(link, shown[index]);
     });
 
     if (!matches.length) {
       status.textContent = emptyText;
       status.hidden = false;
     } else {
-      status.textContent = `${matches.length} matching upcoming ${matches.length === 1 ? "show" : "shows"}`;
+      const dated = matches.filter(show => show.recurring !== true).length;
+      const recurring = matches.length - dated;
+      status.textContent = recurring ? `${dated} dated shows · ${recurring} recurring open mic opportunities` : `${dated} matching upcoming ${dated === 1 ? "show" : "shows"}`;
       status.hidden = false;
     }
 
@@ -275,20 +282,24 @@ function ukcmBindTicketClick(link, show) {
   status.textContent = "Loading matching comedy shows…";
   status.hidden = false;
 
-  fetch(feedUrl, { cache: "no-store" })
-    .then(response => {
+  Promise.all([
+    fetch(feedUrl, { cache: "no-store" }).then(response => {
       if (!response.ok) throw new Error(`Feed returned ${response.status}`);
       return response.json();
-    })
-    .then(data => {
+    }).catch(error => { if (!isOpenMicMode) throw error; return []; }),
+    isOpenMicMode ? fetch('/data/recurring-open-mics.json').then(r => r.ok ? r.json() : []).catch(() => []) : Promise.resolve([])
+  ])
+    .then(([data, recurring]) => {
       const shows = Array.isArray(data) ? data :
         Array.isArray(data.shows) ? data.shows :
         Array.isArray(data.events) ? data.events : [];
 
-      matches = shows
+      matches = [...shows, ...(Array.isArray(recurring) ? recurring.filter(x => x && x.recurring === true) : [])]
         .filter(show => show && typeof show === "object")
         .filter(matchesFilter)
         .sort((a, b) => {
+          if (Boolean(a.recurring) !== Boolean(b.recurring)) return a.recurring ? 1 : -1;
+          if (a.recurring && b.recurring) return String(a.comedian || '').localeCompare(String(b.comedian || ''));
           const da = parseDate(a);
           const db = parseDate(b);
           if (!da && !db) return 0;
