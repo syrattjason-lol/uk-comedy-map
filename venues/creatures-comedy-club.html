@@ -80,6 +80,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   @media (max-width:1520px){.side-festival-ad{display:none}}
   @media (max-width:700px){.venue-details-grid{grid-template-columns:1fr}}
+  /* Match the venue links and other UK Comedy Map listing buttons. */
+  .themed-listings-section .themed-load-more{
+    display:block;
+    margin:26px auto 0;
+    padding:13px 24px;
+    border:0;
+    border-radius:999px;
+    background:linear-gradient(135deg,#FF3C5A,#c91635);
+    color:#fff;
+    font:inherit;
+    font-weight:800;
+    line-height:1.4;
+    cursor:pointer;
+    text-align:center;
+  }
+  .themed-listings-section .themed-load-more[hidden]{display:none!important}
+  .themed-listings-section .themed-load-more:hover{background:#c91635}
+  .themed-listings-section .themed-load-more:focus-visible{outline:3px solid #c91635;outline-offset:4px}
   </style>
   <script defer src="/js/themed-shows.js"></script>
 </head>
