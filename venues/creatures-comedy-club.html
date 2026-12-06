@@ -98,6 +98,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .themed-listings-section .themed-load-more[hidden]{display:none!important}
   .themed-listings-section .themed-load-more:hover{background:#c91635}
   .themed-listings-section .themed-load-more:focus-visible{outline:3px solid #c91635;outline-offset:4px}
+  /* Lightweight, native-scroll venue gallery. */
+  .creatures-gallery{position:relative;margin:24px 0 32px}
+  .creatures-gallery[hidden],.creatures-gallery figure[hidden]{display:none!important}
+  .creatures-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .creatures-gallery-head h2{margin:0;font-size:clamp(1.2rem,2.5vw,1.5rem)}
+  .creatures-gallery-controls{display:flex;gap:8px;flex-shrink:0}
+  .creatures-gallery-controls button{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:linear-gradient(135deg,#FF3C5A,#c91635);color:white;font:700 22px/1 system-ui;cursor:pointer}
+  .creatures-gallery-controls button:disabled{opacity:.4;cursor:default}
+  .creatures-gallery-controls button:focus-visible,.creatures-gallery-track:focus-visible,.creatures-gallery a:focus-visible{outline:3px solid #c91635;outline-offset:3px}
+  .creatures-gallery-track{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#FF3C5A #f2f2f2;padding:0 0 10px;overscroll-behavior-inline:contain}
+  .creatures-gallery-track figure{flex:0 0 calc((100% - 24px)/3);min-width:0;scroll-snap-align:start;margin:0}
+  .creatures-gallery-track a{display:block;border-radius:14px;overflow:hidden;background:#171717}
+  .creatures-gallery-track img{display:block;width:100%;height:clamp(220px,30vw,330px);object-fit:cover;object-position:center 42%}
+  .creatures-gallery-track figcaption{margin:7px 2px 0;color:#666;font-size:.86rem}
+  @media(max-width:700px){.creatures-gallery-track figure{flex-basis:78%}.creatures-gallery-track img{height:280px}}
+  @media(max-width:400px){.creatures-gallery-track img{height:250px}}
   </style>
   <script defer src="/js/themed-shows.js"></script>
 </head>
@@ -144,6 +160,54 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <main class="container article">
   <div class="article-wrap">
+    <section class="creatures-gallery" id="creatures-gallery" aria-labelledby="creatures-gallery-title" hidden>
+      <div class="creatures-gallery-head">
+        <h2 id="creatures-gallery-title">Inside Creatures Comedy Club</h2>
+        <div class="creatures-gallery-controls">
+          <button type="button" data-gallery-prev aria-label="Previous photos">&#8249;</button>
+          <button type="button" data-gallery-next aria-label="Next photos">&#8250;</button>
+        </div>
+      </div>
+      <div class="creatures-gallery-track" tabindex="0" aria-label="Venue photos, scroll horizontally">
+        <figure><a href="/images/venues/creatures-comedy-manchester-4.webp" target="_blank" rel="noopener"><img src="/images/venues/creatures-comedy-manchester-4.webp" width="900" height="909" alt="Stand-up comedian under a spotlight beside the Creatures Comedy Club sign in Manchester" decoding="async" loading="eager" fetchpriority="high"></a><figcaption>Live stand-up at Creatures</figcaption></figure>
+        <figure><a href="/images/venues/creatures-comedy-manchester-2.webp" target="_blank" rel="noopener"><img src="/images/venues/creatures-comedy-manchester-2.webp" width="676" height="1200" alt="Comedian performing with a microphone on the green-curtained stage at Creatures Comedy Club" decoding="async" loading="lazy"></a><figcaption>The basement comedy stage</figcaption></figure>
+        <figure><a href="/images/venues/creatures-comedy-manchester-1.webp" target="_blank" rel="noopener"><img src="/images/venues/creatures-comedy-manchester-1.webp" width="675" height="1200" alt="Two comedians performing on a green-lit stage in front of a seated audience at Creatures Comedy Club" decoding="async" loading="lazy"></a><figcaption>Comedy night in the Northern Quarter</figcaption></figure>
+        <figure><a href="/images/venues/creatures-comedy-manchester-3.webp" target="_blank" rel="noopener"><img src="/images/venues/creatures-comedy-manchester-3.webp" width="811" height="1200" alt="Comedian performing in front of Creatures Comedy Festival posters and a seated audience" decoding="async" loading="lazy"></a><figcaption>Creatures Comedy Festival</figcaption></figure>
+      </div>
+    </section>
+    <script>
+    (() => {
+      const gallery = document.getElementById('creatures-gallery');
+      const track = gallery.querySelector('.creatures-gallery-track');
+      const prev = gallery.querySelector('[data-gallery-prev]');
+      const next = gallery.querySelector('[data-gallery-next]');
+      const images = [...track.querySelectorAll('img')];
+      const refresh = () => {
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      };
+      const reveal = () => { gallery.hidden = false; requestAnimationFrame(refresh); };
+      const check = img => {
+        if (!img.complete) return;
+        if (img.naturalWidth) reveal();
+        else img.closest('figure').hidden = true;
+      };
+      images.forEach(img => {
+        img.addEventListener('load', () => { img.closest('figure').hidden = false; reveal(); });
+        img.addEventListener('error', () => { img.closest('figure').hidden = true; refresh(); });
+        check(img);
+      });
+      const move = direction => {
+        const card = track.querySelector('figure:not([hidden])');
+        if (card) track.scrollBy({left:direction*(card.getBoundingClientRect().width+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      };
+      prev.addEventListener('click', () => move(-1));
+      next.addEventListener('click', () => move(1));
+      track.addEventListener('scroll', refresh, {passive:true});
+      window.addEventListener('resize', refresh);
+    })();
+    </script>
+
 
     <h1>Creatures Comedy Club Manchester</h1>
 
