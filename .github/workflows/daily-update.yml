@@ -92,6 +92,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - name: Download all sixteen batch results
         uses: actions/download-artifact@v4
         with:
@@ -393,6 +395,8 @@ jobs:
               sleep 5
             done
           fi
+      - name: Update sitemap lastmod for changed pages
+        run: bash scraper/sync-sitemap.sh
       - name: Prepare clean website folder
         run: |
           mkdir -p "$RUNNER_TEMP/uk-comedy-site"
@@ -412,6 +416,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          ref: main
+      - name: Update sitemap lastmod for changed pages
+        run: bash scraper/sync-sitemap.sh
       - name: Prepare clean website folder
         run: |
           mkdir -p "$RUNNER_TEMP/uk-comedy-site"
