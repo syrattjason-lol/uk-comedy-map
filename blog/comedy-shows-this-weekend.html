@@ -34,6 +34,7 @@ fetch("/includes/analytics.html")
 </style>
 
 <script defer src="/js/themed-shows.js"></script>
+<meta name="description" content="Find live stand-up comedy shows this weekend across the UK, with Friday to Sunday listings, venues and ticket links."><link rel="canonical" href="https://ukcomedymap.co.uk/blog/comedy-shows-this-weekend"><link rel="stylesheet" href="/css/date-discovery.css">
 </head>
 <body>
 
@@ -61,6 +62,7 @@ fetch("/includes/analytics.html")
 
 <main class="container article">
   <div class="article-wrap">
+<section class="date-discovery"><h2>Find weekend comedy by city</h2><div class="date-links"><a href="/comedy-shows/london-this-weekend.html">London this weekend</a><a href="/comedy-shows/manchester-this-weekend.html">Manchester this weekend</a><a href="/comedy-shows/leeds-this-weekend.html">Leeds this weekend</a><a href="/comedy-shows/birmingham-this-weekend.html">Birmingham this weekend</a><a href="/comedy-shows/bristol-this-weekend.html">Bristol this weekend</a></div><p><a href="/comedy-shows/tonight.html">Find comedy tonight</a></p></section>
     
 <p>Fancy a comedy night out? From big-name stand-up to intimate club gigs and open mics, there's plenty to discover. Take a look at the upcoming weekend listings below, or start with a few familiar comedy spots.</p>
 <h2>Comedy in London this weekend</h2>
@@ -71,10 +73,10 @@ fetch("/includes/analytics.html")
 <p>For a smaller comedy night, Smoke &amp; Mirrors is worth a look. You can also explore <a href="/comedy-shows/bristol.html">Bristol's latest listings</a>.</p>
 
     
-<section class="themed-listings-section" data-themed-shows data-filter-mode="weekend" data-show-limit="24">
+<section class="themed-listings-section" data-themed-shows data-filter-mode="weekend" data-show-limit="0">
   <h2>Comedy Shows This Weekend</h2>
-  <p>Browse shows listed for the next Friday to Sunday. Dates and ticket details come from the event listings, so double-check with the venue before you go.</p>
-  <p class="themed-show-status" aria-live="polite">Loading matching comedy shows…</p>
+  <p>Browse shows listed for the Friday to Sunday, including the current weekend. Dates and ticket details come from the event listings, so double-check with the venue before you go.</p>
+  <p class="date-period" aria-live="polite"></p><p class="themed-show-status" aria-live="polite">Loading matching comedy shows…</p>
   <div class="show-grid themed-show-grid"></div>
   <button class="themed-load-more" type="button" hidden>Load more shows</button>
 </section>
@@ -83,7 +85,7 @@ fetch("/includes/analytics.html")
       <h2 id="weekend-faq-heading">Weekend comedy FAQs</h2>
       <details>
         <summary>Which dates count as this weekend?</summary>
-        <p>The listings cover the next Friday, Saturday and Sunday. If you're visiting on Saturday or Sunday, they'll show the following weekend instead.</p>
+        <p>The listings cover Friday to Sunday, including the current weekend if it is already underway. Dates are based on UK local time.</p>
       </details>
       <details>
         <summary>Can I find free or cheap comedy shows?</summary>

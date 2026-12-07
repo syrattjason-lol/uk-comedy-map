@@ -74,23 +74,40 @@
     return date >= today;
   }
 
-  function isWeekend(show) {
-    const date = parseDate(show);
-    if (!date) return false;
-    const now = new Date();
-    now.setHours(0,0,0,0);
-    const day = now.getDay();
-    const daysUntilFriday = (5 - day + 7) % 7;
-    const friday = new Date(now);
-    friday.setDate(now.getDate() + daysUntilFriday);
-    const sunday = new Date(friday);
-    sunday.setDate(friday.getDate() + 2);
-    sunday.setHours(23,59,59,999);
-    return date >= friday && date <= sunday;
+  function ukDateKey(date) {
+    const parts = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);
+    const get = type => parts.find(p=>p.type===type).value;
+    return get("year")+"-"+get("month")+"-"+get("day");
+  }
+  function showDay(show) {
+    const raw = String(show.date || show.start_date || show.datetime || show.start || "");
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+    const parsed = parseDate(show);
+    return parsed ? ukDateKey(parsed) : "";
+  }
+  function addDays(key,n) {const d=new Date(key+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+  function dateWindow(mode,now=new Date()) {
+    const today=ukDateKey(now);
+    if(mode==="tonight")return [today,today];
+    const day=new Date(today+"T12:00:00Z").getUTCDay();
+    const friday=addDays(today,day===0?-2:day===6?-1:5-day);
+    return [friday,addDays(friday,2)];
+  }
+  const dateMode=mode==="tonight"||mode==="weekend";
+  const windowDays=dateMode?dateWindow(mode):null;
+  function inDateWindow(show) {
+    const key=showDay(show);
+    return !!key&&key>=windowDays[0]&&key<=windowDays[1]&&show.recurring!==true;
+  }
+  const period=root.querySelector(".date-period");
+  if(period&&windowDays){
+    const format=key=>new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(key+"T12:00:00Z"));
+    period.textContent=windowDays[0]===windowDays[1]?format(windowDays[0]):format(windowDays[0])+" – "+format(windowDays[1]);
   }
 
   function cityMatches(show) {
     if (!city) return true;
+    if (dateMode) return normalise(show.city) === city;
     return show.recurring === true ? (normalise(show.city) === city || (includeNearby && city === "london" && normalise(show.city) === "hitchin")) :
            normalise(show.city || show.location || "").includes(city) || textFor(show).includes(city);
   }
@@ -115,8 +132,9 @@
       case "openmic":
         return show.open_mic === true || show.open_mic === "true" || /^(open[ _-]?mic|new acts?)$/i.test(String(show.type || "").trim());
 
+      case "tonight":
       case "weekend":
-        return isWeekend(show);
+        return inDateWindow(show);
 
       case "festival":
       case "festivals":
@@ -152,7 +170,7 @@
   }
 
   function matchesFilter(show) {
-    return isUpcoming(show) &&
+    return (dateMode ? inDateWindow(show) : isUpcoming(show)) &&
       cityMatches(show) &&
       venueMatches(show) &&
       modeMatches(show);
@@ -168,7 +186,7 @@
     const date = parseDate(show);
     if (!date) return escapeHtml(show.date || "");
     return new Intl.DateTimeFormat("en-GB", {
-      weekday: "short", day: "numeric", month: "short", year: "numeric"
+      timeZone: "Europe/London", weekday: "short", day: "numeric", month: "short", year: "numeric"
     }).format(date);
   }
 
@@ -242,7 +260,8 @@ function ukcmBindTicketClick(link, show) {
     const date = show.recurring === true ? escapeHtml(show.schedule || 'Schedule varies') : formatDate(show);
     const time = escapeHtml(show.time || show.start_time || "");
     const price = escapeHtml(displayTicketPrice(show.price ?? show.cost ?? show.ticket_price));
-    const rawTicket = ticketFor(show);
+    const candidateTicket = ticketFor(show);
+    const rawTicket = /^(https?:\/\/|mailto:)/i.test(candidateTicket) ? candidateTicket : "";
     const ticket = escapeHtml(rawTicket);
     const image = escapeHtml(imageFor(show));
 
@@ -273,7 +292,7 @@ function ukcmBindTicketClick(link, show) {
       const nearby = filtered.filter(show => show.recurring === true && city && normalise(show.city) !== city).length;
       status.textContent = filtered.length + " of " + matches.length + " listings" + (nearby ? " (including " + nearby + " outside London)" : "") + (filtered.length ? " · Showing " + shown.length : " · No matching gigs");
       status.hidden = false;
-      if (!filtered.length) grid.innerHTML = '<p class="themed-empty">No gigs match these filters. Try another day or search term.</p>';
+      if (!filtered.length) { const p = document.createElement("p"); p.className = "themed-empty"; p.textContent = matches.length ? "No gigs match these filters. Try another search term." : emptyText; grid.appendChild(p); }
     } else if (!filtered.length) {
       status.textContent = emptyText;
       status.hidden = false;
