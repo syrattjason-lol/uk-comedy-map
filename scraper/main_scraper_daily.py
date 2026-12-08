@@ -6484,7 +6484,7 @@ def display_venue_for_site(event):
 
     if brand == "Top Secret Comedy Club":
         low = venue.lower()
-        if "170 drury" in low:
+        if re.search(r"170a?\s+drury", low):
             return "Top Secret Comedy Club - 170 Drury Lane"
         if "23 kingsway" in low:
             return "Top Secret Comedy Club - 23 Kingsway"
@@ -6503,6 +6503,26 @@ def clean_site_title_for_featured_brand(title, event):
         title = re.sub(r"\s+170\s+Drury\s+Lane(?:\s*\(ground floor\))?\s*$", "", title, flags=re.I)
         title = re.sub(r"\s+23\s+Kingsway\s*$", "", title, flags=re.I)
     return clean_text(title)
+
+
+# Location-aware venue image fallback. Keep actual event posters first.
+VENUE_IMAGE_RULES = [["manchester","creatures comedy|creatures of the night","/images/venues/creatures-comedy-manchester-1.webp"],["manchester","frog (?:and|&) bucket","/images/venues/frog-and-bucket.jpg"],["manchester","xs malarkey","/images/venues/xs-malarkey.jpg"],["manchester","comedy store","/images/venues/comedy-store-manchester.jpg"],["manchester","laughienda","/images/venues/laughienda.jpg"],["manchester","stage (?:and|&) radio","/images/venues/stage-radio.jpg"],["manchester","fitzgerald","/images/venues/fitzgerald.jpg"],["liverpool","hot water|blackstock market","/images/venues/hot-water.jpg"],["london","(?:top secret.*(?:170a? drury|drury lane)|170a? drury lane)","https://static.designmynight.com/uploads/2015/03/tscc2-optimised.jpg"],["london","(?:top secret.*23 kingsway|23 kingsway)","https://eventsforlondon.co.uk/wp-content/uploads/2025/01/6ea10f59-ed56-4104-b12c-9190f2f65b7a-1536x864.jpg"],["london","the comedy store|^comedy store","https://d32gdelsrn6r8o.cloudfront.net/images/130-4083406-ian-stone-web1-cs-rsc4702.jpg"],["london","bill murray","https://dice-media.imgix.net/attachments/2025-04-21/b4ddb4ff-4bb2-4ea3-ac22-a1dec1acdd36.jpg?rect=0%2C0%2C768%2C768&w=768"],["leeds","(?:hi\\s*fi|hifi) club","https://thehificlub.co.uk/wp-content/uploads/2023/05/15-10-16-Comedy-33-scaled.jpg"],["leeds","the wardrobe|^wardrobe","https://www.thewardrobe.co.uk/wp-content/uploads/2023/02/Venue-23--600x400.jpg"],["birmingham","glee","https://www.glee.co.uk/wp-content/uploads/bb-plugin/cache/Glee_Club_-Main_Room_Stage-Front-on-with-seatingJack-Spicer-Adams-2014-panorama-322245a30c7177552d35bfee72a75293-5c7fde46e7860.jpg"],["bristol","the gaffe|gaffe comedy","https://images.squarespace-cdn.com/content/v1/67bc87b3707d89220a331720/db0cd2f7-f29f-4f50-812b-32c111629429/BristolComedyFestival2026-14.jpg?format=750w"],["bristol","hen (?:and|&) chicken|comedy box","https://www.thecomedybox.co.uk/site/files/Hen%20Studio%20-%20pre-show.jpg"]]
+
+def venue_site_fallback(event):
+    city = clean_text(event.get("city", "")).lower()
+    venue = display_venue_for_site(event).lower().replace("&amp;", "&")
+    title = clean_text(event.get("title", "")).lower()
+    address = venue + " " + title if city == "london" and "top secret" in venue else venue
+    for rule_city, pattern, image in VENUE_IMAGE_RULES:
+        if (city == rule_city or (rule_city == "london" and city == "greater london")) and re.search(pattern, address, re.I):
+            return image
+    return DEFAULT_SITE_IMAGE
+
+def site_event_image(event):
+    image = clean_site_image(event.get("image", ""))
+    if image == DEFAULT_SITE_IMAGE or re.search(r"default[-_ ]?comedy|placeholder", image, re.I):
+        return venue_site_fallback(event)
+    return image
 
 def event_to_site_show(event):
     """Map scraper's internal event fields to the existing website schema.
@@ -6544,7 +6564,7 @@ def event_to_site_show(event):
         "price": clean_text(event.get("price", "")) or extract_price_label(f"{event.get('title', '')} {event.get('description', '')}"),
         "tickets": clean_text(event.get("ticket_url", "")) or clean_text(event.get("source", "")) or "#",
         "type": "tour" if tour_label in TOUR_TYPE_LABELS and not is_wip else "show",
-        "image": clean_site_image(event.get("image", "")),
+        "image": site_event_image(event),
         "featured": featured,
         "featured_venue": featured_brand,
         "source_type": clean_text(event.get("source_type", "")),

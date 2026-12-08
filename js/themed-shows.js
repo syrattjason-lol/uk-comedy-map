@@ -190,9 +190,36 @@
     }).format(date);
   }
 
-  function imageFor(show) {
-    return show.image || show.image_url || show.poster || show.thumbnail || "/images/default-comedy.jpg";
+
+// Venue imagery is a fallback, never a replacement for a valid event poster.
+const UKCM_VENUE_IMAGE_RULES = [["manchester","creatures comedy|creatures of the night","/images/venues/creatures-comedy-manchester-1.webp"],["manchester","frog (?:and|&) bucket","/images/venues/frog-and-bucket.jpg"],["manchester","xs malarkey","/images/venues/xs-malarkey.jpg"],["manchester","comedy store","/images/venues/comedy-store-manchester.jpg"],["manchester","laughienda","/images/venues/laughienda.jpg"],["manchester","stage (?:and|&) radio","/images/venues/stage-radio.jpg"],["manchester","fitzgerald","/images/venues/fitzgerald.jpg"],["liverpool","hot water|blackstock market","/images/venues/hot-water.jpg"],["london","(?:top secret.*(?:170a? drury|drury lane)|170a? drury lane)","https://static.designmynight.com/uploads/2015/03/tscc2-optimised.jpg"],["london","(?:top secret.*23 kingsway|23 kingsway)","https://eventsforlondon.co.uk/wp-content/uploads/2025/01/6ea10f59-ed56-4104-b12c-9190f2f65b7a-1536x864.jpg"],["london","the comedy store|^comedy store","https://d32gdelsrn6r8o.cloudfront.net/images/130-4083406-ian-stone-web1-cs-rsc4702.jpg"],["london","bill murray","https://dice-media.imgix.net/attachments/2025-04-21/b4ddb4ff-4bb2-4ea3-ac22-a1dec1acdd36.jpg?rect=0%2C0%2C768%2C768&w=768"],["leeds","(?:hi\\s*fi|hifi) club","https://thehificlub.co.uk/wp-content/uploads/2023/05/15-10-16-Comedy-33-scaled.jpg"],["leeds","the wardrobe|^wardrobe","https://www.thewardrobe.co.uk/wp-content/uploads/2023/02/Venue-23--600x400.jpg"],["birmingham","glee","https://www.glee.co.uk/wp-content/uploads/bb-plugin/cache/Glee_Club_-Main_Room_Stage-Front-on-with-seatingJack-Spicer-Adams-2014-panorama-322245a30c7177552d35bfee72a75293-5c7fde46e7860.jpg"],["bristol","the gaffe|gaffe comedy","https://images.squarespace-cdn.com/content/v1/67bc87b3707d89220a331720/db0cd2f7-f29f-4f50-812b-32c111629429/BristolComedyFestival2026-14.jpg?format=750w"],["bristol","hen (?:and|&) chicken|comedy box","https://www.thecomedybox.co.uk/site/files/Hen%20Studio%20-%20pre-show.jpg"]];
+function ukcmVenueFallback(show) {
+  const city=String(show.city||'').trim().toLowerCase();
+  const venue=String(show.venue||'').toLowerCase().replace(/&amp;/g,'&');
+  const title=String(show.comedian||show.title||'').toLowerCase();
+  const address=city==='london' && /top secret/.test(venue) ? venue+' '+title : venue;
+  const rule=UKCM_VENUE_IMAGE_RULES.find(([c,p])=>(city===c||(c==='london'&&city==='greater london'))&&new RegExp(p,'i').test(address));
+  return rule ? rule[2] : '/images/default-comedy.jpg';
+}
+function ukcmSelectImage(show) {
+  const fallback=ukcmVenueFallback(show);
+  const known=new Set(UKCM_VENUE_IMAGE_RULES.map(r=>r[2]));
+  for(const raw of [show.image,show.image_url,show.poster,show.thumbnail]){
+    const value=String(raw||'').trim();
+    if(!value||/default[-_ ]?comedy|placeholder|logo\.(?:png|svg)|favicon/i.test(value)||known.has(value))continue;
+    if(/^https?:\/\//i.test(value)||/^\/images\//.test(value)||/^data:image\//i.test(value))return value;
   }
+  return fallback;
+}
+function ukcmImageError(img, fallback) {
+  if(img.getAttribute('src')!==fallback && !img.dataset.venueFallbackTried){
+    img.dataset.venueFallbackTried='true'; img.src=fallback; return;
+  }
+  img.onerror=null;
+  if(img.getAttribute('src')!=='/images/default-comedy.jpg')img.src='/images/default-comedy.jpg';
+}
+
+  function imageFor(show) { return ukcmSelectImage(show); }
 
   function ticketFor(show) {
     if (show.recurring === true) return /^(https?:\/\/|mailto:)/i.test(show.booking_url || "") ? show.booking_url : "";
@@ -268,7 +295,7 @@ function ukcmBindTicketClick(link, show) {
     return `
       <article class="show-card themed-show-card">
         <img class="show-image" src="${image}" alt="${title}" loading="lazy"
-             onerror="this.onerror=null;this.src='/images/default-comedy.jpg';">
+             data-venue-fallback="${escapeHtml(ukcmVenueFallback(show))}" onerror="if(!this.dataset.venueFallbackTried &amp;&amp; this.getAttribute('src')!==this.dataset.venueFallback){this.dataset.venueFallbackTried='true';this.src=this.dataset.venueFallback}else{this.onerror=null;this.src='/images/default-comedy.jpg'}">
         <div class="show-card-content">
           <h3>${title}</h3>
           ${venue ? `<p class="show-venue"><strong>${venue}</strong></p>` : ""}
