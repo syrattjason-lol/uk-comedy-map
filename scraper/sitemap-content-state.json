@@ -1,79 +1,79 @@
 {
   "https://ukcomedymap.co.uk/": {
     "pageHash": "25cc5b388fd65e7ba288764275070bc3d3fd3763c436516032fd51ff44c52697",
-    "listingHash": "8f4ee2bb931f4d22059c63c8f3c17be40cc09a205cc4e726cbf5e1a822f53493"
+    "listingHash": "28e5ad227d1d27eaa3cd82fa92be4866d02d1cfadd64401fb6e1f41e3c9f44e3"
   },
   "https://ukcomedymap.co.uk/comedy-shows/london": {
     "pageHash": "82f0b49aebb4564f2c8e5231c45493a8cda0aaf19a26fe57b7b73dbbb87a19ca",
-    "listingHash": "29db2ba7b12ca1d0487be2122f7363f2ecd8e899da1b962e5a93a910f16090f1"
+    "listingHash": "9b502dc70a695adfb67e9f3c3ab4ff82ebe7f46f87eb51dc98884b0323280904"
   },
   "https://ukcomedymap.co.uk/comedy-shows/manchester": {
     "pageHash": "2b743907e098f825a45e1d5c205b616bbffd1232d8cfdea2318e6ab0722d78a3",
-    "listingHash": "9de64aa1090927f8554a554a688bb6d2ed7f9ae32fdd82cc9d5c6ca66bc7539c"
+    "listingHash": "9680b9caadab457580771244bac73ab474ce9a0d2b7d010bbf2705223c23c995"
   },
   "https://ukcomedymap.co.uk/comedy-shows/leeds": {
     "pageHash": "4259e5c50a69d9f10c862330cec2af5372e536bb76fc9ff4d87bbf677d09ba80",
-    "listingHash": "2f4096ddcbe5de725d49b686288f6409ddf05aebb1af8e8f19f5d327afc58117"
+    "listingHash": "06ecb35f47a4a0bebb98735f3898dfc493ea5a2fd5a50b07d1e1b71e12f1479e"
   },
   "https://ukcomedymap.co.uk/comedy-shows/birmingham": {
     "pageHash": "8ac10245a620e3eb052df91b3af6ef4779a3a93ba3248eb63abdb2bd04ec3ea9",
-    "listingHash": "ed80577aa8d84afeac21bde56a502f4fa02427e86552c9addf1ccd45a93c639c"
+    "listingHash": "eb248c7fb8bc9fa1975c4712d54873a9216224f261b0fb011fea07b5fba0d208"
   },
   "https://ukcomedymap.co.uk/comedy-shows/bristol": {
     "pageHash": "b4e0a514db3efefcdd4a822903b704a12d2f6dbebe5e7ebac74ba0e65b4dcc55",
-    "listingHash": "e3b1fc1efeb6bd38822bd8db433df43eb9a5363b2311a836c011fc0a7687267e"
+    "listingHash": "d5ac75a9f2f7a9209e7e138e26080ba99dfbea12028a5954d7fff41964b58d88"
   },
   "https://ukcomedymap.co.uk/comedy-shows/east-midlands": {
     "pageHash": "55ae5e80de1ee08b2b62107ee3eefb73ed6b9bb41a74d3b9186817668cc8f72f",
-    "listingHash": "ec89ab177f9790f9ff9d801c77b421340b4bb554cffa29a24daf4c212ff83c41"
+    "listingHash": "373b2712c38e5d95e7d4ceae0b01174b3cc0dc29cf1bb46eb43f1da4f394f0b7"
   },
   "https://ukcomedymap.co.uk/comedy-shows/east-of-england": {
     "pageHash": "19422ce1222c745de88f15809a06074e93b98491d759b09fcd9e7e66855c67c4",
-    "listingHash": "39b2cd332e16653dd68d8cbf01e658ff0f536af384f712fc65c8f46dc4176e62"
+    "listingHash": "b34adeed2cfcc88f5923a511706053b19e7c91738cf14bf739b2cc59d9e27dea"
   },
   "https://ukcomedymap.co.uk/comedy-shows/north-east": {
     "pageHash": "5ce41b21ef16ba356488a5e80c94430857e2ecc1bd39c18aeda48a792dbe45b0",
-    "listingHash": "d6190e4a9169569eaba93d39468a6306f41ef3abf7481bc5825b4d3ac3f5e8bd"
+    "listingHash": "9f38b464a74970a4b85ec6333bd64e8dc6418a55dfb43228a335d5a09387ebe1"
   },
   "https://ukcomedymap.co.uk/comedy-shows/north-west": {
     "pageHash": "af7ade08cc428294ee3d68b58d45ddcfd138a9910ef3e6383f4ae01ce598b304",
-    "listingHash": "719f06112a6e4af04df0501889e4c059fbd114c539a37624f7a0a29d367cac5c"
+    "listingHash": "4ee57676aae637fcf6c25a6c51ea403b98fb4ea8b37a757885a8d61054e4a3f6"
   },
   "https://ukcomedymap.co.uk/comedy-shows/northern-ireland": {
     "pageHash": "cbe8264e33ddb7cb68388850e5f6904cfbe8a9995f77cdaf42006ba29f562f41",
-    "listingHash": "4235c741b45dde7221019def5ae6dd23c87a199d60dceb824a427c59f14aa5c5"
+    "listingHash": "d0d45f089a5bb2a31ce6a8d4e3b94d5292b459314d10f728b5f9f6fb4115d99e"
   },
   "https://ukcomedymap.co.uk/comedy-shows/scotland": {
     "pageHash": "f99899b294e5c76157e2d2330abb9efb9f1e9ebf322b740f7bd2b253353af4c1",
-    "listingHash": "a15fb1bce68c99bd06c4ae2962d416526025fffffe6c65d82d1042a7e89bfe06"
+    "listingHash": "e02ead8da4c8237149814f01b6dcd1eda662b1c0b2d57b03d51995ee5b7db953"
   },
   "https://ukcomedymap.co.uk/comedy-shows/south-east": {
     "pageHash": "6d30002b561a7df005020aacea891072603b676574afdcf53a8b0707c94c6a43",
-    "listingHash": "620633befeead763a906c292531bf687e346eb5cf6be2d90e347c47c1952596e"
+    "listingHash": "53c068d4ff4e99b55bc6504f8faeb7a1e04b01c79f17da7f427b005ffb33fbd8"
   },
   "https://ukcomedymap.co.uk/comedy-shows/south-west": {
     "pageHash": "94636f78cda739e018cb98bba3150ec7cd50112e6e70204bbb0fbf59f7122845",
-    "listingHash": "8fc58c24d22cc619ad5076322a0512589dd12830d738ba9e1fe026314169b3e1"
+    "listingHash": "fb4f1ae6872367ef64b4f7f73c3f7f352b26f4545ce8dfc4fc0fae6da41141e6"
   },
   "https://ukcomedymap.co.uk/comedy-shows/wales": {
     "pageHash": "157d9626f2c45f54c2e2ed1821a2d753bd4e3306f72b9a6a6e9523f1db7c34c5",
-    "listingHash": "b9e31bf97cd08c73f94ef660583a78dfa9bde394a3234d765d464c2404d31fc4"
+    "listingHash": "74d0e582e8046c35a9652a6df57c18d50eaa7de297e1159ea35a1bee990579ec"
   },
   "https://ukcomedymap.co.uk/comedy-shows/west-midlands": {
     "pageHash": "2423ff60da1a8041b52e887529a974b6867bded4224f2903e2289599d04370cc",
-    "listingHash": "e1b5e77f97e81c991e72111c2bec7f04ec263a5f5f0a45c0bb2e57a899a68c3b"
+    "listingHash": "820776f0cf350cce11aa9e85fb7b3c8daac1ccc6c6c135d2153f97e4c12be2ad"
   },
   "https://ukcomedymap.co.uk/comedy-shows/yorkshire": {
     "pageHash": "6ef2295608d1331a43554cc527c370f0a4b179a6928523fcb9765e78798df0b8",
-    "listingHash": "fa6513983fa7567fe0386d60398525ee81882b8de3531dbe627d3a5cffefca5e"
+    "listingHash": "31d50ad95da14098d55e63ef7495d716f97a0b9395eae0af448b9a0bed3c32be"
   },
   "https://ukcomedymap.co.uk/venues/frog-and-bucket": {
     "pageHash": "4a3754cb5cb04d7d4a91b8737f869b34f6b7c55be71f6cc3825eb6b8609ad174",
-    "listingHash": "29dcc250f1baf9eae2cc6eacf65e34e8109399407507bcaee4ae5f11ffe0a7c9"
+    "listingHash": "10fa320b66d8f2297001d055f655edb3aa0c9ff06f2cbcaa43215d14fbeec7ad"
   },
   "https://ukcomedymap.co.uk/venues/xs-malarkey": {
     "pageHash": "8fde4294058b8e4551401a0d57fd7f5f84923706e5919c27fd28d826778504c7",
-    "listingHash": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05"
+    "listingHash": "391178bde92e0dd4b6878f4ad3022203afb1d876dadf771a3949b314e3ea6c23"
   },
   "https://ukcomedymap.co.uk/venues/comedy-store-manchester": {
     "pageHash": "c266cd10b99f05a7e8df62f6393bc53bc06ca6ca08f81131faaa2ee5b9053c77",
@@ -81,7 +81,7 @@
   },
   "https://ukcomedymap.co.uk/venues/hot-water-comedy-club-manchester": {
     "pageHash": "9ce32f742e7cb40558dfc19b44c8424614dc28e97cedc9990a705aebc801629f",
-    "listingHash": "8f4ee2bb931f4d22059c63c8f3c17be40cc09a205cc4e726cbf5e1a822f53493"
+    "listingHash": "28e5ad227d1d27eaa3cd82fa92be4866d02d1cfadd64401fb6e1f41e3c9f44e3"
   },
   "https://ukcomedymap.co.uk/venues/laughienda": {
     "pageHash": "f57ee187e0bbf3fbddffc4edc8b49f9b522235a62285f54fac8f2edaa20a865a",
@@ -97,7 +97,7 @@
   },
   "https://ukcomedymap.co.uk/venues/creatures-comedy-club.html": {
     "pageHash": "a5e2d4f5513dfedec01ed48846de9c865b9252a5f3b3d39812d04bd769401f8a",
-    "listingHash": "8d2151e7945b1db06c8e42db852cd2eb1e61180a21b451d86400f75a2227bf2f"
+    "listingHash": "996d771afe5d1991179cc48a691f7b58870cb830af9bf090e70af9bb2dc3856c"
   },
   "https://ukcomedymap.co.uk/blog/": {
     "pageHash": "71cd041b6f06ce9aac80200fe4aa84f5368f146fc986bc75a46f176ecca1226e",
@@ -105,31 +105,31 @@
   },
   "https://ukcomedymap.co.uk/blog/best-cities-for-comedy-uk": {
     "pageHash": "d47761fcaeba2133012d9d26d4ed199e6fb1cba40ba174e0cebaabd1e0d3e481",
-    "listingHash": "c8c6f5a12855809bfa726ef518a56ecd355018f21e53c426de93f9094eeabde4"
+    "listingHash": "e10fbfd81d299ddc80818fd0fcc0eed73c19bed3887aee01d381c6f9900126ea"
   },
   "https://ukcomedymap.co.uk/blog/best-comedy-clubs-in-manchester.html": {
     "pageHash": "2f02d2f4df69374b835b1a9aed8ed60802bcdfe1651c8f1a9e75d2d4790ac735",
-    "listingHash": "9397b3aee31149b21e6b5e83cdb4571bc72aa9f1672a658cea5875f6f0e3ec77"
+    "listingHash": "dc7b86a8a166163d4682f202e9a7f388a87fde8de252ff0a2af1bc43c33da3f7"
   },
   "https://ukcomedymap.co.uk/blog/comedians-on-tour-uk": {
     "pageHash": "9e9e9a4cadc88da2c57b81e4bdf83e9843d46fec89ddf198e06a384bea34ca51",
-    "listingHash": "41379c57905f65ed7832a1a2c1047df7802080e926931516e95c0ac08573fc0b"
+    "listingHash": "2053db46431cb6f72ae7b8ff8302409eb88edca55fe0bb685f0d73dc2a3c9843"
   },
   "https://ukcomedymap.co.uk/blog/comedy-festivals-uk": {
     "pageHash": "a39d4fba67d46b7095e363094244d3f9f7a906f39c06b88a2b262e520bd94c38",
-    "listingHash": "8b0dfe72ac2eb52427b0deff8e76cec737de1cdc8c4e049ccb719504864741ca"
+    "listingHash": "ec1810a7e97e926743ab08b2dd8a9221aa55a8807e83818ee4758915e5aa5046"
   },
   "https://ukcomedymap.co.uk/blog/comedy-shows-this-weekend": {
     "pageHash": "79deb8c714693667a64b4c861a752665fd01524557985030b63291c7848fe4d8",
-    "listingHash": "49446b66daab884d5d937183e2992386238b697a9f6203e64a462c9a711f6edc"
+    "listingHash": "63799ebdbb79cb54de53d2b525c5beaed300d301df25c5bc088ee81c5d6b87a4"
   },
   "https://ukcomedymap.co.uk/blog/famous-comedy-clubs-uk": {
     "pageHash": "982f6ae7a5a3e38c2bb69b674c3e36d4a1ace21ef3a10d4c295d3d6dc48e5395",
-    "listingHash": "f6d9a6e708438aa5fe02e0814cfb360828ea0557323c65381edf57596240f58e"
+    "listingHash": "d943db1bd6f97e8a1ef4ccec8d8d90fdb514509b9995fc84d5af6db98d7587c3"
   },
   "https://ukcomedymap.co.uk/blog/free-comedy-london": {
     "pageHash": "2ed9c9cfce30c4ea2188a1b235f35dd753070ffac9778ede361942a9d97de55a",
-    "listingHash": "945ae231329f1553b3b91a238174496332505b56d035f2f3265aab54da68a0af"
+    "listingHash": "55b7ad8600ae58109e2693c3b884a4c24ca32ea50896ca999698073c95b89d26"
   },
   "https://ukcomedymap.co.uk/blog/open-mic-comedy-london": {
     "pageHash": "339c2ebd9218287b98300f1edd5d6597640606c77c75659ed52796eb7fc67e0a",
@@ -137,11 +137,11 @@
   },
   "https://ukcomedymap.co.uk/blog/open-mic-comedy-manchester": {
     "pageHash": "1076b46d7534cfb79287051eddb606627a3cd14e65394e931ef27e664c42c0fb",
-    "listingHash": "4f2559392d0f349573e5161c2898fc00c133f17c7fc573ea73cc7a98f13d1973"
+    "listingHash": "0ed0696acbe325bffd1122e507729d96882f38564600d9126f7bd555be5ec57e"
   },
   "https://ukcomedymap.co.uk/blog/open-mic-comedy-uk": {
     "pageHash": "f45baa97af82aef49994bd5f439dd7d8c806d2f05f4118b0c9c02422b633d7c6",
-    "listingHash": "314ab3f13cd3978633a843a617bf7edf8978160fcaece49e10b14118e16dd03a"
+    "listingHash": "29f0efe504671fe56d77d23b47495aaef9a049b740ccbe98a54fe523877bf32e"
   },
   "https://ukcomedymap.co.uk/faq.html": {
     "pageHash": "2e684b3f3173db58e74a4594070ca345a00b3e4d4e7daca56e7d1fe59a1f5829",
@@ -149,27 +149,27 @@
   },
   "https://ukcomedymap.co.uk/comedy-shows/tonight.html": {
     "pageHash": "0fb351f1c186b039d97c141bdc78956bdfc180b5d29afacfb61ae32dfdbc85bd",
-    "listingHash": "0e764b62dad795729a73d159af0b083cf4f6e86b46829ba6f6f17243877e24fe"
+    "listingHash": "dcda42f7df1ae58433781e59287ee7979ddfaaaa3a1ea493c28f4f7a3dac37f0"
   },
   "https://ukcomedymap.co.uk/comedy-shows/london-tonight.html": {
     "pageHash": "503d8365341b0fb0b8804beb094b269d4546eb2b6928e1b35896c621bc3992bc",
-    "listingHash": "0a36ef8d629df03c83b5d3ca57e81d97e2d098ffeca9d61cc671b78ccffa4fa7"
+    "listingHash": "66675c89d7459d62e8bce98cb2b925416ce83f201769ac5bcbfc664fb5badec7"
   },
   "https://ukcomedymap.co.uk/comedy-shows/london-this-weekend.html": {
     "pageHash": "104ef7fc4724f42a16a1fc1bd0f59dda76ce148d6964b37b24b1bc2fa9b8f325",
-    "listingHash": "a76292c46ab74da7841957a6dda9be7aeeeb60bfbf1a7f8f56828bafea278d07"
+    "listingHash": "4bd498e9c6d6a98167e976c1c1d6b99ce5d1e036d434c2f3f8c0fb084a2f4f2a"
   },
   "https://ukcomedymap.co.uk/comedy-shows/manchester-tonight.html": {
     "pageHash": "725a1b81573330c4d6f8d46c2dc7639694dcf3bcccc6c3a5c74e3cf1b9aa9e10",
-    "listingHash": "ce130aa6ce43f55a5a02c63c2e56c69d120ba6c30a68685f3246ef1b6592da21"
+    "listingHash": "590827847bad253efbc2266d6cb5121c8431a84fecc9f101fd6b2cdd6772de4f"
   },
   "https://ukcomedymap.co.uk/comedy-shows/manchester-this-weekend.html": {
     "pageHash": "96d2c9e391b18e4bcc6d5fba4fbd9319633e9ef197ee0e421d6cdc3f6835a678",
-    "listingHash": "7e08f1036c22039e1b933e370599884c451f1c4ca6a7e5e4f00e07aee83d9d9f"
+    "listingHash": "92deaeb1f784994e88c9e3830331feac50b1901cd6cce6fdd4c38b963f742c27"
   },
   "https://ukcomedymap.co.uk/comedy-shows/leeds-tonight.html": {
     "pageHash": "715d0bb6eeb716c2fc900f1c40f273e2c45c31a55b99351cf099c4eab94ae8c4",
-    "listingHash": "0c4baa81bd28e801a7cd990d9921f10f567659b52d4d082756d218c3f84db5e9"
+    "listingHash": "9faff76600768854558aff235eaa436238056abed71f4b32c8f885fb437346a6"
   },
   "https://ukcomedymap.co.uk/comedy-shows/leeds-this-weekend.html": {
     "pageHash": "4fdc006114efd26845814c5eeb89b037ab9fdbab5bdbcc8e04d0ac67608ced8e",
@@ -185,10 +185,10 @@
   },
   "https://ukcomedymap.co.uk/comedy-shows/bristol-tonight.html": {
     "pageHash": "b5a3973dce6579ef4792982dc1d8d01ca664529f1c6167b0c3b2217b2e7e70e3",
-    "listingHash": "af08e441a45e5045324854800e3c9a3cbfce86efd492fc72d2611b8d8934d07e"
+    "listingHash": "4bb4b4a0b297fbc3be66d6a99cf408024d3e7d26400ee41734fa928abb1f705c"
   },
   "https://ukcomedymap.co.uk/comedy-shows/bristol-this-weekend.html": {
     "pageHash": "131335dad0ff77c5e3a9fd7680c577648fe3cbdba26c797e388350fefad59978",
-    "listingHash": "5caffc021883d5a3572af5eda5b4f33cac46be67b5e8e92c8f40cd0870df91e8"
+    "listingHash": "8290d0d792cab04af950a941b7946cfcdafe5e8763f704dc80d1998bf9d82992"
   }
 }
