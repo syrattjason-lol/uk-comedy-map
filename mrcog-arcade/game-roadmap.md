@@ -25,7 +25,7 @@ Status: checked = prototype implemented in repository, NOT production-ready or v
 - [ ] Missing Word
 - [ ] Connections
 - [ ] Mini Crossword
-- [ ] Knowledge Wordle
+- [x] Knowledge Wordle
 - [ ] Letter Shuffle
 - [ ] Speed Recall
 - [ ] Bubble Pop / Answer Pop
