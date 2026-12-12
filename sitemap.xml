@@ -326,4 +326,8 @@
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://ukcomedymap.co.uk/digital-comedy-agent/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
 </urlset>
