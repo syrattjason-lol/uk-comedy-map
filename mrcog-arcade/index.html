@@ -67,7 +67,7 @@ function launchGame(id,name,page){
  const frame=E('iframe');
  frame.title=name;
  frame.revision={id,cards:structuredClone(cards),length:Number($('length').value),profile:state.profile,close:closeGame};
- frame.src=page+'.html?v=home-20261222';
+ frame.src=page+'.html?v=ward-7301778';
  $('arcadeName').textContent=name;
  playerDialog.append(frame);
  playerDialog.showModal();
@@ -76,10 +76,10 @@ function launchGame(id,name,page){
 const arcadeGames=[
  ['memory','Memory Vault','Flip cards to pair questions and answers.'],
  ['wordle','Knowledge Wordle','Guess a study term in six attempts.'],
- ['clinical','Clinical Rush 3D','Run through a hospital ward and choose an answer gate.',null,null,'clinical-rush-3d'],
+ ['clinical','Clinical Rush 3D','Dodge moving obstacles on the gynaecology ward and steer through your answer gate.',null,null,'clinical-rush-3d'],
  ['race','Turbo Recall','Dodge traffic and steer through the right gate.','#157365','M20 50V37L27 21H53L60 37V50H20ZM21 36H59M27 43H31M49 43H53M25 51V56M55 51V56M10 58L21 18M70 58L59 18'],
  ['shoot','Orbit Defender','Pilot a ship and fire at the correct answer.','#514885','M40 11Q57 26 49 47H31Q23 26 40 11ZM30 33L19 49V56L31 46M50 33L61 49V56L49 46M36 53L40 62L44 53M36 31A4 4 0 1 0 44 31A4 4 0 1 0 36 31'],
- ['run','Clinical Rush','Jump, slide and pick the right route.','#237e91','M39 18A5 5 0 1 0 49 18A5 5 0 1 0 39 18M20 37L29 26L40 28L48 37H60M40 28L32 42L47 48L52 61M32 42L24 55H12M60 14V26M54 20H66'],
+ ['run','Clinical Rush Classic','Jump, slide and pick the right route.','#237e91','M39 18A5 5 0 1 0 49 18A5 5 0 1 0 39 18M20 37L29 26L40 28L48 37H60M40 28L32 42L47 48L52 61M32 42L24 55H12M60 14V26M54 20H66'],
  ['brick','Brain Breaker','Break bricks and answer to upgrade your paddle.','#a05a4a','M14 15H66V35H14ZM14 25H66M31 15V25M49 15V25M40 25V35M24 58H56M43 46A3 3 0 1 0 49 46A3 3 0 1 0 43 46'],
  ['dungeon','Dungeon Explorer','Collect crystals and unlock the right door.','#664790','M16 59V34A24 24 0 0 1 64 34V59H16ZM25 59V34A15 15 0 0 1 55 34V59M40 11V19M17 34H25M55 34H64M40 32L47 41L40 50L33 41Z','expedition'],
  ['survival','Survival Arena','Survive waves of enemies and earn upgrades.','#28745d','M40 11L62 20V34Q62 49 40 61Q18 49 18 34V20ZM29 35L37 43L52 27','expedition'],
