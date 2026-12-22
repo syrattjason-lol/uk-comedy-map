@@ -16,7 +16,9 @@ try{best=JSON.parse(localStorage.getItem('arcade-expedition-best-v1')||'{}')}cat
 function loadBank(){return new Promise(resolve=>{try{let q=indexedDB.open('study-arcade-v2',1);q.onupgradeneeded=()=>q.result.createObjectStore('local');q.onerror=()=>resolve(null);q.onsuccess=()=>{let db=q.result;try{let a=db.transaction('local').objectStore('local').get('state');a.onsuccess=()=>{db.close();resolve(a.result)};a.onerror=()=>{db.close();resolve(null)}}catch{db.close();resolve(null)}}}catch{resolve(null)}})}
 const usable=c=>c&&typeof c.question==='string'&&typeof c.answer==='string'&&c.question.trim()&&c.answer.trim()&&!c.figures&&!['review','hold','missing'].includes(c.status);
 const bank=()=> $('source').value==='personal'?personal:$('source').value==='all'?[...demo,...personal]:demo;
-const pool=()=>bank().filter(c=>$('topic').value==='all'||c.topic===$('topic').value);
+const embedded=window.frameElement?.revision;
+if(embedded)document.querySelector('header').style.display='none';
+const pool=()=>embedded?embedded.cards.filter(usable):bank().filter(c=>$('topic').value==='all'||c.topic===$('topic').value);
 function filter(){let prev=$('topic').value,a=[...new Set(bank().map(c=>c.topic))].sort();$('topic').replaceChildren(...['All topics',...a].map((t,i)=>{let o=E('option',t);o.value=i?t:'all';return o}));if(a.includes(prev))$('topic').value=prev;count()}
 function count(){$('count').textContent=pool().length+' playable cards'}
 function opts(c,p){let a=[...new Set((c.options||[]).map(v=>String(v).trim()).filter(Boolean))];if(a.length>=2)return a.includes(c.answer)&&a.length<=8?a:null;let d=shuffle([...new Set(p.filter(x=>x.id!==c.id&&x.answer!==c.answer&&x.topic===c.topic).map(x=>x.answer))]);if(d.length<3)d=shuffle([...new Set(p.filter(x=>x.id!==c.id&&x.answer!==c.answer).map(x=>x.answer))]);return d.length?shuffle([c.answer,...d.slice(0,3)]):null}
@@ -93,5 +95,12 @@ function coverArt(c,id){let g=games.find(g=>g.id===id);background(c,360,190,g.co
  else{for(let i=0;i<4;i++)shape(c,[[i*110-30,145],[i*110+30,42],[i*110+100,145]],'#526d8d');for(let [x,w,y] of [[0,118,147],[147,100,147],[266,94,113]]){rounded(c,x,y,w,80,5,'#625665');rounded(c,x,y,w,8,4,'#bad49b')}for(let x of [160,191,221])gem(c,x,94,9,'#ffd487');hero(c,133,92,1,'#f2c975',1.35)}
 }
 function isDemoCard(c){return !!c&&(c.demo===true||/^demo-/i.test(String(c.id||''))||[c.status,c.tag,...(Array.isArray(c.tags)?c.tags:[c.tags])].some(v=>String(v||'').trim().toLowerCase()==='demo'))}function hideDemoCards(data){let disabled=data?.demoDisabled===true||(data?.bank||[]).some(c=>!isDemoCard(c)&&String(c.question||'').trim());let deleted=new Set(data?.deletedDemoIds||[]);if(disabled)demo.splice(0);else for(let i=demo.length-1;i>=0;i--)if(deleted.has(demo[i].id))demo.splice(i,1);let opt=Array.from($('source').options).find(o=>o.value==='demo');if(opt&&!demo.length){opt.hidden=true;opt.disabled=true;if($('source').value==='demo')$('source').value='personal'}return disabled}
+if(embedded){
+ $('browse').textContent='Back to revision';
+ $('browse').onclick=()=>embedded.close();
+ start(embedded.id);
+ if(screen!=='play')embedded.close();
+ return;
+}
 renderCards();filter();loadBank().then(s=>{let disabled=hideDemoCards(s);personal=(s?.bank||[]).filter(c=>usable(c)&&(!disabled||!isDemoCard(c)));$('profile').textContent=s?.profile||'VeggieDinner';if(personal.length||disabled)$('source').value='personal';filter();$('localCount').textContent=personal.length+' playable imported questions on this device.'});
 })();</script></body></html>
