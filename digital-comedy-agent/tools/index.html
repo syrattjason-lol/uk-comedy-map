@@ -5,7 +5,7 @@
 @media(max-width:650px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}nav button{font-size:12px;padding:9px 0;gap:5px}nav button svg{width:15px}}
 summary{font-weight:750;cursor:pointer}details[open] summary{margin-bottom:13px}details p{margin:10px 0}.req{width:100%;padding:14px 18px}input[type=checkbox]{width:auto;accent-color:#ab1233}.days{display:flex;gap:3px;justify-content:space-between}.days label{flex:1;position:relative;cursor:pointer}.days input{opacity:0;position:absolute}.days span{text-align:center;background:#eee;padding:10px 0;border-radius:8px;font-size:12px}.days input:checked+span{color:white;background:#191919}.days input:focus-visible+span{outline:2px solid #ff3c5a}.planning{grid-template-columns:minmax(330px,2fr) minmax(0,3fr)}.planning details .two{margin-bottom:12px}nav{gap:17px}nav button{font-size:13px}#output{scroll-margin-top:15px}.row label{display:flex}#slot .two{grid-template-columns:1fr 1fr}
 @media(max-width:1010px){nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0}nav button{padding:10px 0}}@media(max-width:850px){.planning{grid-template-columns:100%}}@media(max-width:590px){nav button{flex-direction:column;font-size:11px;gap:3px}.planning .two,.req .two{grid-template-columns:1fr 1fr}.planning input,.planning select,.req select{font-size:14px;padding:9px 6px}.hero h1{font-size:32px}.hero .art{width:23%}} 
-.contact{padding:13px 15px;background:#f6f6f3;border-radius:12px;display:grid;gap:9px;min-width:0}.contact .btn{font-size:13px;padding:8px 13px}.contact small a{font-weight:700}.contact .row{gap:8px}.contact .email{font-weight:800;overflow-wrap:anywhere}.contact .eyebrow{font-size:11px}dialog .contact{font-size:14px}</style>
+.contact{padding:13px 15px;background:#f6f6f3;border-radius:12px;display:grid;gap:9px;min-width:0}.contact .btn{font-size:13px;padding:8px 13px}.contact small a{font-weight:700}.contact .row{gap:8px}.contact .email{font-weight:800;overflow-wrap:anywhere}.contact .eyebrow{font-size:11px}dialog .contact{font-size:14px}.survey{display:grid;gap:7px;padding:13px 15px;border-left:4px solid #ff3c5a;background:#fff3f5;border-radius:8px}.survey .line{margin:10px 0}.survey summary{color:#a41536}</style>
 <header><div class=wrap><div class="bar top"><a class=logo href="https://ukcomedymap.co.uk/">UK COMEDY MAP<span style="color:#ff3c5a">.</span></a><small>Saved on this device</small><a href="https://ukcomedymap.co.uk/digital-comedy-agent/" style="font-size:13px">About the agent ↗</a></div><div class=hero>
 <svg class=art viewBox="0 0 400 200" fill="none" aria-hidden=true><defs><pattern id=d width="8" height="8" patternUnits="userSpaceOnUse"><circle r="1.7" cx="4" cy="4" fill="#191919"/></pattern></defs>
 <circle cx="220" cy="100" r="90" fill="#ff3c5a"/><path d="M136 130Q185 40 300 60A90 90 0 0 1 136 130" fill="url(#d)"/>
@@ -13,7 +13,7 @@ summary{font-weight:750;cursor:pointer}details[open] summary{margin-bottom:13px}
 <g transform="rotate(39 220 100)" stroke="#191919" stroke-width="5" fill="#fff"><path d="M196 74H244L234 175H206Z"/><path d="M225 82H243L233 173H222Z" fill="#ccc"/><rect x="210" y="175" width="20" height="12"/><circle cx="220" cy="49" r="41"/><circle cx="220" cy="49" r="39" fill="url(#d)" stroke="none"/><rect x="175" y="44" width="90" height="11" rx="5"/><path d="M199 100H240M216 114V133" stroke-width="7"/></g>
 <path stroke="white" stroke-width="4" d="M317 73l35 -15M320 90l44 4M308 108l24 16M137 44l-18 -19M122 65l-32 -8"/><path fill="#ff8496" d="M365 136q0 20 19 20-19 0-19 20 0-20-19-20 19 0 19-20M72 68q0 16 16 16-16 0-16 16 0-16-16-16 16 0 16-16"/></svg>
 <div class=eyebrow>Digital Comedy Agent</div><h1></h1><p id=sub></p></div><nav></nav></div></header><main class=wrap></main><footer class=wrap></footer><dialog></dialog><div role=status id=toast class=black></div>
-<script>
+<script src="./confirmed.js"></script><script>
 //---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -46,7 +46,7 @@ const btn=(t,fn,c='')=>'<button type="button" class="'+c+'" onclick="'+fn+'">'+t
 const external=(url,title)=>'<a class=btn target=_blank rel="noopener noreferrer" href="'+link(url)+'">'+esc(title)+' ↗</a>'
 const formData=f=>Object.fromEntries(new FormData(f))
 function show(body){modal.innerHTML='<div class=stack><div class=bar><span class=eyebrow>Digital Comedy Agent</span>'+btn('Close','modal.close()')+'</div>'+body+'</div>';modal.showModal()}
-function go(i){if(!location.hash.startsWith('#view='))history.replaceState(null,'',location.pathname+(i===6?'#week':i===7?'#double':''));if(i!==tab){if(i!==6&&i!==7||tab>=6)req={};filter=day=type='';limit=12}tab=i;render();scrollTo(0,0);$('nav .active').scrollIntoView({block:'nearest',inline:'nearest'})}
+function go(i){if(!location.hash.startsWith('#view='))history.replaceState(null,'',location.pathname+(i===6?'#week':i===7?'#double':''));if(i!==tab){if(i!==6&&i!==7||tab>=6)req={};if(tab===0&&type==='Confirmed.show'&&[6,7].includes(i))req.route='Confirmed.show';filter=day=type='';limit=12}tab=i;render();scrollTo(0,0);$('nav .active').scrollIntoView({block:'nearest',inline:'nearest'})}
 function render(){
 $('h1').textContent=heads[tab];$('#sub').textContent=subs[tab];$('nav').innerHTML=[0,6,7,1,2,3,4,5].map(i=>btn(icon(i)+tabs[i],'go('+i+')',i===tab?'active':'')).join('')
 $('footer').innerHTML='Data stays in this browser. Shared links contain a snapshot of the details you choose to share. '+btn('Clear local data','resetData()','link')
@@ -55,17 +55,21 @@ function resetData(){if(confirm('Delete all saved profiles, drafts, gigs and cal
 const base=directory.map(x=>({...x,id:x.legacy||[x.name,x.venue,x.schedule].join('|'),kind:'Open mic'}))
 let rows=[]
 function finder(){rows=all()
-main.innerHTML='<div class=split><section class=stack><div class=row>'+btn('Build my week','go(6)','hot')+btn('Double up finder','go(7)')+btn('+ Add a gig','addGig()')+'</div><div class=filters><input type=search placeholder="Search gig, venue or area" aria-label="Search" value="'+esc(filter)+'" oninput="filter=this.value;window.list(true)"><select aria-label="Day" onchange="day=this.value;list(true)">'+options(['Any day','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],day)+'</select><select aria-label="Type" onchange="type=this.value;list(true)">'+options(tab?['All stages','Saved','Draft','Applied','Booked','Declined']:['All types','Open mic','Paid','My vacancies'],type)+'</select></div><div class=bar><details class="card req"><summary>Booking requirements & application method</summary><form id=filters class=stack onchange="req=formData(this);list(true)">'+criteria(req)+'</form></details></div><div id=count class=bar></div><div id=list class=stack></div></section><aside id=side class=stack></aside></div>';list()}
+main.innerHTML='<div class=split><section class=stack><div class=row>'+btn('Build my week','go(6)','hot')+btn('Double up finder','go(7)')+btn('+ Add a gig','addGig()')+(tab?'':btn('Confirmed.show dates','showDates()','black'))+'</div><div class=filters><input type=search placeholder="Search gig, venue or area" aria-label="Search" value="'+esc(filter)+'" oninput="filter=this.value;window.list(true)"><select aria-label="Day" onchange="day=this.value;list(true)">'+options(['Any day','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],day)+'</select><select aria-label="Type" onchange="type=this.value;list(true)">'+options(tab?['All stages','Saved','Draft','Applied','Booked','Declined']:['All types','Confirmed.show','Open mic','Paid','My vacancies'],type)+'</select></div><div class=bar><details class="card req"><summary>Booking requirements & application method</summary><form id=filters class=stack onchange="req=formData(this);list(true)">'+criteria(req)+'</form></details></div><div id=count class=bar></div><div id=list class=stack></div></section><aside id=side class=stack></aside></div>';list()}
 function list(reset=false){if(reset)limit=12
 let result=rows.map((x,i)=>[x,i]).filter(([x])=>{
 let stage=db.apps[x.id]?.stage||'Saved',d=x.date?date(x.date):x.schedule
-return matches(x,req)&&(tab?db.saved.includes(x.id)&&(!type||type==='All stages'||type===stage):(!x.date||x.date>=today()&&!x.closed&&(!x.deadline||x.deadline>=today()))&&(!type||type==='All types'||type===x.kind||type==='Paid'&&+x.fee>0||type==='My vacancies'&&x.date))&&(!day||day==='Any day'||d.includes(day.slice(0,3)))&&[x.name,x.venue,x.area,x.kind,x.booking,x.hint,method(x)].join(' ').toLowerCase().includes(filter.toLowerCase().trim())})
+if(!tab){
+ const dateMode=type==='Confirmed.show'||req.route==='Confirmed.show'
+ if(dateMode?!x.confirmed:!!x.confirmed)return false
+}
+return matches(x,req)&&(tab?db.saved.includes(x.id)&&(!type||type==='All stages'||type===stage):(!x.date||x.date>=today()&&!x.closed&&(!x.deadline||x.deadline>=today()))&&(!type||type==='All types'||type===x.kind||type==='Paid'&&+x.fee>0||type==='My vacancies'&&x.date))&&(!day||day==='Any day'||d.includes(day.slice(0,3)))&&[x.name,x.venue,x.area,x.kind,x.booking,x.hint,x.slotText,method(x)].join(' ').toLowerCase().includes(filter.toLowerCase().trim())})
 $('#count').innerHTML='<h2>'+result.length+' '+(tab?'tracked':'listing'+(result.length===1?'':'s'))+'</h2>'+btn('Reset filters','filter=day=type=\'\';limit=12;req={};finder()','link')
 $('#list').innerHTML=result.slice(0,limit).map(([x,i])=>card(x,i)).join('')+(result.length>limit?btn('Show more','limit+=12;list()'):'')||'<div class="card stack"><h3>'+(tab?'No matching gigs':'No matching listings')+'</h3><p>Try different filters or bookmark a gig in the finder.</p>'+btn('Browse all gigs','filter=day=type=\'\';req={};go(0)')+'</div>'
 let apps=Object.values(db.apps)
 $('#side').innerHTML='<section class="card black stack"><div class=eyebrow>Your workspace</div><div class=bar>'+['Saved','Applied','Booked'].map((s,i)=>'<div><div class=num>'+(i?apps.filter(a=>a.stage===s).length:db.saved.length)+'</div>'+s+'</div>').join('')+'</div>'+btn(tab?'Find more gigs':'View my gigs','filter=day=type=\'\';go('+(tab?0:1)+')','hot')+'</section><section class="card stack"><h3>'+esc(db.profile.name||'Ready to apply?')+'</h3><p class=muted>Use your bio, credits and clips to prepare a tailored message for each organiser.</p>'+btn(db.profile.name?'Edit profile':'Create profile','go(2)')+'</section><section class="card stack"><h3>Running a night?</h3><p class=muted>Create a vacancy and share the application link with performers.</p>'+btn('+ Create vacancy','go(3)')+'</section><p class=muted>Recurring nights from the <a href="https://ukcomedymap.co.uk/blog/open-mic-comedy-london.html">London open mic guide</a>. Check dates and availability with the organiser. Your own vacancies appear here on this device.</p>'}
 function card(x,i){let saved=db.saved.includes(x.id),a=db.apps[x.id],d=x.date?date(x.date):x.schedule,expired=x.date&&(x.closed||x.date<today()||x.deadline&&x.deadline<today())
-return '<article class="card stack"><div class=slot><div class=day>'+esc(d.slice(0,3).toUpperCase())+'<small>'+esc(x.date?x.date.slice(-2):d.split(' · ')[1])+'</small></div><div><h3>'+esc(x.name)+'</h3><div class=muted>'+esc(x.venue)+'</div></div><button aria-label="'+(saved?'Remove from saved':'Save gig')+'" aria-pressed="'+saved+'" class="icon '+(saved?'saved':'')+'" onclick="toggle('+i+')">'+icon(1)+'</button></div><div class="bar line"><div class=row><span class=tag>'+esc(x.kind)+'</span><small>'+esc(x.date?x.personal?d:d+' · '+money(x.fee)+' · '+x.length+' min':d.split(' · ')[0]+' · Check availability')+'</small></div>'+(x.personal?btn('Delete','deleteGig('+i+')','link'):'')+(expired?'Closed':!x.booking?'Personal gig':btn(a?'View application':'Prepare application','applyTo('+i+')','black'))+'</div>'+contact(x,i)+rulesView(x,i)+(tab?'<label>Application status<select onchange="statusOf('+i+',this.value)">'+options(['Saved','Draft','Applied','Booked','Declined'],a?.stage)+'</select></label>':'')+'</article>'}
+return '<article class="card stack"><div class=slot><div class=day>'+esc(d.slice(0,3).toUpperCase())+'<small>'+esc(x.date?x.date.slice(-2):d.split(' · ')[1])+'</small></div><div><h3>'+esc(x.name)+'</h3><div class=muted>'+esc(x.venue)+'</div></div><button aria-label="'+(saved?'Remove from saved':'Save gig')+'" aria-pressed="'+saved+'" class="icon '+(saved?'saved':'')+'" onclick="toggle('+i+')">'+icon(1)+'</button></div><div class="bar line"><div class=row><span class=tag>'+esc(x.kind)+'</span><small>'+esc(x.date?x.confirmed?d+' · '+x.time:x.personal?d:d+' · '+money(x.fee)+' · '+x.length+' min':d.split(' · ')[0]+' · Check availability')+'</small></div>'+(x.personal?btn('Delete','deleteGig('+i+')','link'):'')+(expired?'Closed':!x.booking?'Personal gig':btn(a?'View application':'Prepare application','applyTo('+i+')','black'))+'</div>'+contact(x,i)+rulesView(x,i)+(tab?'<label>Application status<select onchange="statusOf('+i+',this.value)">'+options(['Saved','Draft','Applied','Booked','Declined'],a?.stage)+'</select></label>':'')+'</article>'}
 function toggle(i){let id=rows[i].id;if(db.saved.includes(id)){if(db.apps[id]&&!confirm('Remove this gig and its application details?'))return;db.saved=db.saved.filter(v=>v!==id);delete db.apps[id]}else db.saved.push(id);save();list()}
 function statusOf(i,stage,msg){let id=rows[i].id;if(!db.saved.includes(id))db.saved.push(id);db.apps[id]={stage,msg:msg??db.apps[id]?.msg};save('Saved to My gigs');refresh()}
 function method(x){
@@ -83,14 +87,14 @@ function nextAngel(){
 function contact(x,i,detail=false){
  let m=method(x),u=x.booking
  if(!m)return ''
- let label=m==='Social only'?(/instagram/.test(u)?'Instagram':'Facebook'):m==='Direct form'?'Open application form':m==='Walk-in'||m==='Phone'?'Performer instructions':m==='Booking page'?'Open booking page':'Organiser website'
+ let label=surveyed(x)?'Open Confirmed form':m==='Social only'?(/instagram/.test(u)?'Instagram':'Facebook'):m==='Direct form'?'Open application form':m==='Walk-in'||m==='Phone'?'Performer instructions':m==='Booking page'?'Open booking page':'Organiser website'
  let action=m==='Email'?'<a class=email href="mailto:'+esc(u.slice(7))+'">'+esc(u.slice(7))+'</a>'+btn('Copy email','copyText(rows['+i+'].booking.slice(7),this)'):external(u,label)
  if(x.phone)action='<a class=email href="tel:'+x.phone.replaceAll(' ','')+'">'+esc(x.phone)+'</a>'+action
- return '<div class=contact><div class=eyebrow>'+esc(m==='Social only'?'Social link · direct route unverified':m)+'</div><div class=row>'+action+'</div>'+(x.hint?'<small>'+esc(x.hint)+'</small>':'')+(u==='mailto:raw@angelcomedy.co.uk'?'<b>'+nextAngel()+'</b>':'')+(x.routeSource?'<small><a target=_blank rel="noopener noreferrer" href="'+link(x.routeSource)+'">Check organiser instructions ↗</a></small>':'')+'</div>'
+ return surveyView(x)+'<div class=contact><div class=eyebrow>'+esc(m==='Social only'?'Social link · direct route unverified':m)+'</div><div class=row>'+action+'</div>'+(x.hint?'<small>'+esc(x.hint)+'</small>':'')+(u==='mailto:raw@angelcomedy.co.uk'?'<b>'+nextAngel()+'</b>':'')+(x.routeSource?'<small><a target=_blank rel="noopener noreferrer" href="'+link(x.routeSource)+'">Check organiser instructions ↗</a></small>':'')+'</div>'
 }
 
 function applyTo(i,when){let x={...rows[i],date:when||rule(rows[i]).on||rows[i].date,time:rows[i].time||rule(rows[i]).arrive||''},p=db.profile,a=db.apps[x.id],msg=['Hi '+x.name+' team,','I’d love to perform at '+x.name+(x.date?' on '+date(x.date):'')+'. '+(p.name?'I’m '+p.name+(p.city?', based in '+p.city:'')+'.':''),p.bio,p.credits&&'Credits: '+p.credits,p.sets&&'Set lengths: '+p.sets,p.clip&&'Showreel: '+p.clip,'Thanks,',p.name,p.email].filter(Boolean).join('\n\n')
-show('<h2>'+esc(x.name)+'</h2><p>'+esc(x.venue+' · '+(x.date?date(x.date)+' '+x.time:x.schedule))+'</p><p>'+esc(x.details||'Confirm the date and available spots with the organiser.')+'</p>'+contact(x,i,true)+field('msg','Review your message',a?.msg??msg,'area','style="height:210px"')+'<div class=row>'+btn('Copy message','copyText(modal.querySelector(\'textarea\').value,this)')+(x.booking.startsWith('mailto:')?btn('Open email with draft','mail('+i+')','hot'):'')+'</div><small>Send through the organiser’s channel, then update your status here. Nothing sends automatically.</small><div class=row>'+btn('Save message','record('+i+',false)')+btn('Mark applied','record('+i+',true)','hot')+'</div>')}
+show('<h2>'+esc(x.name)+'</h2><p>'+esc(x.venue+' · '+(x.date?date(x.date)+' '+x.time:x.schedule))+'</p><p>'+esc(x.details||(surveyed(x)?'Choose the date and role on Confirmed. Sign in there to apply. This draft is for your records.':'Confirm the date and available spots with the organiser.'))+'</p>'+contact(x,i,true)+field('msg','Review your message',a?.msg??msg,'area','style="height:210px"')+'<div class=row>'+btn('Copy message','copyText(modal.querySelector(\'textarea\').value,this)')+(x.booking.startsWith('mailto:')?btn('Open email with draft','mail('+i+')','hot'):'')+'</div><small>Send through the organiser’s channel, then update your status here. Nothing sends automatically.</small><div class=row>'+btn('Save message','record('+i+',false)')+btn('Mark applied','record('+i+',true)','hot')+'</div>')}
 function record(i,sent){let s=db.apps[rows[i].id]?.stage;statusOf(i,sent?'Applied':s&&s!=='Saved'?s:'Draft',modal.querySelector('textarea').value);modal.close()}
 function mail(i){let x=rows[i];location.href=x.booking+'?subject='+encodeURIComponent('Application for '+x.name)+'&body='+encodeURIComponent(modal.querySelector('textarea').value)}
 async function copyText(v,b){try{await navigator.clipboard.writeText(v);b.textContent='Copied ✓'}catch{prompt('Copy this text',v)}}
@@ -134,18 +138,58 @@ meta.push([51.531,-.069,'']);base.forEach((x,i)=>{let [lat,lng,b]=meta[i];Object
 43:'RAW welcomes LGBTQ+ debut acts and some allies. Check the specific bill.'
 })[i]||'',source:({1:'https://www.angelcomedy.co.uk/about/faq/',11:x.booking,18:'https://www.thecav.uk/comedy/cvperformers',43:x.booking})[i]})})
 base.push({name:"Lion’s Den Comedy Car Crash",venue:"Bar Rumba, Piccadilly",area:"Piccadilly",lat:51.51,lng:-.134,id:'lionsden',method:'Walk-in',hint:'Register in person from 18:30. The line-up is drawn on the night.',schedule:'Tuesday · Weekly',kind:'Open mic',booking:'https://www.lionsdencomedy.co.uk/comedycarcrash.html',b:'No',bucket:'Yes',min:'0',info:'Walk in from 18:30. Five-minute spots drawn from a hat. Stay to the end if possible. Advance registration has separate bringer rules.',source:'https://www.lionsdencomedy.co.uk/comedycarcrash.html'})
+const cdata=window.confirmedDates||{}, surveyed=x=>x.booking?.startsWith('https://confirmed.show/surveys/'), dates=[]
+function attachSurvey(x){
+ const slug=x.booking.split('/').pop(),batch=cdata[slug]
+ if(!batch)return
+ x.checked=batch.checked
+ x.filled=batch.filled
+ x.events=[]
+ for(const e of batch.events){
+  if(x.match&&x.match!==e.show)continue
+  const qcc=slug.startsWith('the-queer-'), second=slug.startsWith('2ndrow'), race=e.show==='Gag Race'
+  const y={...x,id:'confirmed:'+slug+':'+e.date+':'+e.time+':'+e.show,kind:'Confirmed.show',date:e.date,time:e.time,confirmed:true,events:null,
+    name:qcc?'Queer Comedy Club · '+e.show:x.name,
+    slotText:e.slots.map(([t,n])=>(t==='Act'||t.startsWith(n+' min')?'':t+' · ')+n+' min').join(' / '),
+    b:e.slots.some(([t])=>/bringer/i.test(t))?'Yes':x.b,
+    min:race?'':x.min,info:race?'Competition. Prepare tested material and leave your notes off stage.':x.info,
+    hint:race?'Competition · no notes. Check the bringer requirement.':x.hint}
+  if(second){y.arrive='19:00';y.leave='22:00'}
+  if(e.date>=today())x.events.push(y)
+  dates.push(y)
+ }
+}
+base[0].hint='Bring a guest and stay for the full show. Arrive at 19:00, expected finish 22:00. Check the venue with the organiser as the instructions also mention Piehole.'
+base[59].hint='Bring a guest and stay throughout. Arrive at 19:00, expected finish 22:00. The survey lists 19:15 and the notes say 19:30. Check with the organiser.'
+base[43].hint='RAW five-minute spots welcome debuts. Seven-minute spots require prior sets here. Bring a guest and stay to the end. Check the separate Gag Race rules.'
+base[33].hint='Older Tuesday listing. Check the day with the promoter. The Confirmed form covers Mondays only.'
+base[33].unverifiedDay=true
+const monday={name:'Hot Comedy Club · £3 Mondays',venue:'Hot Toddy’s, Camden',area:'Camden',lat:51.54,lng:-.143,min:'0',id:'hot-mondays',booking:'https://confirmed.show/surveys/hot-comedy-club-y35x',routeSource:'https://hotcomedy.co.uk/events',method:'Form',kind:'Open mic',schedule:'Monday · Weekly',hint:'Open to all experience levels. £3 is the audience ticket price. Pick your preferred set lengths on the form.'}
+base.push(monday)
+for (const [name,venue,area,lat,lng] of [['Mates Rates Comedy RAW','Pentahotel Reading','Reading',51.455,-.979],['Pegasus Comedy Club','Pegasus Theatre, Oxford','Oxford',51.74,-1.234]]){
+ base.push({name,match:name,venue,area,lat,lng,id:'mates-'+area,booking:'https://confirmed.show/surveys/matesratescomedy-qc48',routeSource:'https://www.matesratescomedy.co.uk/contact/',method:'Form',kind:'Open spot',schedule:'Various · Check dates',hint:'Choose '+area+' on the Mates Rates form. These are ten-minute applications.'})
+}
+base.filter(surveyed).forEach(attachSurvey)
+dates.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
+function surveyView(x){
+ if(!surveyed(x))return ''
+ let status=x.filled?'All spots filled when checked.':x.confirmed?'Show at '+x.time+' · '+x.slotText:x.events?.length?x.events.length+' upcoming dates · next '+date(x.events[0].date):'Check the form for new dates.'
+ return '<div class=survey><b>'+esc(status)+'</b><small>Confirmed.show'+(x.checked?' · checked '+date(x.checked):'')+' · Check availability before applying.</small>'+(x.events?.length?'<details><summary>Browse dates & spots</summary>'+x.events.map(y=>'<div class="bar line"><div><b>'+esc(date(y.date)+' · '+y.time)+'</b><br>'+esc(y.slotText)+'<br><small>'+esc(y.name)+'</small></div>'+btn('View spot','applyTo('+rows.indexOf(y)+')')+'</div>').join('')+'</details>':'')+'</div>'
+}
+function showDates(){filter=day='';type='Confirmed.show';req={};limit=12;finder()}
+
 paths.push('M3 5h18v16H3zM7 2v6M17 2v6M3 11h18','M3 7h16l-4-4M21 17H5l4 4')
 tabs.push('Build my week','Double ups');heads[0]='Gig finder';heads.push('Build my week','Double up finder')
 subs.push('Choose your nights, travel budget and target. Review each lead before applying.','Find two spots on the same night with enough time to get between them.')
 db.rules??={};db.settings??={};db.custom??=[]
 let more=5,req={},pending=[],range=[],pool=[]
-const all=()=>[...db.custom,...db.posts,...base],rule=x=>({...x,...db.rules[x.id]}),pick=(label,key,values,v)=>'<label>'+label+'<select name="'+key+'">'+options(values,v)+'</select></label>',yn=['Unknown','Yes','No'],dayNames=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
-function criteria(v){return pick('How to apply','route',['Any','Direct form','Email','Phone','Booking page','Walk-in','Social only'],v.route)+'<div class="two">'+pick('Bringer','b',['Any','No bringer','Bringer required','Exclude known bringers'],v.b)+pick('Bucket / random draw','bucket',['Any','Bucket only','No draw','Exclude known draws'],v.bucket)+pick('Clean material','clean',['Any','Clean required','Unrestricted','Exclude clean-only'],v.clean)+field('experience','Your previous gigs',v.experience,'number','min=0 max=999999 placeholder="Any experience"')+'</div><label class="row"><input type=checkbox name=strict '+(v.strict?'checked':'')+'>Only known experience requirements</label>'}
-function matches(x,v){if(v.route&&v.route!=='Any'&&v.route!==method(x))return false;let r=rule(x)
+const all=()=>[...db.custom,...db.posts,...base,...dates],rule=x=>({...x,...db.rules[x.id]}),pick=(label,key,values,v)=>'<label>'+label+'<select name="'+key+'">'+options(values,v)+'</select></label>',yn=['Unknown','Yes','No'],dayNames=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+function criteria(v){return pick('How to apply','route',['Any','Confirmed.show','Direct form','Email','Phone','Booking page','Walk-in','Social only'],v.route)+'<div class="two">'+pick('Bringer','b',['Any','No bringer','Bringer required','Exclude known bringers'],v.b)+pick('Bucket / random draw','bucket',['Any','Bucket only','No draw','Exclude known draws'],v.bucket)+pick('Clean material','clean',['Any','Clean required','Unrestricted','Exclude clean-only'],v.clean)+field('experience','Your previous gigs',v.experience,'number','min=0 max=999999 placeholder="Any experience"')+'</div><label class="row"><input type=checkbox name=strict '+(v.strict?'checked':'')+'>Only known experience requirements</label>'}
+function matches(x,v){if(v.route&&v.route!=='Any'&&(v.route==='Confirmed.show'?!surveyed(x):v.route!==method(x)))return false;let r=rule(x)
 return [[v.b,r.b,'No bringer','Bringer required','Exclude known bringers'],[v.bucket,r.bucket,'No draw','Bucket only','Exclude known draws'],[v.clean,r.clean,'Unrestricted','Clean required','Exclude clean-only']].every(([f,t,no,yes,avoid])=>f===no?t==='No':f===yes?t==='Yes':f===avoid?t!=='Yes':true)&&(!v.strict||has(r.min))&&(!has(v.experience)||!has(r.min)||+v.experience>=+r.min)}
 function has(a){return a!==undefined&&a!==null&&a!==''}
 function rulesView(x,i){let r=rule(x),tags=[r.b==='Yes'?'Bringer required':r.b==='No'?'No bringer':'',r.bucket==='Yes'?'Bucket draw':r.bucket==='No'?'No draw':'',r.clean==='Yes'?'Clean only':r.clean==='No'?'No clean restriction':'',has(r.min)?+r.min?r.min+'+ gigs':'Debuts welcome':''].filter(Boolean)
-return '<div class=row>'+tags.map(t=>'<span class=tag>'+esc(t)+'</span>').join('')+(tags.length<4?'<small>'+(!tags.length?'Requirements unknown':'Check remaining rules')+'</small>':'')+'</div><details><summary>Booking requirements</summary><p>'+['Bringer','Bucket draw','Clean material','Minimum gigs'].map((t,k)=>t+' · '+esc([r.b,r.bucket,r.clean,r.min][k]||'Unknown')).join('<br>')+'</p><p>'+esc(x.info||x.details)+'</p><small>'+(db.rules[x.id]?'Includes your edits. ':'')+(x.source?'<a target=_blank rel=noopener href="'+link(x.source)+'">Organiser rules ↗</a> ':'')+(base.includes(x)&&x.id!=='lionsden'&&!(x.area==='Hackney'&&x.name==='2nd Row Comedy')?'<a target=_blank rel=noopener href="'+guide+'">Bringer guide · Claire C, Jun 2026 ↗</a>':'')+'</small></details><div class=bar><small>'+esc(r.on?date(r.on)+' · '+r.arrive+'–'+r.leave:'')+'</small>'+btn('Rules & times','editSlot('+i+')','link')+'</div>'}
+return '<div class=row>'+tags.map(t=>'<span class=tag>'+esc(t)+'</span>').join('')+(tags.length<4?'<small>'+(!tags.length?'Requirements unknown':'Check remaining rules')+'</small>':'')+'</div><details><summary>Booking requirements</summary><p>'+['Bringer','Bucket draw','Clean material','Minimum gigs'].map((t,k)=>t+' · '+esc([r.b,r.bucket,r.clean,r.min][k]||'Unknown')).join('<br>')+'</p><p>'+esc(x.info||x.details)+'</p><small>'+(db.rules[x.id]?'Includes your edits. ':'')+(x.source?'<a target=_blank rel=noopener href="'+link(x.source)+'">Organiser rules ↗</a> ':'')+(base.includes(x)&&!x.match&&x.id!=='hot-mondays'&&x.id!=='lionsden'&&!(x.area==='Hackney'&&x.name==='2nd Row Comedy')?'<a target=_blank rel=noopener href="'+guide+'">Bringer guide · Claire C, Jun 2026 ↗</a>':'')+'</small></details><div class=bar><small>'+esc(r.on?date(r.on)+' · '+r.arrive+'–'+r.leave:'')+'</small>'+btn('Rules & times','editSlot('+i+')','link')+'</div>'}
 function editSlot(i){let x=rows[i],r=rule(x)
 show('<form class=stack id=slot><h3>'+esc(x.name)+'</h3><div class=two>'+pick('Bringer required','b',yn,r.b)+pick('Bucket draw','bucket',yn,r.bucket)+pick('Clean material','clean',yn,r.clean)+field('min','Minimum gigs (0 for debut)',r.min,'number','min=0')+'</div><h3>Performance window</h3><small>Optional. Enter the earliest required arrival and when you can leave, including any full-show commitment. A dated entry replaces this recurring lead in your planner.</small>'+field('on','Date',x.date||r.on,'date',x.date?'readonly':'')+'<div class=two>'+field('arrive','Arrive by',r.arrive,'time')+field('leave','Free to leave',r.leave,'time')+field('cost','Return travel (£)',r.cost,'number','min=0 step=.01')+field('miles','Miles from home',r.miles,'number','min=0 step=.1')+'</div><p role=alert></p><div class=row><button class=hot>Save details</button>'+btn('Reset details','resetSlot('+i+')')+'</div></form>')
 $('#slot').onsubmit=e=>{e.preventDefault();let v=formData(e.target);if((v.arrive||v.leave||(!x.date&&v.on))&&(!v.on||!v.arrive||!v.leave||v.leave<=v.arrive)){e.target.querySelector('p').textContent='Enter a date and both times, with an end later that day.';return}db.rules[x.id]=v;save('Details saved');modal.close();refresh()}}
@@ -171,12 +215,14 @@ let days=range.map(d=>{
 let items=[],fixed=[]
 rows.forEach((x,i)=>{
 let r=rule(x),stage=db.apps[x.id]?.stage,on=r.on||x.date,booked=stage==='Booked'
+if(!booked&&!on&&(x.events||x.filled||x.unverifiedDay))return
+if(x.confirmed&&!booked&&base.some(b=>b.booking===x.booking&&b.name===x.name&&rule(b).on===d))return
 if(booked&&!on)warnings.add(x.name+' is booked without a date. Add it under Rules & times.')
 if(on?on!==d:!x.schedule?.includes('Weekly')||!x.schedule.includes(dayNames[dow(d)])||booked)return
 if(d<today()||stage==='Declined'||(!booked&&(x.closed||x.deadline&&x.deadline<today())))return
 let miles=has(r.miles)?+r.miles:h&&x.lat?dist(x,h):null,timed=!!(on&&r.arrive&&r.leave),cost=+(has(r.cost)?r.cost:s.fare)
 if(!booked&&(!s.days.includes(dow(d))||!matches(x,s)||rad&&(miles===null||miles>+s.radius)||s.dated&&!timed))return
-let item={x,r,i,d,timed,booked,miles,cost,rank:(timed?100:0)+(db.saved.includes(x.id)?20:0)+(stage==='Applied'?10:0)+(r.b==='No'?2:0)-(miles||0)/50}
+let item={x,r,i,d,timed,booked,miles,cost,rank:(x.confirmed?25:0)+(timed?100:0)+(db.saved.includes(x.id)?20:0)+(stage==='Applied'?10:0)+(r.b==='No'?2:0)-(miles||0)/50}
 items.push(item);if(booked){fixed.push(item);locks++}
 })
 items.sort((a,b)=>b.rank-a.rank)
@@ -200,7 +246,7 @@ let chosen=dp.sort((a,b)=>b.length-a.length||rank(b)-rank(a)||cost(a)-cost(b))[0
 pending=chosen
 let intro='<p class=muted>Weekly listings are leads. Confirm the date and spot with the organiser. Monthly, fortnightly and variable nights need a date under Rules & times. Fares are per gig. Distances use approximate area centres or your entries.</p>'
 let warn=[...warnings].map(t=>'<p class=tag>'+esc(t)+'</p>').join('')
-function entry(k){return '<div class="stack line"><div class=bar><b>'+esc(k.x.name)+'</b><span class=tag>'+(k.booked?'Booked':k.timed?'Timed lead':'Check date & time')+'</span></div><div>'+esc(k.x.venue)+' · '+money(k.cost)+(k.miles!=null?' · '+k.miles.toFixed(1)+' mi':'')+(k.timed?'<br>'+esc(k.r.arrive+' – '+k.r.leave):'')+'</div><small>Bringer · '+esc(k.r.b||'Unknown')+' · Draw · '+esc(k.r.bucket||'Unknown')+' · Clean · '+esc(k.r.clean||'Unknown')+' · Min gigs · '+esc(k.r.min||'Unknown')+'</small><div class=row>'+btn('Rules & times','editSlot('+k.i+')')+(k.booked||!k.x.booking?'':btn('Prepare application',"applyTo("+k.i+",'"+k.d+"')",'black'))+'</div></div>'}
+function entry(k){return '<div class="stack line"><div class=bar><b>'+esc(k.x.name)+'</b><span class=tag>'+(k.booked?'Booked':k.timed?'Timed lead':k.x.confirmed?'Check arrival & finish':'Check date & time')+'</span></div><div>'+esc(k.x.venue)+' · '+money(k.cost)+(k.miles!=null?' · '+k.miles.toFixed(1)+' mi':'')+(k.x.confirmed?'<br>'+esc(k.x.time+' show · '+k.x.slotText):'')+(k.timed?'<br>'+esc(k.r.arrive+' – '+k.r.leave):'')+'</div><small>Bringer · '+esc(k.r.b||'Unknown')+' · Draw · '+esc(k.r.bucket||'Unknown')+' · Clean · '+esc(k.r.clean||'Unknown')+' · Min gigs · '+esc(k.r.min||'Unknown')+'</small><div class=row>'+btn('Rules & times','editSlot('+k.i+')')+(k.booked||!k.x.booking?'':btn('Prepare application',"applyTo("+k.i+",'"+k.d+"')",'black'))+'</div></div>'}
 function group(arr){let [a,b]=arr,route=b?'https://www.google.com/maps/dir/?api=1&travelmode=transit&origin='+encodeURIComponent(a.x.venue)+'&destination='+encodeURIComponent(b.x.venue):''
 return '<section class="card stack"><h3>'+esc(date(a.d))+'</h3>'+entry(a)+(b?'<div class=bar><b>'+(a.timed&&b.timed?(mins(b.r.arrive)-mins(a.r.leave)-wait)+' min spare after travel & buffer':'Times needed')+'</b>'+external(route,'Check route')+'</div>'+entry(b):'')+'</section>'}
 let active=days.flatMap(k=>k[0]),affordable=arr=>cost([...new Set(active.concat(arr))])<=budget
@@ -211,6 +257,6 @@ out.innerHTML='<div class="card black stack"><div class=eyebrow>'+esc(date(range
 }
 function savePlan(){for(let k of pending)if(!db.saved.includes(k.x.id))db.saved.push(k.x.id);save('Shortlisted in My gigs')}
 
-if(location.hash.startsWith('#view='))publicPage();else {tab=location.hash==='#week'?6:location.hash==='#double'?7:0;render()}
+if(location.hash.startsWith('#view='))publicPage();else {if(location.hash==='#confirmed')type='Confirmed.show';tab=location.hash==='#week'?6:location.hash==='#double'?7:0;render()}
 window.onhashchange=()=>location.reload()
 </script></html>
