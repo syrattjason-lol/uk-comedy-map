@@ -6340,6 +6340,85 @@ def dedupe_ordered(values):
     return out
 
 
+def scrape_1000_trades(website, venue_name, city):
+    """Read the public Gatsby data behind the 1000 Trades comedy calendar.
+
+    The calendar data also includes non-comedy events; only accept the venue's
+    comedy category. Each occurrence has its own dated URI and local start time.
+    """
+    website = website.rstrip("/") + "/"
+    root = _site_root(website)
+
+    def read_page_data(page_url, required=False):
+        data_url = root + "/page-data" + urlparse(page_url).path.rstrip("/") + "/page-data.json"
+        response = http_get(data_url)
+        if response is not None and response.status_code == 200:
+            try:
+                data = response.json()["result"]["data"]
+                if isinstance(data, dict):
+                    diag_event("parsed", data_url)
+                    return data
+            except (ValueError, KeyError, TypeError):
+                pass
+        diag_event("error", data_url, "1000 Trades calendar data unavailable")
+        if required:
+            # Do not count a failed calendar fetch as a successful zero-event day.
+            raise RuntimeError("1000 Trades calendar data unavailable")
+        return {}
+
+    diag_event("listing", website)
+    data = read_page_data(website, required=True)
+    edges = data.get("allWpEvent", {}).get("edges")
+    if not isinstance(edges, list):
+        raise RuntimeError("1000 Trades calendar event list missing")
+
+    events = []
+    for edge in edges:
+        node = edge.get("node") or {}
+        categories = (node.get("eventCategories") or {}).get("nodes") or []
+        if not any(cat.get("slug") == "comedy" for cat in categories):
+            continue
+        date = normalise_date(node.get("startDate"))
+        title = clean_text(node.get("title"))
+        event_url = absolute_url(website, node.get("uri") or "")
+        if not date or not title or _site_root(event_url) != root:
+            continue
+        if not urlparse(event_url).path.startswith("/events/"):
+            continue
+        description = clean_text(BeautifulSoup(node.get("excerpt") or "", "html.parser").get_text(" ", strip=True))
+        image = ((((((node.get("featuredImage") or {}).get("node") or {})
+                    .get("localFile") or {}).get("childImageSharp") or {})
+                  .get("gatsbyImageData") or {}).get("images") or {}).get("fallback") or {}
+        image_url = absolute_url(website, image["src"]) if image.get("src") else ""
+        ticket_url = event_url
+        price = ""
+        # Fetch only in-window detail pages for the real price/booking link.
+        # The listing itself is sufficient for dates and titles.
+        if date_in_window(date):
+            diag_event("detail", event_url)
+            detail = read_page_data(event_url).get("wpEvent") or {}
+            content = clean_text(BeautifulSoup(detail.get("content") or "", "html.parser").get_text(" ", strip=True))
+            description = content or description
+            ticket_info = detail.get("eventTickets") or {}
+            price = extract_price_label(ticket_info.get("ticketPrice")) or extract_price_label(description)
+            raw_link = ticket_info.get("ticketLink")
+            if isinstance(raw_link, dict):
+                raw_link = raw_link.get("url")
+            if isinstance(raw_link, str) and raw_link.strip():
+                candidate = absolute_url(event_url, raw_link)
+                if urlparse(candidate).scheme in {"http", "https"}:
+                    ticket_url = candidate
+        event = make_event(title, date, venue_name, city, description, ticket_url,
+                           image_url, website, "site")
+        event["time"] = normalise_time_label(node.get("startTime") or node.get("displayStartTime") or "")
+        if price:
+            event["price"] = price
+        event["_extraction"] = "pagejson"
+        events.append(event)
+
+    return dedupe_events(events)
+
+
 def scrape_venue(venue):
     global CURRENT_VENUE
     CURRENT_VENUE = venue
@@ -6355,6 +6434,9 @@ def scrape_venue(venue):
 
     if crawl_type == "topsecret" or "thetopsecretcomedyclub.co.uk" in url_lower:
         events.extend(scrape_top_secret(website, venue_name, city, street_hint=street))
+
+    elif urlparse(website).hostname in {"1000trades.org.uk", "www.1000trades.org.uk"}:
+        events.extend(scrape_1000_trades(website, venue_name, city))
 
     elif "hilaritybites.co.uk" in url_lower or "hilarity bites" in venue_name.lower():
         events.extend(scrape_hilarity_bites(website, venue_name, city))
