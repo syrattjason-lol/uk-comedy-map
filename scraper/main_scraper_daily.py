@@ -6419,6 +6419,220 @@ def scrape_1000_trades(website, venue_name, city):
     return dedupe_events(events)
 
 
+# Additional verified listings for the same physical venue. Keep all four
+# sources on the one venue row so the daily zero-event tracker sees the union.
+BIRMINGHAM_IMPROV_1000_TRADES_URL = "https://birminghamimprov.com/venue/1000-trades/"
+BIRMINGHAM_IMPROV_SKIDDLE_URL = "https://www.skiddle.com/g/birmingham-improv/"
+GOOD_THINGS_EVENTBRITE_URL = "https://www.eventbrite.co.uk/o/kamikaze-club-comedy-40694329143"
+
+
+def _1000_trades_source_soup(url):
+    diag_event("listing", url)
+    response = http_get(url)
+    if response is None or response.status_code != 200:
+        raise RuntimeError("1000 Trades additional source unavailable: " + url)
+    soup = BeautifulSoup(response.text, "html.parser")
+    diag_event("parsed", url)
+    return soup
+
+
+def _is_1000_trades_location(name, city):
+    return slugify_text(name) == "1000-trades" and clean_text(city).lower() == "birmingham"
+
+
+def _1000_trades_title(title):
+    """Unify verified cross-source aliases, not different shows at the venue."""
+    title = clean_text(title)
+    key = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+    aliases = {
+        "birmingham improv presents spaghetti junction": "Birmingham Improv presents Spaghetti Junction",
+        "spaghetti junction": "Birmingham Improv presents Spaghetti Junction",
+        "box of frogs improv comedy": "Box of Frogs Improv Comedy",
+        "birmingham improv presents box of frogs": "Box of Frogs Improv Comedy",
+        "birmingham improv presents improv comedy with box of frogs": "Box of Frogs Improv Comedy",
+        "midlands improv night": "Birmingham Improv presents Midlands Improv Night",
+        "birmingham improv presents midlands improv night": "Birmingham Improv presents Midlands Improv Night",
+        "birmingham improv presents comedy jam": "Birmingham Improv Comedy Jam (ft. Box of Frogs)",
+        "birmingham improv comedy jam ft box of frogs": "Birmingham Improv Comedy Jam (ft. Box of Frogs)",
+        "good things comedy club": "Good Things Comedy Club",
+    }
+    return aliases.get(key, title)
+
+
+def _1000_trades_schema_rows(rows, source_url, venue_name, city, source_type):
+    """Extract real, individually dated performances with verified venue metadata."""
+    events = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        if row.get("@type") not in {"Event", "ComedyEvent"}:
+            continue
+        status = clean_text(row.get("eventStatus")).lower()
+        if "cancelled" in status or "postponed" in status or "rescheduled" in status:
+            continue
+        location = row.get("location") or {}
+        address = location.get("address") or {}
+        if not _is_1000_trades_location(location.get("name"), address.get("addressLocality")):
+            continue
+        start = parse_iso_datetime_local(row.get("startDate") or "")
+        if not start or not date_in_window(start[0]):
+            continue
+        title = _1000_trades_title(row.get("name"))
+        url = absolute_url(source_url, row.get("url") or "")
+        if not title or not is_event_detail_url(url, source_url):
+            continue
+        description = clean_text(BeautifulSoup(html.unescape(row.get("description") or ""), "html.parser").get_text(" ", strip=True))
+        if not is_comedy(title + " " + description):
+            continue
+        image = image_from_json(row.get("image") or "")
+        event = make_event(title, start[0], venue_name, city, description,
+                           url, absolute_url(source_url, image) if image else "",
+                           source_url, source_type)
+        event["time"] = start[1]
+        event["_extraction"] = "jsonld"
+        if re.search(r"\bfree\s+(?:entry|admission)\b|\bentry\s+(?:is\s+)?free\b", description, re.I):
+            event["price"] = "FREE"
+        offers = row.get("offers") or []
+        if isinstance(offers, dict):
+            offers = [offers]
+        prices = []
+        for offer in offers:
+            if not isinstance(offer, dict) or offer.get("priceCurrency") != "GBP":
+                continue
+            try:
+                prices.append(float(offer.get("price")))
+            except (ValueError, TypeError):
+                pass
+        if prices:
+            low = min(prices)
+            event["price"] = "FREE" if low == 0 else ("£" + ("%0.2f" % low).removesuffix(".00"))
+        events.append(event)
+    return events
+
+
+def scrape_birmingham_improv_1000_trades(venue_name, city):
+    """Traverse the venue-specific Events Calendar, not the whole organiser site."""
+    url = BIRMINGHAM_IMPROV_1000_TRADES_URL
+    seen = set()
+    events = []
+    for _ in range(12):
+        if url in seen:
+            break
+        seen.add(url)
+        soup = _1000_trades_source_soup(url)
+        rows = []
+        for script in soup.select('script[type="application/ld+json"]'):
+            try:
+                payload = json.loads(script.string or script.get_text())
+            except (TypeError, ValueError):
+                continue
+            if isinstance(payload, list):
+                rows.extend(payload)
+            elif isinstance(payload, dict):
+                rows.extend(payload.get("@graph") or [payload])
+        events.extend(_1000_trades_schema_rows(rows, url, venue_name, city, "site"))
+        dates = [parse_iso_datetime_local(row.get("startDate") or "") for row in rows if isinstance(row, dict)]
+        dates = [d[0] for d in dates if d]
+        if dates and max(dates) > window_end().isoformat():
+            break
+        next_link = soup.select_one('a.tribe-events-c-nav__next[href], a[rel="next"][href]')
+        if not next_link:
+            break
+        candidate = absolute_url(url, next_link["href"])
+        if urlparse(candidate).hostname != urlparse(BIRMINGHAM_IMPROV_1000_TRADES_URL).hostname:
+            break
+        if not urlparse(candidate).path.startswith("/venue/1000-trades/"):
+            break
+        url = candidate
+    return events
+
+
+def scrape_birmingham_improv_skiddle(venue_name, city):
+    """The public brand schema carries individually bookable dated shows."""
+    url = BIRMINGHAM_IMPROV_SKIDDLE_URL
+    soup = _1000_trades_source_soup(url)
+    script = soup.select_one("script#brand-schema")
+    if script is None:
+        raise RuntimeError("Birmingham Improv Skiddle brand schema missing")
+    rows = json.loads(script.string or script.get_text()).get("event")
+    if not isinstance(rows, list):
+        raise RuntimeError("Birmingham Improv Skiddle event list missing")
+    # Individually dated listings precede grouped duplicates in the brand data.
+    return _1000_trades_schema_rows(rows, url, venue_name, city, "skiddle")
+
+
+def scrape_good_things_eventbrite(venue_name, city):
+    """Read the organiser's public upcoming-event cards from the page state.
+
+    When Eventbrite groups sessions into a series, its organiser card exposes
+    the next session (not every future date). Do not invent additional dates
+    or interpret the overall series span as one long-running performance.
+    """
+    url = GOOD_THINGS_EVENTBRITE_URL
+    soup = _1000_trades_source_soup(url)
+    script = soup.select_one("script#__NEXT_DATA__")
+    if script is None:
+        raise RuntimeError("Good Things Eventbrite organiser data missing")
+    page = json.loads(script.string or script.get_text())["props"]["pageProps"]
+    rows = page.get("upcomingEvents")
+    if page.get("upcomingEventsFailed") or not isinstance(rows, list):
+        raise RuntimeError("Good Things Eventbrite upcoming events unavailable")
+
+    events = []
+    for row in rows:
+        location = row.get("primary_venue") or {}
+        address = location.get("address") or {}
+        if row.get("is_cancelled") or row.get("is_online_event") or row.get("is_protected_event"):
+            continue
+        if not _is_1000_trades_location(location.get("name"), address.get("city")):
+            continue
+        date = normalise_date(row.get("start_date"))
+        title = _1000_trades_title(row.get("name"))
+        booking = clean_text(row.get("url"))
+        if not date_in_window(date) or not title or not is_comedy(title) or not ticket_event_id(booking):
+            continue
+        image = (row.get("image") or {}).get("url") or ""
+        description = clean_text(row.get("summary"))
+        event = make_event(title, date, venue_name, city, description, booking, image, url, "eventbrite")
+        event["time"] = normalise_time_label(row.get("start_time"))
+        event["_extraction"] = "pagejson"
+        availability = row.get("ticket_availability") or {}
+        if availability.get("is_free") is True:
+            event["price"] = "FREE"
+        elif availability.get("is_free") is False:
+            price = availability.get("available_minimum_ticket_price") or {}
+            if price.get("currency") == "GBP":
+                event["price"] = extract_price_label("£" + clean_text(price.get("major_value")))
+        events.append(event)
+    return events
+
+
+def scrape_1000_trades_all_sources(website, venue_name, city):
+    """Isolate source failures; merge matching shows and prefer real ticket links."""
+    events = []
+    errors = []
+    for name, fetch in [
+        ("1000 Trades venue", lambda: scrape_1000_trades(website, venue_name, city)),
+        ("Birmingham Improv venue", lambda: scrape_birmingham_improv_1000_trades(venue_name, city)),
+        ("Birmingham Improv Skiddle", lambda: scrape_birmingham_improv_skiddle(venue_name, city)),
+        ("Good Things Eventbrite", lambda: scrape_good_things_eventbrite(venue_name, city)),
+    ]:
+        try:
+            events.extend(fetch())
+        except Exception as exc:
+            errors.append(name)
+            diag_event("error", detail=f"{name}: {exc}")
+    for event in events:
+        event["title"] = _1000_trades_title(event.get("title"))
+        # All four sources are scoped to this physical venue.
+        event["venue"] = venue_name
+        event["city"] = city
+    events = limit_events(events)
+    if not events and errors:
+        raise RuntimeError("1000 Trades listing incomplete: " + ", ".join(errors))
+    return events
+
+
 def scrape_venue(venue):
     global CURRENT_VENUE
     CURRENT_VENUE = venue
@@ -6436,7 +6650,7 @@ def scrape_venue(venue):
         events.extend(scrape_top_secret(website, venue_name, city, street_hint=street))
 
     elif urlparse(website).hostname in {"1000trades.org.uk", "www.1000trades.org.uk"}:
-        events.extend(scrape_1000_trades(website, venue_name, city))
+        events.extend(scrape_1000_trades_all_sources(website, venue_name, city))
 
     elif "hilaritybites.co.uk" in url_lower or "hilarity bites" in venue_name.lower():
         events.extend(scrape_hilarity_bites(website, venue_name, city))
