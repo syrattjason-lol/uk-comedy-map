@@ -522,3 +522,37 @@ a{
     display: none;
   }
 }
+
+/* Extend the existing action over each listing, including its poster.
+   Keep the anchor itself static, even on hover, so the card bounds its overlay. */
+article:is(.show-card, .blog-show-card, .venue-card) {
+  position: relative;
+  isolation: isolate;
+}
+
+article.show-card .show-card-content > a.ticket-btn,
+article.blog-show-card .blog-show-card__body > a.blog-show-card__link,
+article.venue-card .venue-card-content > a[href="#shows"] {
+  position: static;
+  transform: none;
+}
+
+article.show-card .show-card-content > a.ticket-btn:is([href^="https://" i], [href^="http://" i], [href^="mailto:" i], [href^="/"])::after,
+article.blog-show-card .blog-show-card__body > a.blog-show-card__link[href]::after,
+article.venue-card .venue-card-content > a[href="#shows"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+
+article:is(.show-card, .blog-show-card, .venue-card) :is(button, input, select, textarea, a:not(.ticket-btn, .blog-show-card__link, [href="#shows"])) {
+  position: relative;
+  z-index: 2;
+}
+
+article:is(.show-card, .blog-show-card, .venue-card):focus-within {
+  outline: 3px solid #b61232;
+  outline-offset: 3px;
+}
