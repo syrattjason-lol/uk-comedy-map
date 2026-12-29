@@ -556,3 +556,14 @@ article:is(.show-card, .blog-show-card, .venue-card):focus-within {
   outline: 3px solid #b61232;
   outline-offset: 3px;
 }
+
+/* City comedian cards */
+.spotlight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.artist-spotlight{display:flex;flex-direction:column;overflow:hidden;border-radius:16px;border:1px solid #ddd;background:white;color:#161616;text-decoration:none;padding:0 20px 20px;overflow-wrap:anywhere}
+.artist-spotlight img{display:block;width:calc(100% + 40px);max-width:none;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;margin:0 -20px}
+.artist-spotlight small{margin-top:18px;color:#ae1631;font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.artist-spotlight h3{margin:4px 0;font-size:1.18rem}
+.artist-spotlight p{margin:6px 0 16px;line-height:1.6}
+.artist-spotlight span{color:#b21431;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:auto}
+.artist-spotlight:hover,.artist-spotlight:focus-visible{border-color:#b21431;box-shadow:0 6px 18px #0001}
+@media(max-width:760px){.spotlight-grid{grid-template-columns:1fr}}
