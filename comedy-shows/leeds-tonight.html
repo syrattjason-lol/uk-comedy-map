@@ -157,7 +157,9 @@
 #night-plan section{margin:32px 0;scroll-margin-top:90px}
 #night-plan p{margin:6px 0 14px;max-width:75ch}
 #night-plan .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:14px}
-#night-plan .pick{padding:20px;background:white;border:1px solid #ddd;border-radius:16px;overflow-wrap:anywhere}
+#night-plan .guide-photo{display:block;object-fit:cover;object-position:50% 35%;width:calc(100% + 40px);max-width:none;height:auto;aspect-ratio:16/9;margin:-20px -20px 16px}
+#night-plan #choose .guide-photo{object-position:center}
+#night-plan .pick{overflow:hidden;padding:20px;background:white;border:1px solid #ddd;border-radius:16px;overflow-wrap:anywhere}
 #night-plan .pick h3{margin:4px 0;font-size:1.18rem}
 #night-plan small{color:#ae1631;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
 #night-plan a:not(.date-links a){color:#b21431;text-decoration:underline;text-underline-offset:3px;font-weight:700}
@@ -206,9 +208,9 @@
 <section id="tonight-artists" hidden><h2>Who’s performing tonight?</h2><p id="line-note"></p><h3 id="up-next" hidden>Coming up in Leeds</h3><div class="choices" id="lineup"></div></section>
 <section id="choose"><h2>Which comedy night should I choose?</h2>
 <div class="choices">
-<article class="pick"><small>For couples</small><h3>Dinner at The Wardrobe</h3><p>Book a table upstairs before a touring comic’s set downstairs. Leave time to settle the bill before doors open.</p><a href="#wardrobe">Plan a date night</a></article>
-<article class="pick"><small>For groups</small><h3>A mixed bill at Glee</h3><p>Split between dry one-liners and big personalities? A few shorter sets give everyone a chance to find a favourite.</p><a href="#glee">See club nights</a></article>
-<article class="pick"><small>Going solo</small><h3>An early set at HiFi</h3><p>Go early and pick your seat while there’s a choice. The Saturday show leaves time to head out afterwards.</p><a href="#hifi">Check arrival times</a></article>
+<article class="pick"><img class="guide-photo" src="https://www.thewardrobe.co.uk/wp-content/uploads/2023/02/LWP19624-600x400.jpg" alt="The stage and seating at The Wardrobe in Leeds" loading="lazy" decoding="async" onerror="this.remove()"><small>For couples</small><h3>Dinner at The Wardrobe</h3><p>Book a table upstairs before a touring comic’s set downstairs. Leave time to settle the bill before doors open.</p><a href="#wardrobe">Plan a date night</a></article>
+<article class="pick"><img class="guide-photo" src="https://www.glee.co.uk/wp-content/uploads/bb-plugin/cache/IMG_0086-1-landscape-483c6b539df3f8d708312d626f7b6de5-3hk9uzn41y6m.jpg" alt="Audience facing the stage at The Glee Club Leeds" loading="lazy" decoding="async" onerror="this.remove()"><small>For groups</small><h3>A mixed bill at Glee</h3><p>Split between dry one-liners and big personalities? A few shorter sets give everyone a chance to find a favourite.</p><a href="#glee">See club nights</a></article>
+<article class="pick"><img class="guide-photo" src="https://thehificlub.co.uk/wp-content/uploads/2015/03/31-01-15-Comedy-33.jpg" alt="Stand-up in front of the audience at The HiFi Club" loading="lazy" decoding="async" onerror="this.remove()"><small>Going solo</small><h3>An early set at HiFi</h3><p>Go early and pick your seat while there’s a choice. The Saturday show leaves time to head out afterwards.</p><a href="#hifi">Check arrival times</a></article>
 </div></section>
 <section id="late" hidden><small>After 9pm</small><h2>Late-night comedy in Leeds</h2><ul id="after-nine"></ul><p id="late-note"></p><a href="/comedy-shows/leeds-this-weekend.html">Browse this weekend’s shows</a></section>
 <section id="venues"><h2>Where to watch comedy in Leeds tonight</h2><p>If you’re starting with a drink, head for the red-brick warehouses along the River Aire in The Calls creative quarter. From the waterfront, you can head up towards the Corn Exchange for stand-up at HiFi or cross Leeds Bridge for a gig at The Bookseller’s Arms. Check tonight’s listings above before you pick a route.</p>
@@ -264,17 +266,17 @@
 </footer><script>
 (() => {
  const profiles = [
-  ["Alun Cochrane","Observational","Cochrane takes small, everyday irritations and follows them to wonderfully daft conclusions."],
-  ["Joey Avery","Improvised stand-up","The New York comic switches between off-the-cuff exchanges and tightly written routines."],
-  ["Geoff Norcott","New material","At his Leeds & Friends show, Norcott tests ideas for his next tour alongside tried-and-tested jokes."],
-  ["Tom Houghton","Autobiographical","Houghton contrasts his years living in a palace with the realities of middle age and living alone."],
-  ["Harriet Kemsley","Personal stories","The Last One Laughing UK comic turns the chaos of dating and the unexpected perils of things going well into stand-up."],
-  ["Ray O’Leary","Deadpan","The grey-suited Taskmaster NZ regular delivers even his most ridiculous ideas with a straight face."],
-  ["Dan Tiernan","Surreal stand-up","Tiernan brings a pocketful of magic rocks to Quartz and All. A pick for fans of offbeat stand-up."],
-  ["Andrew Bird","Observational","Bird’s worries run from world affairs to finding a free parking space, with family life somewhere in between."],
-  ["Spencer Jones","Visual comedy","Jones mixes characters, songs and sight gags. A good pick if you like your comedy physical."],
-  ["Ahir Shah","Political stand-up","Shah moves between big political questions and personal stories. His show Ends won the Edinburgh Comedy Award."],
-  ["Kae Kurd","Family stories","Kurd looks at growing up from the other side, as a new dad trying to set an example."]
+  ["Alun Cochrane","Observational","Cochrane takes small, everyday irritations and follows them to wonderfully daft conclusions.","https://www.aluncochrane.co.uk/wp-content/themes/summer/images/Alun-Cochrane-main.jpg"],
+  ["Joey Avery","Improvised stand-up","The New York comic switches between off-the-cuff exchanges and tightly written routines.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/11/Joey-Avery-image-2048x1285.webp"],
+  ["Geoff Norcott","New material","At his Leeds & Friends show, Norcott tests ideas for his next tour alongside tried-and-tested jokes.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/07/image001.webp"],
+  ["Tom Houghton","Autobiographical","Houghton contrasts his years living in a palace with the realities of middle age and living alone.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/10/sHERO-IMAGE-copy-Large-copy.webp"],
+  ["Harriet Kemsley","Personal stories","The Last One Laughing UK comic turns the chaos of dating and the unexpected perils of things going well into stand-up.","https://www.thewardrobe.co.uk/wp-content/uploads/2025/10/Harriet-Kemsley.webp"],
+  ["Ray O’Leary","Deadpan","The grey-suited Taskmaster NZ regular delivers even his most ridiculous ideas with a straight face.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/10/image003-3.webp"],
+  ["Dan Tiernan","Surreal stand-up","Tiernan brings a pocketful of magic rocks to Quartz and All. A pick for fans of offbeat stand-up.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/07/Dan-Ternan-2027-image.webp"],
+  ["Andrew Bird","Observational","Bird’s worries run from world affairs to finding a free parking space, with family life somewhere in between.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/02/Andrew-Bird-image-2048x1365.webp"],
+  ["Spencer Jones","Visual comedy","Jones mixes characters, songs and sight gags. A good pick if you like your comedy physical.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/11/Spencer-Jones-1920x1080-.webp"],
+  ["Ahir Shah","Political stand-up","Shah moves between big political questions and personal stories. His show Ends won the Edinburgh Comedy Award.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/02/Ahir-Shah.webp"],
+  ["Kae Kurd","Family stories","Kurd looks at growing up from the other side, as a new dad trying to set an example.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/11/Kae-Kurd-2027-Square-2048x1172.webp"]
  ];
  function minutes(value) {
    const m=String(value||"").trim().match(/^(\d{1,2})(?:[:.](\d\d))?\s*(am|pm)?(?=\s|$|[-–—])/i);
@@ -301,10 +303,18 @@
    const seen=new Set();
    for(const show of list){
      const title=String(show.comedian||show.title||"").toLowerCase().replaceAll("’","'");
-     for(const [name,style,bio] of profiles){
+     for(const [name,style,bio,photo] of profiles){
        if(!title.includes(name.toLowerCase().replaceAll("’","'"))||seen.has(name)) continue;
        seen.add(name);
        const card=add(artists,"article","","pick");
+       if(photo){
+         const img=add(card,"img","","guide-photo");
+         img.alt=name;
+         img.loading="lazy";
+         img.decoding="async";
+         img.onerror=()=>img.remove();
+         img.src=photo;
+       }
        add(card,"small",style);
        add(card,"h3",name);
        add(card,"p",bio);
