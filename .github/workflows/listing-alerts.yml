@@ -1,0 +1,61 @@
+name: Suspicious comedy listings
+on:
+  workflow_run:
+    workflows: ["Daily UK Comedy Map update"]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - data/shows.json
+      - .github/scripts/listing_quality.py
+      - .github/workflows/listing-alerts.yml
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  alerts:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.head_repository.full_name == github.repository &&
+       (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      # The daily job creates a new commit, so do not check out its starting SHA.
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            data/shows.json
+          sparse-checkout-cone-mode: false
+      - name: Collect available scraper batches
+        if: github.event_name == 'workflow_run'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          pattern: shows-shard-*
+          merge-multiple: true
+          path: audit-shards
+      - name: Check listings
+        env:
+          UPSTREAM: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          export FEED_SHA="$(git rev-parse HEAD)"
+          python3 -I .github/scripts/listing_quality.py alerts
+      - name: Save Markdown and full JSON results
+        uses: actions/upload-artifact@v4
+        with:
+          name: listing-alerts
+          path: |
+            report.md
+            report.json
+          if-no-files-found: error
+          retention-days: 14
