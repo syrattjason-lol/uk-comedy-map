@@ -17,6 +17,7 @@
   const status = root.querySelector(".themed-show-status");
   const moreButton = root.querySelector(".themed-load-more");
   let matches = [];
+  let nextShows = [];
   let filtered = [];
   let visible = Math.min(12, limit);
   const controls = root.querySelector(".om-controls");
@@ -315,6 +316,22 @@ function ukcmBindTicketClick(link, show) {
       if (shown[index] && shown[index].recurring !== true) ukcmBindTicketClick(card.querySelector("a.ticket-btn"), shown[index]);
     });
 
+    if (mode === "tonight" && city && !matches.length) {
+      status.hidden = false;
+      status.textContent = "No shows are listed for tonight in " + root.dataset.filterCity + ".";
+      if (nextShows.length) {
+        const heading = document.createElement("h3");
+        heading.textContent = "Next shows in " + root.dataset.filterCity;
+        grid.innerHTML = nextShows.map(renderCard).join("");
+        grid.querySelectorAll("article.themed-show-card").forEach((card, index) => {
+          ukcmBindTicketClick(card.querySelector("a.ticket-btn"), nextShows[index]);
+        });
+        heading.style.gridColumn = "1 / -1";
+        grid.prepend(heading);
+      }
+      moreButton.hidden = true;
+      return;
+    }
     if (controls) {
       const nearby = filtered.filter(show => show.recurring === true && city && normalise(show.city) !== city).length;
       status.textContent = filtered.length + " of " + matches.length + " listings" + (nearby ? " (including " + nearby + " outside London)" : "") + (filtered.length ? " · Showing " + shown.length : " · No matching gigs");
@@ -399,7 +416,13 @@ function ukcmBindTicketClick(link, show) {
           return da - db;
         });
 
-      if (controls) controls.hidden = false;
+      if (mode === "tonight" && !matches.length && city) {
+        nextShows = shows.filter(show => show && !show.recurring && cityMatches(show) &&
+          venueMatches(show) && showDay(show) > windowDays[1] &&
+          (show.open_mic === true || /\b(comedy|comedian|stand[ -]?up|improv|open mic)\b/i.test(titleFor(show))))
+          .sort((a, b) => showDay(a).localeCompare(showDay(b))).slice(0, 3);
+      }
+      if (controls) controls.hidden = mode === "tonight" && !matches.length;
       applyCardFilters();
     })
     .catch(error => {
