@@ -398,10 +398,25 @@ function ukcmBindTicketClick(link, show) {
     isOpenMicMode ? fetch('/data/recurring-open-mics.json').then(r => { if (!r.ok) throw new Error("Recurring feed unavailable"); return r.json(); }).catch(error => { if (controls) throw error; return []; }) : Promise.resolve([])
   ])
     .then(([data, recurring]) => {
-      const shows = Array.isArray(data) ? data :
+      let shows = Array.isArray(data) ? data :
         Array.isArray(data.shows) ? data.shows :
         Array.isArray(data.events) ? data.events : [];
 
+      if (mode === "tonight" && city === "leeds") {
+        shows = shows.filter(show => {
+          if (!show || !cityMatches(show)) return false;
+          const name = titleFor(show).trim();
+          if (/verve/i.test(show.venue)) {
+            if (/gratis nachos/i.test(name)) return false;
+            // The undated weekly promotion sometimes yields the image upload date.
+            if (/comedy-cellar-every-tuesday/.test(show.tickets) &&
+                new Date(showDay(show)+"T12:00:00Z").getUTCDay() !== 2) return false;
+          }
+          if (/hi[- ]?fi/i.test(show.venue) &&
+              /^(?:the hifi club|[a-z]+ 20\d\d)$|\bclubnight\b|rnb & hip-hop nye party/i.test(name)) return false;
+          return true;
+        });
+      }
       matches = [...shows, ...(Array.isArray(recurring) ? recurring.filter(x => x && x.recurring === true) : [])]
         .filter(show => show && typeof show === "object")
         .filter(matchesFilter)
@@ -424,6 +439,9 @@ function ukcmBindTicketClick(link, show) {
       }
       if (controls) controls.hidden = mode === "tonight" && !matches.length;
       applyCardFilters();
+      if (root.hasAttribute("data-night-guide")) {
+        root.dispatchEvent(new CustomEvent("ukcm:night", {detail:{matches, shows, today:windowDays[0]}}));
+      }
     })
     .catch(error => {
       console.error("Themed shows error:", error);
