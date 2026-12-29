@@ -100,6 +100,10 @@ jobs:
           pattern: shows-shard-*
           path: shards
           merge-multiple: true
+      - name: Install listing review dependencies
+        run: python -m pip install beautifulsoup4 requests openpyxl
+      - name: Test event review rules
+        run: PYTHONPATH=. python .github/scripts/test_review_shows.py
       - name: Merge, deduplicate and validate shows
         run: |
           python - <<'PY'
@@ -127,6 +131,11 @@ jobs:
               print(f'{path.name}: {len(data):,} shows')
               records.extend(data)
           
+          import sys
+          sys.path.insert(0, '.github/scripts')
+          from review_shows import review, performance_id
+          records = review(records)
+
           TRACKING = {'fbclid','gclid','dclid','msclkid','mc_cid','mc_eid','_gl','_ga','igshid',
                       'ref','referrer','ref_src','source','si','aff','affiliate','affid','sscid',
                       'cmp','campaign','trk','tracking','clickid','sharer','share','quote','text','mini'}
@@ -236,7 +245,7 @@ jobs:
           for show in records:
               date = str(show['date'])
               url = event_url(show.get('tickets',''))
-              url_key = (date,url) if url else None
+              url_key = (date,performance_id(url) or url) if url else None
               title_key = (date,norm(show['city']),norm(show['venue']),norm(show['comedian']))
               # URL comes first, even when titles, venue names or city labels differ.
               url_candidates = sorted(by_url[url_key]) if url_key else []
