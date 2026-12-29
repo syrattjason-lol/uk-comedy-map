@@ -4674,47 +4674,76 @@ def scrape_skiddle_detail_fields(detail_url):
         SKIDDLE_DETAIL_CACHE[cache_key] = {}
         return {}
 
-    visible_text = clean_text(soup.get_text(" ", strip=True))
-    script_text = extract_extra_text_from_scripts(soup)
-    combined = clean_text(f"{visible_text} {script_text}")
+    # A listing wrapper can contain many shows. Only the linked performance
+    # can override the card date. Preserve individual dates on series pages.
+    heading = soup.find("h1")
+    header = clean_text(" ".join(list(heading.find_all_next(string=True, limit=32)))) if heading else ""
+    header = re.split(r"Minimum Age|Nearby Accommodation", header, flags=re.I)[0][:600]
+    out = {"time": extract_performance_time(header)}
+    dates = re.findall(r"\b\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9}\s+20\d{2}\b", header, re.I)
+    days = {normalise_date(d) for d in dates} - {""}
+    if len(days) == 1:
+        out["date"] = next(iter(days))
 
-    out = {
-        "time": extract_performance_time(combined),
-        "price": extract_price_label(combined),
-    }
-
-    # If JSON-LD/app state contains an ISO datetime, use it as a backup.
-    if not out["time"]:
-        for script in soup.find_all("script", type="application/ld+json"):
-            raw = script.string or script.get_text() or ""
-            try:
-                data = json.loads(raw)
-            except Exception:
+    rows = []
+    for script in soup.select('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(script.string or script.get_text())
+        except (TypeError, ValueError):
+            continue
+        items = data if isinstance(data, list) else [data]
+        for obj in items:
+            if not isinstance(obj, dict):
                 continue
-            items = data if isinstance(data, list) else [data]
-            for item in items:
-                if isinstance(item, dict):
-                    start_value = clean_text(item.get("startDate", ""))
-                    out["time"] = extract_time_from_datetime_value(start_value)
-                    if out["time"]:
-                        break
-            if out["time"]:
-                break
+            graph = obj.get("@graph")
+            for item in [obj] + (graph if isinstance(graph, list) else []):
+                if not isinstance(item, dict) or not item.get("startDate"):
+                    continue
+                if "event" not in str(item.get("@type", "")).lower():
+                    continue
+                target = str(item.get("url") or "")
+                if target and urlparse(target).path.rstrip("/").split("/")[-1] != urlparse(detail_url).path.rstrip("/").split("/")[-1]:
+                    continue
+                rows.append(item)
+    if len(rows) == 1 and len(days) <= 1:
+        row = rows[0]
+        start = str(row["startDate"])
+        parsed = parse_iso_datetime_local(start)
+        day = parsed[0] if parsed else normalise_date(start)
+        end = normalise_date(str(row.get("endDate") or ""))
+        if day and (not end or end == day):
+            out["date"] = day
+            if parsed and not out["time"]:
+                out["time"] = parsed[1]
+        offers = row.get("offers") or []
+        offers = offers if isinstance(offers, list) else [offers]
+        prices = []
+        for offer in offers:
+            if isinstance(offer, dict) and offer.get("priceCurrency", "GBP") == "GBP":
+                value = str(offer.get("lowPrice", offer.get("price", "")))
+                if re.fullmatch(r"\d+(?:\.\d+)?", value):
+                    prices.append(float(value))
+        if prices:
+            out["price"] = f"£{min(prices):g}"
 
+    if len(rows) > 1:
+        out.pop("date", None)
+    if heading and out.get("date"):
+        out["title"] = clean_skiddle_listing_title(heading.get_text(" ", strip=True))
+        out["image"] = extract_meta_image(soup, detail_url)
     SKIDDLE_DETAIL_CACHE[cache_key] = {k: v for k, v in out.items() if v}
     return SKIDDLE_DETAIL_CACHE[cache_key]
 
 
 def enrich_skiddle_event(event):
-    """Add Skiddle detail-page time/price without changing title/date/venue."""
+    """Prefer metadata from this performance over the listing container."""
     if not event or clean_text(event.get("source_type", "")).lower() != "skiddle":
         return event
     detail_url = clean_text(event.get("ticket_url", "")) or clean_text(event.get("source", ""))
     detail = scrape_skiddle_detail_fields(detail_url)
-    if detail.get("time"):
-        event["time"] = detail["time"]
-    if detail.get("price"):
-        event["price"] = detail["price"]
+    event.update(detail)
+    if detail.get("date"):
+        event["confidence"] = confidence_score(event)
     return event
 
 def make_event(title, date, venue, city, description, ticket_url, image, source, source_type):
@@ -5486,11 +5515,15 @@ def extract_skiddle_listing_events(soup, source_url, venue_name, city):
             continue
 
         block = nearest_ancestor_with_date(a, max_depth=10) or a.parent or a
+        # Never borrow a sibling show's date, price or artwork.
+        if any(is_skiddle_event_url(u) and u.split("?")[0].rstrip("/") != href.split("?")[0].rstrip("/")
+               for u in (absolute_url(source_url, link["href"]) for link in block.select("a[href]"))):
+            block = a
         text = clean_text(block.get_text(" ", strip=True))
         if len(text) < 25:
             text = clean_text(a.get_text(" ", strip=True))
 
-        date = extract_date_from_text(text)
+        date = extract_date_from_text(text) or scrape_skiddle_detail_fields(href).get("date")
         if not date:
             continue
 
@@ -5536,6 +5569,9 @@ def scrape_skiddle(url, venue_name, city):
 
     cards = soup.select("article, li, .eventlistitem, .search-result, .MuiCard-root, .vevent")
     for card in cards:
+        links = {absolute_url(url, a["href"]).split("?")[0].rstrip("/") for a in card.select("a[href]")}
+        if sum(is_skiddle_event_url(link) for link in links) > 1:
+            continue
         text = clean_text(card.get_text(" ", strip=True))
         if len(text) < 20:
             continue
@@ -6881,6 +6917,10 @@ def events_to_site_shows(events):
         if "unclear" in clean_text(event.get("_location_flag", "")).lower():
             continue
         show = event_to_site_show(event)
+        if ("lolcomedyclubs.co.uk/venue/" in show["tickets"]
+                and show["comedian"].casefold().startswith(show["city"].casefold() + " – ")
+                and show["comedian"].casefold() in show["venue"].casefold()):
+            continue
         if not (show["comedian"] and show["venue"] and show["city"] and show["date"]):
             continue
         # v3: inclusive date window (today's UK date .. --end-date)
