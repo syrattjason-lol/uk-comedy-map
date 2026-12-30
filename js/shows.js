@@ -599,6 +599,7 @@ Promise.all([
   }
 
   updateResults();
+  renderCitySpotlights(filteredShows);
 })
 .catch(() => {
   const container = document.getElementById('shows');
@@ -760,3 +761,72 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+// Curated portraits and bios. Dates and links always come from the local show feed.
+function renderCitySpotlights(upcoming) {
+  const venueSection = document.getElementById('venueCards')?.closest('section');
+  if (!venueSection || !cityFilter || !document.body.classList.contains('city-layout') ||
+      !['/comedy-shows/' + cityFilter.toLowerCase(), '/comedy-shows/' + cityFilter.toLowerCase() + '.html'].includes(path.replace(/\/$/, ''))) return;
+  const profiles = [
+    ["Alun Cochrane","Observational","Cochrane takes small, everyday irritations and follows them to wonderfully daft conclusions.","https://www.aluncochrane.co.uk/wp-content/themes/summer/images/Alun-Cochrane-main.jpg"],
+    ["Joey Avery","Improvised stand-up","The New York comic switches between off-the-cuff exchanges and tightly written routines.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/11/Joey-Avery-image-2048x1285.webp"],
+    ["Geoff Norcott","New material","Norcott brings a political comic’s eye to everyday arguments, from family life to the news.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/07/image001.webp"],
+    ["Tom Houghton","Autobiographical","Houghton contrasts his years living in a palace with the realities of middle age and living alone.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/10/sHERO-IMAGE-copy-Large-copy.webp"],
+    ["Harriet Kemsley","Personal stories","The Last One Laughing UK comic turns the chaos of dating and the unexpected perils of things going well into stand-up.","https://www.thewardrobe.co.uk/wp-content/uploads/2025/10/Harriet-Kemsley.webp"],
+    ["Ray O’Leary","Deadpan","The grey-suited Taskmaster NZ regular delivers even his most ridiculous ideas with a straight face.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/10/image003-3.webp"],
+    ["Dan Tiernan","Surreal stand-up","Tiernan brings a pocketful of magic rocks to Quartz and All. A pick for fans of offbeat stand-up.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/07/Dan-Ternan-2027-image.webp"],
+    ["Andrew Bird","Observational","Bird’s worries run from world affairs to finding a free parking space, with family life somewhere in between.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/02/Andrew-Bird-image-2048x1365.webp"],
+    ["Spencer Jones","Visual comedy","Jones mixes characters, songs and sight gags. A good pick if you like your comedy physical.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/11/Spencer-Jones-1920x1080-.webp"],
+    ["Ahir Shah","Political stand-up","Shah moves between big political questions and personal stories. His show Ends won the Edinburgh Comedy Award.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/02/Ahir-Shah.webp"],
+    ["Kae Kurd","Family stories","Kurd looks at growing up from the other side, as a new dad trying to set an example.","https://www.thewardrobe.co.uk/wp-content/uploads/2026/11/Kae-Kurd-2027-Square-2048x1172.webp"],
+    ["Dave Twentyman","Observational","Twentyman finds the funny side of getting older, right down to holding your phone at arm’s length to read a text.","https://thecomedyclub.co.uk/comedian_images/_comedianProfile/Dave-Twentyman.jpg"],
+    ["Valeria Vulpe","Dry humour","A former Google data scientist, Vulpe brings a deadpan delivery to her search for a better life.","https://comedy-store.transforms.svdcdn.com/production/images/DSCF0607-Edit.jpg?w=1500&h=1500&auto=compress%2Cformat&fit=crop&dm=1793883435&s=1bff39f039b6c98675ca715f61c13c77"],
+    ["Dom Hatton-Woods","New material","The Bov Boys comic shares the stage with guest acts before trying out fresh material of his own.","https://skiddle.imgix.net/0/8/6/2467053_cc011ea1_dominic-hatton-woods-creatures-tour-show_1024.jpg?auto=format%2Ccompress&h=520&w=auto"],
+    ["Ben Albert","Stand-up","The Canadian comic brings the quick wit he’s taken to Kill Tony and Toronto’s Just for Laughs to the club stage.","https://static.wixstatic.com/media/c97847_3c6043ad6f2e42688d6992e1e247c4c8~mv2.png/v1/fill/w_451,h_439,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Screenshot%202026-08-05%20at%207_42_36%E2%80%AFPM%20-%20Ahmar%20Khan.png"],
+    ["Sean Collins","Observational","The Canadian stand-up takes a laid-back look at everyday absurdities after three decades on the comedy circuit.","https://thetopsecretcomedyclub.co.uk/wp-content/uploads/2019/02/Sean-Collins-Stand-Up-Top-Secret-Comedy-Club-Covent-Garden-Leicester-Square-Soho-London-99-Club-.png"],
+    ["Sandro Ford","Storytelling","Ford’s stories take you down the pub to meet the regulars, share a few bad decisions and face the morning after.","https://skiddle.imgix.net/3/5/d/2301729_6a34f261_sandro-ford-lager-than-life-creatures-tour-show_1024.jpg?auto=format%2Ccompress&h=520&w=auto"],
+    ["Alex Kitson","High-energy stand-up","Kitson races through a new hour in the making. A good pick if you enjoy watching a comic figure out a joke in front of a crowd.","https://res.cloudinary.com/craic/image/upload/c_fill,g_auto,w_1200,h_630,q_auto,f_jpg/v1719357139/d78a68dd-ec23-43d8-82b0-bcd8c072dd7a/9a2a1510-1e89-4758-8a51-866dcbd00f87.png"],
+    ["Suki Webster","Improvisation","Webster turns audience suggestions into scenes, stories and songs with fellow improviser Paul Merton.","https://comedy-store.transforms.svdcdn.com/production/images/Comedians/Suki-Webster-2025-square.png?w=1500&h=1500&auto=compress%2Cformat&fit=crop&dm=1761605689&s=cb4b379b2426c7b7703a466ea3b6bfcc"],
+    ["Tommy Sandhu","Crowd work","Sandhu hands the audience a say in where the show goes. A good pick if you fancy chatting to the person on stage.","https://ik.imagekit.io/glee/performers/tommy%20sandhu%202025%20440.jpg-gk94ph%20.%20jpg?i=0"],
+    ["Laura Newman","Stand-up","After building a following online, Newman takes her comedy from the small screen to the stage with her debut show, Ark At She.","https://ik.imagekit.io/glee/performers/laura%20newman%20%202027%20440.jpg-2qtnnu%20.%20jpg?i=0"],
+    ["Phil Nichol","High-energy stand-up","The Edinburgh Comedy Award winner brings a performer’s flair for the unexpected to his stand-up sets.","https://thecomedyclub.co.uk/comedian_images/_comedianProfile/49963/Phil-Nichol-New.jpg"]
+  ];
+  const normal = value => String(value).toLowerCase().replace(/[’‘]/g,"'").replace(/[–—]/g,'-').replace(/\s+/g,' ');
+  const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London'}).format(new Date());
+  const dateFormat = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'Europe/London'});
+  const section = document.createElement('section');
+  section.className = 'section city-spotlights';
+  section.id = 'coming-up';
+  const heading = document.createElement('h2');
+  heading.textContent = 'Coming up in ' + cityFilter;
+  const grid = document.createElement('div');
+  grid.className = 'spotlight-grid';
+  section.append(heading,grid);
+  const seen = new Set();
+  for (const show of upcoming) {
+    if (seen.size === 3) break;
+    if (show.recurring || show.city !== cityFilter || String(show.date).slice(0,10) <= today ||
+        !/^https?:\/\//i.test(show.tickets || '') || /\bcancelled\b/i.test(show.comedian)) continue;
+    const title = normal(show.comedian);
+    const profile = profiles.find(([name]) => !seen.has(name) && title.includes(normal(name)));
+    if (!profile) continue;
+    const [name,style,bio,photo] = profile;
+    seen.add(name);
+    const card = document.createElement('a');
+    card.className = 'artist-spotlight';
+    card.href = show.tickets;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+    const date = dateFormat.format(new Date(show.date));
+    card.innerHTML = `<img loading="lazy" decoding="async" alt="" src="${escapeHtml(photo)}">
+      <small>${escapeHtml(style)}</small><h3>${escapeHtml(name)}</h3>
+      <p>${escapeHtml(bio)}</p>
+      <span>${date} · ${escapeHtml(show.venue)}</span>`;
+    const portrait = card.querySelector('img');
+    portrait.onerror = () => portrait.remove();
+    if (name === 'Valeria Vulpe') portrait.style.objectPosition = 'center top';
+    ukcmBindTicketClick(card, show);
+    grid.append(card);
+  }
+  if (seen.size) venueSection.before(section);
+}
