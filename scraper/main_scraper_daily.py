@@ -4656,6 +4656,87 @@ def extract_extra_text_from_scripts(soup, max_chars=350000):
     return clean_text(" ".join(parts))
 
 
+def _creatures_ticket_id(url):
+    parsed = urlparse(url or "")
+    if parsed.hostname not in ("www.skiddle.com", "skiddle.com"):
+        return None
+    match = re.fullmatch(r"/(?:e|whats-on/.+)/(\d+)/?", parsed.path, re.I)
+    return match.group(1) if match else None
+
+
+def _read_creatures_calendar(page, dates):
+    frame = page.frame_locator('iframe[name="htmlComp-iframe"]').frame_locator("iframe")
+    grid = frame.get_by_role("region", name="Month calendar")
+    days = grid.locator("button.calendar-day[data-date]")
+    days.first.wait_for(state="attached", timeout=45000)
+    last_month = max(dates)[:7]
+    for _ in range(13):
+        # Use the middle cell to ignore adjacent-month padding.
+        month = days.nth(days.count() // 2).get_attribute("data-date")[:7]
+        for date in sorted(d for d in dates if d.startswith(month)):
+            button = grid.locator(f'button.has-events[data-date="{date}"]')
+            if not button.count():
+                continue
+            button.click()
+            dialog = frame.get_by_role("dialog")
+            cards = dialog.locator("article")
+            cards.first.wait_for()
+            for card in cards.all():
+                link = card.locator('a[href*="skiddle.com/"]')
+                meta = card.locator(".event-meta")
+                if link.count() != 1 or meta.count() != 1:
+                    continue
+                ident = _creatures_ticket_id(link.get_attribute("href"))
+                price = re.search(r"\bFrom\s*£\s*(\d+(?:\.\d{2})?)(?![\d.,])", meta.inner_text(), re.I)
+                if ident and price and float(price[1]) > 0:
+                    yield (date, ident), "From £" + price[1]
+            dialog.get_by_role("button", name="Close event details").click()
+            dialog.wait_for(state="hidden")
+        if month >= last_month:
+            break
+        frame.get_by_role("button", name="Next month").click()
+        grid.locator(f'button[data-date="{month}-15"]').wait_for(state="detached", timeout=15000)
+        days.first.wait_for(state="attached", timeout=15000)
+        # On the 29th–31st the calendar may roll past a shorter month.
+        following = (datetime.strptime(month, "%Y-%m") + timedelta(days=32)).strftime("%Y-%m")
+        if days.nth(days.count() // 2).get_attribute("data-date")[:7] > following:
+            frame.get_by_role("button", name="Previous month").click()
+            grid.locator(f'button[data-date="{following}-15"]').wait_for(state="attached", timeout=15000)
+
+
+def enrich_creatures_prices(events):
+    targets = {}
+    for event in events:
+        if "creatures" not in event["venue"].lower() or event["city"].lower() != "manchester":
+            continue
+        ident = _creatures_ticket_id(event.get("ticket_url"))
+        if ident:
+            targets.setdefault((event["date"], ident), []).append(event)
+    if not targets:
+        return
+    prices = {}
+    page = None
+    try:
+        page = _headless_browser().new_page()
+        page.set_default_timeout(5000)
+        page.goto("https://www.creaturescomedy.com/what-s-on", wait_until="domcontentloaded", timeout=45000)
+        for key, price in _read_creatures_calendar(page, {d for d, _ in targets}):
+            if key in targets:
+                prices.setdefault(key, set()).add(price)
+    except Exception as exc:
+        print("Creatures calendar price lookup incomplete:", exc)
+    finally:
+        if page:
+            page.close()
+    matched = 0
+    for key, values in prices.items():
+        if len(values) == 1:
+            matched += 1
+            for event in targets[key]:
+                event["price"] = next(iter(values))
+    print(f"Creatures calendar prices matched: {matched}/{len(targets)}")
+
+
 def scrape_skiddle_detail_fields(detail_url):
     """Fetch a Skiddle event detail page and pull time/price from rendered text.
 
@@ -7144,8 +7225,6 @@ def run():
         if args.delay > 0:
             time.sleep(args.delay)
 
-    close_headless_browser()
-
     before = len(all_events)
     all_events = dedupe_events(all_events)
     cross_source_duplicates = before - len(all_events)
@@ -7162,6 +7241,9 @@ def run():
     print("Cross-source duplicates merged:", cross_source_duplicates)
     print("Filtered events:", len(filtered))
 
+    if USE_HEADLESS:
+        enrich_creatures_prices(filtered)
+    close_headless_browser()
     save_events(filtered, out_json=args.out_json, allow_large_drop=args.allow_large_drop)
     if args.venue_results:
         report_path = Path(args.venue_results)
