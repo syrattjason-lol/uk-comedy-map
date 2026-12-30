@@ -372,7 +372,7 @@ function normaliseSlug(value){
 
 function getRegionFromPath(){
   const parts = path.split('/').filter(Boolean);
-  const last = normaliseSlug(parts[parts.length - 1] || '');
+  const last = normaliseSlug((parts[parts.length - 1] || '').replace(/\.html$/, ''));
   return REGION_SLUG_LOOKUP[last] || null;
 }
 
